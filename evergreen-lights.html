@@ -120,12 +120,15 @@
     /* ============ HERO ============ */
     .hero { position: relative; background: var(--forest); overflow: hidden; }
     .hero-media { position: absolute; inset: 0; z-index: 0; }
-    .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 32%; }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 45%; }
     .hero-overlay { position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(90deg, rgba(3,34,25,.94) 0%, rgba(3,34,25,.72) 38%, rgba(3,34,25,.12) 72%, transparent 100%);
     }
     @media (max-width: 860px) {
-      .hero-overlay { background: linear-gradient(180deg, rgba(3,34,25,.5) 0%, rgba(3,34,25,.68) 44%, rgba(3,34,25,.92) 76%, rgba(3,34,25,.97) 100%); }
+      .hero-overlay { background: linear-gradient(180deg, rgba(3,34,25,.92) 0%, rgba(3,34,25,.78) 42%, rgba(3,34,25,.2) 68%, rgba(3,34,25,0) 100%); }
+      .hero-media img { object-position: 35% 100%; }
+      .hero-inner { padding-bottom: 300px; }
+      .hero-desc, .hero-trust { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
     }
     .hero-inner { position: relative; z-index: 5; padding: clamp(46px, 8vw, 96px) 0 clamp(120px, 16vw, 170px); }
     .hero-content { max-width: 700px; }
@@ -422,6 +425,45 @@
     .sticky-cta-btn { flex: 1; background: var(--red); color: white; border: none; padding: 14px 18px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 16px rgba(216,58,52,0.3); }
     .sticky-cta-call { background: var(--evergreen); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; text-decoration: none; }
     @media (max-width: 768px) { .mobile-sticky-cta { display: flex; } body { padding-bottom: 78px; } }
+    /* real-photo gallery */
+    .gal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:clamp(2.2rem,5vw,3.4rem); }
+    .gal-tile { position:relative; display:block; aspect-ratio:4/5; border-radius:18px; overflow:hidden; background:var(--forest); box-shadow:0 10px 28px rgba(4,42,32,.12); }
+    .gal-tile.wide { grid-column:span 2; aspect-ratio:auto; }
+    .gal-tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+    .gal-tile:hover img { transform:scale(1.04); }
+    @media (max-width:760px){ .gal-grid{ grid-template-columns:1fr 1fr; gap:10px; } .gal-tile.wide{ grid-column:1/-1; aspect-ratio:3/2; } }
+    .crew-strip { display:grid; grid-template-columns:1fr 1.5fr; gap:clamp(20px,4vw,44px); align-items:center; background:var(--cream); border-radius:24px; padding:clamp(20px,4vw,40px); margin-bottom:clamp(2.2rem,5vw,3.4rem); }
+    .crew-text h3 { font-size:clamp(22px,2.6vw,28px); font-weight:700; color:var(--evergreen); margin:6px 0 10px; }
+    .crew-text p { color:var(--muted); line-height:1.65; margin-bottom:18px; }
+    .crew-photos { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .crew-photos figure { margin:0; aspect-ratio:4/5; border-radius:14px; overflow:hidden; }
+    .crew-photos img { width:100%; height:100%; object-fit:cover; display:block; }
+    @media (max-width:760px){ .crew-strip{ grid-template-columns:1fr; } }
+    .lb { position:fixed; inset:0; z-index:900; background:rgba(2,16,11,.94); display:none; align-items:center; justify-content:center; padding:16px; }
+    .lb.open { display:flex; }
+    .lb img { max-width:100%; max-height:100%; border-radius:10px; }
+    .lb button { position:absolute; top:14px; right:16px; width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.15); color:#fff; font-size:26px; cursor:pointer; }
+    .trust-bar { list-style:none; display:flex; flex-wrap:wrap; gap:10px 28px; margin:0; padding:0; }
+    .trust-bar li { font-size:14px; color:var(--charcoal); display:flex; align-items:baseline; gap:7px; }
+    .trust-bar strong { font-family:'Sora',sans-serif; font-size:17px; color:var(--evergreen); }
+    @media (max-width:760px){ .trust-bar{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; text-align:left; } .trust-bar li{ flex-direction:column; gap:0; font-size:12.5px; } .top-offer .btn{ width:100%; } }
+    .work-dark { background:radial-gradient(ellipse at 50% 0%, #0d4a37 0%, var(--forest) 60%); color:var(--cream); }
+    .work-dark .h2 { color:#fff; }
+    .work-dark .lede { color:rgba(250,244,232,.78); }
+    .work-dark .eyebrow { color:#E9B949; }
+    .work-dark .install-card { background:#0a3a2c; border-color:rgba(255,255,255,.08); }
+    .work-dark .install-card figcaption { color:var(--cream); }
+    .work-dark .install-card figcaption span { color:#E9B949; }
+    .gal-grid { display:grid !important; grid-template-columns:1.1fr 1fr 1fr !important; grid-template-rows:300px 300px 340px; grid-template-areas:"a b b" "a c d" "e e e"; gap:14px; }
+    .gal-tile { aspect-ratio:auto !important; box-shadow:0 18px 40px rgba(0,0,0,.35) !important; }
+    .g-a{grid-area:a}.g-b{grid-area:b}.g-c{grid-area:c}.g-d{grid-area:d}.g-e{grid-area:e}
+    .g-b img{object-position:50% 60%}.g-e img{object-position:50% 72%}.g-c img{object-position:50% 40%}
+    @media (max-width:760px){ .gal-grid{ grid-template-columns:1fr 1fr !important; grid-template-rows:200px 200px 230px 230px; grid-template-areas:"a c" "a d" "b b" "e e"; gap:10px; } }
+    .crew-strip { background:rgba(255,255,255,.06) !important; border:1px solid rgba(255,255,255,.1); }
+    .crew-text h3 { color:#fff !important; }
+    .crew-text p { color:rgba(250,244,232,.78) !important; }
+    .crew-photos { grid-template-columns:1fr 1fr !important; }
+    section[id] { scroll-margin-top: 96px; }
   </style>
 </head>
 <style id="cv-navfix">
@@ -451,7 +493,7 @@
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <!-- ================= ANNOUNCEMENT BAR ================= -->
-<div class="announce-bar"><p>Now booking 2026 holiday light installs. Save $200 before Nov 15.</p></div>
+<div class="announce-bar"><p>Now booking December installs. Limited spots left before Christmas.</p></div>
 
 <!-- ================= HEADER / NAV ================= -->
 <header class="site-header">
@@ -488,7 +530,8 @@
   </div>
 
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
-    <a href="#services" onclick="closeMobileMenu()">Services</a>
+    <a href="#packages" onclick="closeMobileMenu()">Packages</a>
+    <a href="#services" onclick="closeMobileMenu()">What's Included</a>
     <a href="#real-install" onclick="closeMobileMenu()">Our Work</a>
     <a href="#how-it-works" onclick="closeMobileMenu()">How It Works</a>
     <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
@@ -501,7 +544,7 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <div class="hero-media">
-    <img src="evergreen-hero.webp" alt="Nighttime photo of a Connecticut home with professional warm-white Christmas lighting along every roofline and a lit walkway" width="768" height="576">
+    <picture><source media="(max-width: 760px)" srcset="lights-hero-m.jpg"><img src="lights-hero.jpg" alt="A Connecticut home lit by our crew: warm white lights on every roofline, dormer, balcony, column and front-yard tree" width="1800" height="1200" fetchpriority="high"></picture>
   </div>
   <div class="hero-overlay" aria-hidden="true"></div>
 
@@ -512,7 +555,7 @@
       <p class="hero-desc">Custom design, professional installation, maintenance, takedown, and storage, all handled by one local team.</p>
       <div class="hero-buttons">
         <button class="btn btn-red" onclick="openModal()">Get Your Free Quote</button>
-        <a href="#gallery" class="link-arrow on-dark">See Our Work</a>
+        <a href="#real-install" class="link-arrow on-dark">See Our Work</a>
       </div>
       <p class="hero-trust">
         <span class="stars" aria-hidden="true">★★★★★</span>
@@ -546,13 +589,62 @@
 
 <!-- ================= EARLY-BIRD OFFER ================= -->
 <div class="top-offer">
-  <div class="container top-offer-inner">
-    <p>Save $200 on your install before Nov 15.</p>
-    <button class="btn btn-red" onclick="openModal()">Get a free quote</button>
+    <div class="container top-offer-inner">
+      <ul class="trust-bar">
+        <li><strong>★ 5.0</strong> 80+ Google reviews</li>
+        <li><strong>$1M</strong> insured through Hiscox</li>
+        <li><strong>All-in</strong> install, fixes, takedown &amp; storage</li>
+        <li><strong>Local</strong> Connecticut crew, not a subcontractor</li>
+      </ul>
+      <button class="btn btn-red" onclick="openModal()">Get a free quote</button>
+    </div>
   </div>
-</div>
 
-<main id="main">
+  <main id="main">
+
+  <!-- ================= REAL INSTALL ================= -->
+  <section class="section work-dark" id="real-install" aria-labelledby="install-heading">
+    <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow">Our Work</div>
+        <h2 class="h2" id="install-heading">Real Homes We&rsquo;ve Lit Up.</h2>
+        <p class="lede">These are real Connecticut homes our own crew designed and installed.</p>
+      </div>
+
+      <div class="gal-grid">
+        <a class="gal-tile g-a" href="gal-1802.jpg" data-lb><img src="gal-1802.jpg" alt="A wooded hillside home lit up behind the trees" loading="lazy"></a>
+        <a class="gal-tile g-b" href="gal-7142.jpg" data-lb><img src="gal-7142.jpg" alt="Brick home with three lit gables under a full moon" loading="lazy"></a>
+        <a class="gal-tile g-c" href="gal-1993.jpg" data-lb><img src="gal-1993.jpg" alt="Brick colonial with every gable edge lit" loading="lazy"></a>
+        <a class="gal-tile g-d" href="gal-1996.jpg" data-lb><img src="gal-1996.jpg" alt="Tree wrapped in blue lights beside a warm white roofline" loading="lazy"></a>
+        <a class="gal-tile g-e" href="gal-9638.jpg" data-lb><img src="gal-9638.jpg" alt="Lit entry gable, garage and long roofline on a stone ranch" loading="lazy"></a>
+      </div>
+      <div class="crew-strip">
+        <div class="crew-text">
+          <div class="eyebrow">Our Crew at Work</div>
+          <h3>Installed by us, not a subcontractor.</h3>
+          <p>The same insured local team that cleans your windows measures your roofline, cuts every strand to fit and clips it by hand.</p>
+          <button class="btn btn-red" onclick="openModal()">Get Your Free Quote</button>
+        </div>
+        <div class="crew-photos">
+          <figure><img src="crew-1760.jpg" alt="Our installer on a ladder hanging lights at a dormer" loading="lazy"></figure>
+          <figure><img src="crew-9544.jpg" alt="Crew member on the roof clipping lights to a gable edge" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="install-grid">
+        <figure class="install-card">
+          <div class="install-photo"><img src="install-before-real.jpg" alt="Stone-front colonial in daylight with our ladders up during the install" loading="lazy"></div>
+          <figcaption><span>Day</span> Our crew on the install</figcaption>
+        </figure>
+        <figure class="install-card">
+          <div class="install-photo"><img src="install-after-real.jpg" alt="The same colonial at night with lit rooflines, dormers, balcony, columns and a wrapped tree" loading="lazy"></div>
+          <figcaption><span>Night</span> The same home, lit up</figcaption>
+        </figure>
+        <div class="install-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/I9Z2fUJljGs" title="Evergreen Holiday Lights install video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= SERVICE INTRODUCTION ================= -->
   <section class="section" id="services" style="background:var(--white);" aria-labelledby="services-heading">
@@ -584,37 +676,11 @@
         </div>
         <div class="intro-media">
           <div class="intro-media-main" style="position:relative;">
-            <span class="example-tag">Example Style</span>
-            <img class="real-img" src="evergreen-install-large.webp" alt="Example of warm-white C9 roofline lighting on a home, illustrating the style of display Evergreen installs">
+            <img class="real-img" src="lights-intro.jpg" alt="Our installer on a ladder clipping lights to the roofline of a brick home" loading="lazy">
           </div>
           <div class="intro-media-small" style="position:absolute;">
             <img class="real-img" src="evergreen-detail.webp" alt="Close-up example of a C9 LED bulb clipped to a roofline">
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= REAL INSTALL ================= -->
-  <section class="section" id="real-install" style="background:var(--white);" aria-labelledby="install-heading">
-    <div class="container">
-      <div class="section-head center">
-        <div class="eyebrow">Real Install</div>
-        <h2 class="h2" id="install-heading">See It on a Real Home.</h2>
-        <p class="lede">The same crew, the same clips, the same care. Here's one of our installs, from day to night.</p>
-      </div>
-
-      <div class="install-grid">
-        <figure class="install-card">
-          <div class="install-photo"><img src="install-before.jpg" alt="Connecticut home in daylight before the holiday light install" loading="lazy"></div>
-          <figcaption><span>Before</span> Daylight, ready for the install</figcaption>
-        </figure>
-        <figure class="install-card">
-          <div class="install-photo"><img src="install-after.jpg" alt="Same Connecticut home at night with warm white C9 lights along the roofline and gutters" loading="lazy"></div>
-          <figcaption><span>After</span> Night, roofline and gutters lit</figcaption>
-        </figure>
-        <div class="install-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/I9Z2fUJljGs" title="Evergreen Holiday Lights install video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
       </div>
     </div>
@@ -631,7 +697,7 @@
 
       <div class="pkg-grid">
         <div class="pkg-card">
-          <div class="pkg-photo"><img src="render-classic.jpg" alt="Concept render: Classic package with warm white lights on the gutter lines and sloped roof edges" loading="lazy"></div>
+          <div class="pkg-photo"><img src="pkg-classic-real.jpg" alt="Example of a Classic-level display: warm white lights on the gutter lines and gable edges" loading="lazy"></div>
           <div class="pkg-body">
             <h3>Classic</h3>
             <p class="pkg-price">Priced on your free quote</p>
@@ -646,7 +712,7 @@
         </div>
 
         <div class="pkg-card pkg-featured">
-          <div class="pkg-photo"><img src="render-showcase.jpg" alt="Concept render: Showcase package with the full roofline, dormers, garage doors, and porch lights" loading="lazy"></div>
+          <div class="pkg-photo"><img src="pkg-showcase-real.jpg" alt="Example of a Showcase-level display: roofline, dormers, balcony rail, porch columns and a wreath" loading="lazy"></div>
           <div class="pkg-body">
             <h3>Showcase <span class="pkg-badge">Recommended</span></h3>
             <p class="pkg-price">Classic + add-ons</p>
@@ -662,7 +728,7 @@
         </div>
 
         <div class="pkg-card">
-          <div class="pkg-photo"><img src="render-estate.jpg" alt="Concept render: Estate package, a full-property display with walkway lights, landscape lighting, and holiday decor" loading="lazy"></div>
+          <div class="pkg-photo"><img src="pkg-estate-real.jpg" alt="Example of an Estate-level display: roofline, entry, shrubs and walkway lights" loading="lazy"></div>
           <div class="pkg-body">
             <h3>Estate</h3>
             <p class="pkg-price">Quoted after your property visit</p>
@@ -682,7 +748,6 @@
         <div class="offer-box">
           <p class="eyebrow">The Evergreen Holiday Offer</p>
           <h3>A custom display, installed and taken down, for one price.</h3>
-          <div class="offer-timer" data-deadline="2026-11-15T23:59:59-05:00"><span>Offer ends in</span> <strong data-countdown>--d --h --m --s</strong></div>
           <ul class="offer-stack">
             <li>Custom design for your home</li>
             <li>Professional install with clips that won't damage gutters or shingles</li>
@@ -692,36 +757,13 @@
             <li>Rain? We just change the day</li>
           </ul>
           <div class="offer-deals">
-            <div><span>Before Nov 15</span><strong>$200 off</strong> your install</div>
+            <div><span>This season</span><strong>Limited spots</strong> left before Christmas</div>
             <div><span>Book next year</span><strong>15% off</strong> because your design is already done</div>
           </div>
           <p class="offer-terms">Add any extras from the catalog below. 50% deposit at booking, remaining balance after the job. Final price set on your free quote.</p>
           <button type="button" class="btn btn-red" onclick="openModal()">Get Your Free Quote</button>
         </div>
-        <script>
-        (function () {
-          var el = document.querySelector('[data-deadline]');
-          if (!el) return;
-          var out = el.querySelector('[data-countdown]');
-          var end = new Date(el.getAttribute('data-deadline')).getTime();
-          function tick() {
-            var diff = end - Date.now();
-            if (diff <= 0) {
-              el.innerHTML = '<strong>This offer has ended.</strong>';
-              clearInterval(timer);
-              return;
-            }
-            var d = Math.floor(diff / 86400000);
-            var h = Math.floor(diff % 86400000 / 3600000);
-            var m = Math.floor(diff % 3600000 / 60000);
-            var sec = Math.floor(diff % 60000 / 1000);
-            out.textContent = d + 'd ' + h + 'h ' + m + 'm ' + sec + 's';
-          }
-          tick();
-          var timer = setInterval(tick, 1000);
-        })();
-        </script>
-        <p class="pkg-note">Concept renders. Pricing and inclusions subject to home measurement. 50% deposit at booking.</p>
+        <p class="pkg-note">Photos are real Evergreen installs, shown as examples of each level. Pricing and inclusions are set after we measure your home. 50% deposit at booking.</p>
       </div>
     </div>
   </section>
@@ -902,7 +944,7 @@
           </div>
         </article>
         <article class="cat-card" data-cat="decor">
-          <div class="cat-art" aria-hidden="true"><span>Color Themes</span></div>
+          <div class="cat-art cat-art-photo"><img src="cat-color.jpg" alt="Tree wrapped in blue lights beside a warm white roofline" width="800" height="600" loading="lazy"></div>
           <div class="cat-body">
             <h3>Color Themes</h3>
             <p>Candy cane, red and green, or all-white to tie the display together.</p>
@@ -926,21 +968,6 @@
       });
     })();
     </script>
-  </section>
-
-  <!-- ================= PHOTO-LED EXPERIENCE ================= -->
-  <section class="section" style="background:var(--cream); padding-top: 0;">
-    <div class="container">
-      <div class="experience">
-        <span class="example-tag" style="z-index:3;top:16px;bottom:auto;">Example Style</span>
-        <img class="real-img" src="evergreen-experience-wide.webp" alt="Example of a premium home with roofline lighting, a wreath, and landscape lighting, illustrating the style of display Evergreen designs">
-        <div class="experience-overlay" aria-hidden="true"></div>
-        <div class="experience-card">
-          <h3>Designed for Your Home</h3>
-          <p>Every display is measured, custom-cut, and designed to complement your home's architecture, not a generic strand stretched across the roofline.</p>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ================= WHAT'S INCLUDED (FEATURE GRID) ================= -->
@@ -1333,6 +1360,10 @@
         <h2 class="h2" id="faq-heading">Good Questions, Straight Answers.</h2>
       </div>
       <details class="faq-item">
+        <summary>Is it too late to book for this Christmas?</summary>
+        <p>We're still booking, but spots fill up closer to the holidays. Request your free quote now and we'll tell you the next open install date.</p>
+      </details>
+      <details class="faq-item">
         <summary>Will the clips damage my gutters or shingles?</summary>
         <p>No. We don't use nails or staples. Our clips grip the shingle, gutter, or trim and hold through wind, ice, and CT winters without damaging the roof.</p>
       </details>
@@ -1372,7 +1403,7 @@
     <div class="container">
       <div class="final-cta">
         <div class="final-cta-media" aria-hidden="true">
-          <img src="evergreen-hero.webp" alt="" width="768" height="576">
+          <img src="lights-hero.jpg" alt="" width="1800" height="1200" loading="lazy">
         </div>
         <div class="final-cta-overlay" aria-hidden="true"></div>
         <div class="final-cta-inner">
@@ -1451,17 +1482,17 @@
       <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
     </div>
     <div class="modal-body">
-      <p style="font-size:12.5px;font-weight:700;color:var(--red);background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-bottom:16px;">
-        Heads up: we only hang lights purchased through Evergreen, if you have strands from a previous year, we're not able to hang those for you.
+      <p style="font-size:12.5px;font-weight:500;color:var(--muted);background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-bottom:16px;">
+        Every install uses our own commercial-grade lights, so there's nothing for you to buy. (We aren't able to hang lights you already own.)
       </p>
       <div class="form-grid">
         <div class="form-field"><label class="form-label" for="f_fname">First Name *</label><input class="form-input" id="f_fname" type="text" placeholder="Jane" autocomplete="given-name" autocapitalize="words"></div>
-        <div class="form-field"><label class="form-label" for="f_lname">Last Name *</label><input class="form-input" id="f_lname" type="text" placeholder="Smith" autocomplete="family-name" autocapitalize="words"></div>
+        <div class="form-field"><label class="form-label" for="f_lname">Last Name</label><input class="form-input" id="f_lname" type="text" placeholder="Smith" autocomplete="family-name" autocapitalize="words"></div>
         <div class="form-field full"><label class="form-label" for="f_email">Email</label><input class="form-input" id="f_email" type="email" inputmode="email" placeholder="you@email.com" autocomplete="email" autocapitalize="off"></div>
         <div class="form-field full"><label class="form-label" for="f_phone">Cell Phone Number *</label><input class="form-input" id="f_phone" type="tel" inputmode="tel" placeholder="860-000-0000" autocomplete="tel"></div>
         <div class="form-field full"><label class="form-label" for="f_address">Address *</label><input class="form-input" id="f_address" type="text" placeholder="123 Main St" autocomplete="street-address" autocapitalize="words"></div>
         <div class="form-field"><label class="form-label" for="f_city">City *</label><input class="form-input" id="f_city" type="text" placeholder="Columbia" autocomplete="address-level2" autocapitalize="words"></div>
-        <div class="form-field"><label class="form-label" for="f_zip">Zip Code *</label><input class="form-input" id="f_zip" type="text" inputmode="numeric" placeholder="06237" autocomplete="postal-code"></div>
+        <div class="form-field"><label class="form-label" for="f_zip">Zip Code</label><input class="form-input" id="f_zip" type="text" inputmode="numeric" placeholder="06237" autocomplete="postal-code"></div>
         <div class="form-field full"><label class="form-label" for="f_state">State *</label>
           <select class="form-select" id="f_state">
             <option value="CT" selected>Connecticut</option>
@@ -1494,7 +1525,7 @@
       </div>
       <p class="form-consent">By submitting, you agree to let Clear View / Evergreen Holiday Lights text you about your quote, scheduling, and appointment reminders, possibly using automated technology. Message and data rates may apply. We never sell or share your information; it's used only to quote and schedule your install.</p>
       <div id="formStatus" role="status" aria-live="polite"></div>
-      <button class="form-submit" id="submitBtn" onclick="submitForm()">Submit Request</button>
+      <button class="form-submit" id="submitBtn" onclick="submitForm()">Get My Free Quote</button>
       <div class="form-call-link">Or call directly: <a href="tel:+18609663149">(860) 966-3149</a></div>
     </div>
   </div>
@@ -1536,14 +1567,14 @@
     const status = document.getElementById('formStatus');
     const btn = document.getElementById('submitBtn');
     const name = [fname, lname].filter(Boolean).join(' ');
-    if (!fname || !lname || !phone || !street || !city || !zip) {
-      status.innerHTML = '<div class="form-status error">Please fill in your name, phone, and full address.</div>';
+    if (!fname || !phone || !street || !city) {
+      status.innerHTML = '<div class="form-status error">Please fill in your name, cell phone, street address, and town.</div>';
       return;
     }
     btn.disabled = true;
     btn.textContent = 'Sending...';
     status.innerHTML = '';
-    const address = `${street}, ${city}, ${state} ${zip}`;
+    const address = `${street}, ${city}, ${state}${zip ? ' ' + zip : ''}`;
     const fullNotes = [
       `Light placement: ${placement}`,
       heard ? `Heard about us: ${heard}` : '',
@@ -1565,7 +1596,7 @@
       if (!r.ok) {
         status.innerHTML = '<div class="form-status error">Could not save your request. Please call us at (860) 966-3149</div>';
       } else {
-        status.innerHTML = '<div class="form-status success">Thank you! We will respond within 24 hours.</div>';
+        status.innerHTML = '<div class="form-status success">Got it! We&rsquo;ll text you within 24 hours with your quote.</div>';
         setTimeout(() => {
           closeModal();
           ['f_fname','f_lname','f_phone','f_email','f_address','f_city','f_zip','f_notes'].forEach(id => document.getElementById(id).value = '');
@@ -1576,7 +1607,7 @@
       status.innerHTML = '<div class="form-status error">Something went wrong. Please call us at (860) 966-3149</div>';
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Submit Request';
+      btn.textContent = 'Get My Free Quote';
     }
   }
 </script>
@@ -1638,5 +1669,10 @@
 </script>
 
 
+<div class="lb" id="lb" onclick="if(event.target!==this.querySelector('img'))this.classList.remove('open')"><img alt=""><button aria-label="Close photo">&times;</button></div>
+<script>
+document.querySelectorAll('[data-lb]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var lb=document.getElementById('lb');var i=lb.querySelector('img');i.src=a.getAttribute('href');i.alt=a.querySelector('img').alt;lb.classList.add('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('open');});
+</script>
 </body>
 </html>
