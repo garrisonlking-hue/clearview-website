@@ -640,7 +640,8 @@
     });
   }
   var A = load(CLIP_A, 5), B = load(CLIP_B, 4), Z = load(CLIP_Z, 5);
-  var warm = new Image(), multi = new Image();
+  var warm = new Image(), multi = new Image(), first = new Image();
+  first.onload = function () { lastKey = -1; queue(); }; first.src = HD ? 'story/first-hd.webp' : 'story/first-m.webp';
   // first frame immediately, then key frames, then the rest
   function start(img) { if (!img.src) { img.onload = redraw; img.src = img._src; } }
   start(A[0]);
@@ -729,7 +730,9 @@
     var phoneClose = false;
     bg.classList.toggle('on', phoneClose);
     if (phoneClose) { var want = (p > (P.zoomEnd + P.sweepEnd) / 2) ? 'story/close-multi.jpg' : 'story/close-warm.jpg'; if (bg._src !== want) { bg._src = want; bg.style.backgroundImage = 'url(' + want + ')'; } }
-    if (p < P.aEnd) {
+    if (p < 0.012 && ready(first)) {
+      paint(first, 1);
+    } else if (p < P.aEnd) {
       drawSeq(A, (p / P.aEnd) * (A.length - 1));
     } else if (p < P.bEnd) {
       drawSeq(B, ((p - P.aEnd) / (P.bEnd - P.aEnd)) * (B.length - 1));
