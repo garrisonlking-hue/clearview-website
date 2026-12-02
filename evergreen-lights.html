@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#073F2E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* ============ RESET ============ */
     *, *::before, *::after { box-sizing: border-box; }
@@ -27,7 +27,8 @@
     input, textarea, select { font-family: inherit; }
     a { color: inherit; text-decoration: none; }
     ul { list-style: none; }
-    h1, h2, h3 { font-family: 'Sora', 'Inter', sans-serif; }
+    h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+    h3 { font-family: 'Inter', sans-serif; }
     ::selection { background: var(--red); color: white; }
 
     /* ============ TOKENS ============ */
@@ -59,7 +60,7 @@
     /* ============ TYPE ============ */
     .eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
     .eyebrow.on-dark { color: var(--gold); }
-    .h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; color: var(--evergreen); line-height: 1.18; letter-spacing: -0.01em; margin-bottom: 14px; }
+    .h2 { font-size: clamp(32px, 4.2vw, 52px); font-weight: 400; color: var(--evergreen); line-height: 1.18; letter-spacing: -0.01em; margin-bottom: 14px; }
     .h2.on-dark { color: var(--white); }
     .lede { font-size: clamp(15px, 1.5vw, 17.5px); color: var(--muted); line-height: 1.7; max-width: 600px; }
     .lede.on-dark { color: rgba(250,244,232,0.78); }
@@ -148,11 +149,11 @@
     .offer-wrap { position: relative; z-index: 6; margin-top: -78px; }
     @media (max-width: 640px) { .offer-wrap { margin-top: -56px; } }
     .offer-card { background: var(--cream); border-radius: 24px; box-shadow: 0 20px 50px rgba(4,42,32,0.2); padding: clamp(2rem, 5vw, 3rem) clamp(1.4rem, 5vw, 3rem); text-align: center; }
-    .offer-title { font-family: 'Sora', sans-serif; font-weight: 800; color: var(--red); font-size: clamp(24px, 3.6vw, 38px); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 10px; }
+    .offer-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: var(--red); font-size: clamp(24px, 3.6vw, 38px); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 10px; }
     .offer-sub { font-size: clamp(14px,1.6vw,16px); color: var(--evergreen); font-weight: 600; margin-bottom: 30px; }
     .offer-countdown { display: inline-flex; gap: clamp(10px,2vw,20px); background: var(--white); border-radius: 18px; padding: clamp(16px,3vw,26px) clamp(16px,3vw,30px); box-shadow: 0 10px 30px rgba(4,42,32,0.08); margin-bottom: 30px; }
     .cd-box { min-width: 56px; }
-    .cd-num { font-family: 'Sora', sans-serif; font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: var(--evergreen); line-height: 1; }
+    .cd-num { font-family: 'Inter', sans-serif; font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: var(--evergreen); line-height: 1; }
     .cd-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
     @media (max-width: 480px) { .offer-countdown { gap: 10px; padding: 14px 12px; } .cd-box { min-width: 44px; } }
     .offer-avail { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; background: rgba(216,58,52,0.08); border: 1px solid rgba(216,58,52,0.25); color: var(--red-dark); font-size: 13px; font-weight: 700; padding: 12px 20px; border-radius: 14px; max-width: 100%; text-align: left; }
@@ -192,7 +193,7 @@
     @media (max-width: 900px) { .steps-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; } }
     .step-card { background: var(--white); border: 1.5px solid var(--line); border-radius: 18px; padding: 28px 22px; text-align: center; }
-    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--evergreen); color: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 17px; margin: 0 auto 16px; }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--evergreen); color: var(--gold); display: flex; align-items: center; justify-content: center; font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-weight: 700; font-size: 17px; margin: 0 auto 16px; }
     .step-card h3 { font-size: 17.5px; font-weight: 700; color: var(--evergreen); margin-bottom: 8px; }
     .step-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 
@@ -217,7 +218,7 @@
     .review-slide { display: none; }
     .review-slide.active { display: block; }
     .review-stars { color: var(--gold); font-size: 19px; letter-spacing: 3px; margin-bottom: 20px; }
-    .review-quote { font-family: 'Sora', sans-serif; font-size: clamp(19px, 2.6vw, 26px); font-weight: 600; color: var(--evergreen); line-height: 1.5; margin-bottom: 22px; }
+    .review-quote { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(22px, 2.8vw, 30px); font-weight: 400; color: var(--evergreen); line-height: 1.5; margin-bottom: 22px; }
     .review-quote::before { content: '\201C'; } .review-quote::after { content: '\201D'; }
     .review-meta { font-size: 14px; font-weight: 700; color: var(--charcoal); }
     .review-meta span { color: var(--muted); font-weight: 500; }
@@ -271,7 +272,7 @@
     .modal { background: var(--white); border-radius: 22px; width: 560px; max-width: 100%; max-height: 94vh; overflow-y: auto; box-shadow: 0 32px 80px rgba(0,0,0,0.4); }
     .modal-header { padding: 2.2rem 2.2rem 1.3rem; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     @media (max-width: 600px) { .modal-header { padding: 1.8rem 1.4rem 1rem; } }
-    .modal-title { font-family: 'Sora', sans-serif; font-size: 25px; font-weight: 700; color: var(--evergreen); line-height: 1.2; margin-top: 6px; }
+    .modal-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 30px; font-weight: 400; color: var(--evergreen); line-height: 1.2; margin-top: 6px; }
     .modal-sub { font-size: 14px; color: var(--muted); margin-top: 10px; }
     .modal-close { background: var(--cream); width: 34px; height: 34px; border-radius: 50%; font-size: 20px; color: var(--muted); line-height: 1; display: flex; align-items: center; justify-content: center; }
     .modal-close:hover { background: var(--line); color: var(--evergreen); }
@@ -445,7 +446,7 @@
     .lb button { position:absolute; top:14px; right:16px; width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.15); color:#fff; font-size:26px; cursor:pointer; }
     .trust-bar { list-style:none; display:flex; flex-wrap:wrap; gap:10px 28px; margin:0; padding:0; }
     .trust-bar li { font-size:14px; color:var(--charcoal); display:flex; align-items:baseline; gap:7px; }
-    .trust-bar strong { font-family:'Sora',sans-serif; font-size:17px; color:var(--evergreen); }
+    .trust-bar strong { font-family:'Inter',sans-serif; font-weight:700; font-size:17px; color:var(--evergreen); }
     @media (max-width:760px){ .trust-bar{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; text-align:left; } .trust-bar li{ flex-direction:column; gap:0; font-size:12.5px; } .top-offer .btn{ width:100%; } }
     .work-dark { background:radial-gradient(ellipse at 50% 0%, #0d4a37 0%, var(--forest) 60%); color:var(--cream); }
     .work-dark .h2 { color:#fff; }
@@ -464,6 +465,55 @@
     .crew-text p { color:rgba(250,244,232,.78) !important; }
     .crew-photos { grid-template-columns:1fr 1fr !important; }
     section[id] { scroll-margin-top: 96px; }
+    .section-head .eyebrow { display:none; }
+    #real-install .section-head .eyebrow { display:block; }
+    /* gallery v2: masonry */
+    .gal-grid { display:block !important; columns:3 280px; column-gap:14px; grid-template-areas:none !important; grid-template-rows:none !important; }
+    .gal-tile { display:block; break-inside:avoid; margin:0 0 14px; aspect-ratio:auto !important; border-radius:16px; overflow:hidden; }
+    .gal-tile img { position:static !important; width:100%; height:auto !important; display:block; }
+    @media (max-width:760px){ .gal-grid { columns:2 150px; column-gap:10px; } .gal-tile { margin-bottom:10px; border-radius:12px; } }
+    /* ---------- six moods ---------- */
+    .mz { background:#07120d; color:#fff; padding:clamp(56px,9vw,110px) 0 clamp(48px,7vw,84px); text-align:center; }
+    .mz-eyebrow { font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#E9B949; margin:0 0 10px; }
+    .mz-title { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(30px,4.4vw,54px); line-height:1.08; color:#fff; margin:0 0 clamp(22px,3.5vw,40px); }
+    .mz-stage { position:relative; aspect-ratio:16/9; max-width:1180px; margin:0 auto; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 30px 80px rgba(0,0,0,.55); }
+    .mz-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s ease; }
+    .mz-img.on { opacity:1; }
+    .mz-pills { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:clamp(20px,3vw,30px) auto 0; max-width:900px; }
+    .mz-pills button { font:inherit; font-size:14px; font-weight:600; color:rgba(255,255,255,.88); background:transparent; border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:9px 16px 9px 12px; min-height:42px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background .2s, color .2s, border-color .2s; }
+    .mz-pills button:hover { border-color:rgba(255,255,255,.5); }
+    .mz-pills button[aria-checked="true"] { background:#fff; color:#07120d; border-color:#fff; }
+    .mz-pills i { width:14px; height:14px; border-radius:50%; display:inline-block; box-shadow:0 0 0 1px rgba(255,255,255,.35); }
+    .mz-label { width:100%; font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:2px; }
+    .mz-extras { margin-top:16px; }
+    .mz-pills button:disabled { opacity:.35; cursor:default; }
+    .mz-cta { margin-top:clamp(22px,3vw,30px); }
+    @media (max-width:640px){ .mz-pills button { font-size:13px; padding:8px 12px 8px 10px; } .mz-stage { border-radius:12px; } }
+    /* ---------- scroll story (opening shot) ---------- */
+    .story { position:relative; height:400vh; background:#0b1510; z-index:0; }
+    .story-pin { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
+    .story-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+    .story-bg { position:absolute; inset:-40px; background:#120c08 center/cover no-repeat; filter:blur(28px) brightness(.6) saturate(1.2); opacity:0; transition:opacity .4s ease; }
+    .story-bg.on { opacity:1; }
+    .story-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 34%), linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 18%); }
+    .story-cap { position:absolute; left:clamp(20px,5vw,64px); bottom:clamp(28px,7vh,72px); max-width:min(560px,86vw); color:#fff; opacity:0; transform:translateY(10px); transition:opacity .45s ease, transform .45s ease; pointer-events:none; text-shadow:0 2px 16px rgba(0,0,0,.45); }
+    .story-cap.on { opacity:1; transform:none; }
+    .story-cap-title { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(30px,4.6vw,58px); line-height:1.05; letter-spacing:-.01em; margin:0 0 8px; color:#fff; }
+    .story-cap-text { font-size:clamp(14px,1.3vw,17px); line-height:1.5; color:rgba(255,255,255,.86); margin:0; }
+    .story-hint { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); color:#fff; font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:8px; transition:opacity .4s; text-shadow:0 1px 8px rgba(0,0,0,.5); }
+    .story-hint span { width:1px; height:28px; background:linear-gradient(#fff,transparent); animation:hintdrop 1.6s ease-in-out infinite; }
+    .story-hint.off { opacity:0; }
+    @keyframes hintdrop { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+    @media (max-width:640px){ .story { height:360vh; } }
+    /* header: full on load, logo only while the story plays */
+    .site-header .nav-card, .site-header .main-nav, .site-header .header-actions, .site-header .brand-sep, .site-header .brand-cv-logo { transition:opacity .35s ease, background .35s ease, box-shadow .35s ease; }
+    body.immersive .site-header .nav-card { background:transparent; box-shadow:none; }
+    body.immersive .site-header .main-nav, body.immersive .site-header .header-actions, body.immersive .site-header .brand-lockup { opacity:0; pointer-events:none; }
+    .story-emblem { position:fixed; top:18px; left:clamp(16px,3vw,32px); z-index:60; width:46px; height:46px; border-radius:50%; box-shadow:0 4px 16px rgba(0,0,0,.35); opacity:0; transform:scale(.9); transition:opacity .35s ease, transform .35s ease; pointer-events:none; }
+    body.immersive .story-emblem { opacity:1; transform:none; pointer-events:auto; }
+    @media (max-width:640px){ .story-emblem { width:40px; height:40px; top:14px; } }
+    body.immersive .mobile-sticky-cta { transform:translateY(110%); }
+    .mobile-sticky-cta { transition:transform .35s ease; }
   </style>
 </head>
 <style id="cv-navfix">
@@ -510,9 +560,9 @@
 
     <nav class="main-nav" aria-label="Primary">
       <a href="#packages">Packages</a>
-      <a href="#bulbs">Bulbs</a>
+      <a href="#moods">Colors</a>
       <a href="#real-install">Our Work</a>
-      <a href="#how-it-works">How It Works</a>
+      <a href="#whats-included">What&rsquo;s Included</a>
       <a href="#reviews">Reviews</a>
       <a href="about.html">About</a>
     </nav>
@@ -533,7 +583,7 @@
     <a href="#packages" onclick="closeMobileMenu()">Packages</a>
     <a href="#services" onclick="closeMobileMenu()">What's Included</a>
     <a href="#real-install" onclick="closeMobileMenu()">Our Work</a>
-    <a href="#how-it-works" onclick="closeMobileMenu()">How It Works</a>
+    <a href="#whats-included" onclick="closeMobileMenu()">What&rsquo;s Included</a>
     <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
     <a href="about.html" onclick="closeMobileMenu()">About</a>
     <a href="tel:+18609663149" onclick="closeMobileMenu()">Call (860) 966-3149</a>
@@ -541,57 +591,257 @@
   </nav>
 </header>
 
-<!-- ================= HERO ================= -->
-<section class="hero" id="top">
-  <div class="hero-media">
-    <picture><source media="(max-width: 760px)" srcset="lights-hero-m.jpg"><img src="lights-hero.jpg" alt="A Connecticut home lit by our crew: warm white lights on every roofline, dormer, balcony, column and front-yard tree" width="1800" height="1200" fetchpriority="high"></picture>
-  </div>
-  <div class="hero-overlay" aria-hidden="true"></div>
-
-  <div class="container hero-inner">
-    <div class="hero-content">
-      <div class="hero-badge">Full-Service Holiday Lighting</div>
-      <h1 class="hero-title">Christmas Magic, Done for You.</h1>
-      <p class="hero-desc">Custom design, professional installation, maintenance, takedown, and storage, all handled by one local team.</p>
-      <div class="hero-buttons">
-        <button class="btn btn-red" onclick="openModal()">Get Your Free Quote</button>
-        <a href="#real-install" class="link-arrow on-dark">See Our Work</a>
-      </div>
-      <p class="hero-trust">
-        <span class="stars" aria-hidden="true">★★★★★</span>
-        80+ five-star reviews &bull; Local Connecticut team
-      </p>
+<!-- ================= SCROLL STORY (opening shot) ================= -->
+<section class="story" id="top" aria-label="Watch our crew install holiday lights on a Connecticut home, from daylight to night">
+  <a href="#top" class="story-emblem-link" aria-label="Back to top"><img class="story-emblem" src="cv-emblem.png" alt="Clear View Window Co." width="46" height="46"></a>
+  <div class="story-pin">
+    <div class="story-bg" id="storyBg" aria-hidden="true"></div>
+    <canvas class="story-canvas" id="storyCanvas" role="img" aria-label="Timelapse of our crew installing warm white C9 lights on a brick home, then night falls and the lights turn on"></canvas>
+    <div class="story-shade" aria-hidden="true"></div>
+    <div class="story-cap" id="storyCap" aria-live="polite">
+      <h2 class="story-cap-title" id="capTitle"></h2>
+      <p class="story-cap-text" id="capText"></p>
     </div>
-  </div>
-
-  <div class="hero-lights" aria-hidden="true">
-    <svg viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,7 C120,25 240,-3 360,7 C480,25 600,-3 720,7 C840,25 960,-3 1080,7 C1200,25 1320,-3 1440,7"
-            fill="none" stroke="rgba(250,244,232,0.22)" stroke-width="1.5"/>
-      <g style="filter:drop-shadow(0 0 4px rgba(233,185,73,0.55));">
-        <circle cx="60"  cy="13" r="3.2" fill="#FAF4E8"/>
-        <circle cx="180" cy="4"  r="3.2" fill="#E9B949"/>
-        <circle cx="300" cy="13" r="3.2" fill="#FAF4E8"/>
-        <circle cx="420" cy="4"  r="3.2" fill="#E9B949"/>
-        <circle cx="540" cy="13" r="3.2" fill="#FAF4E8"/>
-        <circle cx="660" cy="4"  r="3.2" fill="#E9B949"/>
-        <circle cx="780" cy="13" r="3.2" fill="#FAF4E8"/>
-        <circle cx="900" cy="4"  r="3.2" fill="#E9B949"/>
-        <circle cx="1020" cy="13" r="3.2" fill="#FAF4E8"/>
-        <circle cx="1140" cy="4"  r="3.2" fill="#E9B949"/>
-        <circle cx="1260" cy="13" r="3.2" fill="#FAF4E8"/>
-        <circle cx="1380" cy="4"  r="3.2" fill="#E9B949"/>
-      </g>
-    </svg>
+    <div class="story-hint" id="storyHint" aria-hidden="true">Scroll<span></span></div>
   </div>
 </section>
+<script>
+(function () {
+  var story = document.getElementById('top');
+  var cv = document.getElementById('storyCanvas');
+  if (!story || !cv) return;
+  var ctx = cv.getContext('2d');
+  var off = document.createElement('canvas'), octx = off.getContext('2d');
+  var header = document.querySelector('.site-header');
 
+  function seq(dir, pre, n) { var a = []; for (var i = 1; i <= n; i++) a.push('story/' + dir + '/' + pre + ('00' + i).slice(-3) + '.webp'); return a; }
+  var HD = (window.innerWidth >= 900) && (window.innerWidth / window.innerHeight >= 1);
+  var CLIP_A = HD ? seq('ah', 'a', 75) : seq('a', 'a', 90), CLIP_B = HD ? seq('bh', 'b', 40) : seq('b', 'b', 50), CLIP_Z = HD ? seq('zh', 'z', 70) : seq('z', 'z', 80);
+  /* Scroll map (0..1 of the story section) */
+  var P = { aEnd: 0.40, bEnd: 0.54, zoomEnd: 0.80, sweepEnd: 0.95 };
+  /* Zoom target on the night frame (fractions of the image) */
+  var ZX = 0.59, ZY = 0.40, ZMAX = 3.6;
+
+  var CAPS = [
+    [0.00, 0.05, '', ''],
+    [0.05, 0.19, 'The crew arrives.', 'The same insured local team that cleans your windows.'],
+    [0.19, 0.36, 'Every roofline, custom-cut.', 'C9 bulbs clipped to gutters and peaks. No nails, no staples.'],
+    [0.36, 0.44, 'Ready before dark.', ''],
+    [0.42, 0.55, 'Then the sun goes down.', ''],
+    [0.55, 0.81, 'Let it glow.', 'Commercial-grade C9 LEDs, clipped to your gutters.'],
+    [0.81, 1.01, 'Any color you want.', 'Warm white, classic multicolor, candy cane and more.']
+  ];
+
+  function load(list, every) {
+    return list.map(function (src, i) {
+      var img = new Image(); img.decoding = 'async';
+      img._src = src; img._prio = (i % every === 0);
+      return img;
+    });
+  }
+  var A = load(CLIP_A, 5), B = load(CLIP_B, 4), Z = load(CLIP_Z, 5);
+  var warm = new Image(), multi = new Image();
+  // first frame immediately, then key frames, then the rest
+  function start(img) { if (!img.src) { img.onload = redraw; img.src = img._src; } }
+  start(A[0]);
+  A.concat(B, Z).filter(function (i) { return i._prio; }).forEach(start);
+  setTimeout(function () {
+    A.concat(B, Z).forEach(start);
+    warm.onload = multi.onload = redraw; warm.src = HD ? 'story/close-warm-hd.jpg' : 'story/close-warm.jpg'; multi.src = HD ? 'story/close-multi-hd.jpg' : 'story/close-multi.jpg';
+  }, 400);
+
+  function ready(img) { return img && img.complete && img.naturalWidth; }
+  function drawSeq(list, f) {
+    var i = Math.floor(f), t = f - i, a = list[i], b = list[Math.min(i + 1, list.length - 1)];
+    if (ready(a) && ready(b)) { paint(a, 1); if (t > 0.02) paint(b, t); return; }
+    paint(nearest(list, f), 1);
+  }
+  function nearest(list, f) {          // best loaded frame near f
+    var i = Math.round(f);
+    for (var d = 0; d < list.length; d++) {
+      if (ready(list[i - d])) return list[i - d];
+      if (ready(list[i + d])) return list[i + d];
+    }
+    return null;
+  }
+  var pending = false, lastKey = -1, cw = 0, ch = 0;
+  function queue() { if (!pending) { pending = true; requestAnimationFrame(draw); } }
+  function redraw() { lastKey = -1; queue(); }
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = cv.width = Math.round(cv.clientWidth * dpr); ch = cv.height = Math.round(cv.clientHeight * dpr);
+    story.style.marginTop = header ? (-header.offsetHeight) + 'px' : '0';
+    lastKey = -1; queue();
+  }
+  function fit(img, cover) {            // cover; on tall screens keep the whole house width readable
+    var iw = img.naturalWidth, ih = img.naturalHeight, portrait = cw / ch < 1;
+    var s = portrait ? cw * 1.3 / iw : Math.max(cw / iw, ch / ih);
+    return { s: s, x: (cw - iw * s) * 0.5, y: (ch - ih * s) * (portrait ? 0.4 : 0.5) };
+  }
+  function paint(img, alpha, zoom, zx, zy, cover) {
+    if (!ready(img)) return false;
+    var f = fit(img, cover), iw = img.naturalWidth, ih = img.naturalHeight;
+    var s = f.s * (zoom || 1), dw = iw * s, dh = ih * s;
+    var dx = f.x, dy = f.y;
+    if (zoom && zoom > 1) {    // keep the zoom point anchored as we push in
+      var px = f.x + zx * iw * f.s, py = f.y + zy * ih * f.s;
+      dx = px - zx * dw; dy = py - zy * dh;
+    }
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    if (dy > 0) {     // tall screens: blend sky above and ground below into solid color
+      var c = edges(img), fade = Math.min(dh * 0.22, 160);
+      ctx.fillStyle = c[0]; ctx.fillRect(0, 0, cw, dy + 1);
+      var g = ctx.createLinearGradient(0, dy, 0, dy + fade); g.addColorStop(0, c[0]); g.addColorStop(1, c[0].replace('rgb', 'rgba').replace(')', ',0)'));
+      ctx.fillStyle = g; ctx.fillRect(0, dy, cw, fade);
+      var by = dy + dh;
+      ctx.fillStyle = c[1]; ctx.fillRect(0, by - 1, cw, ch - by + 1);
+      var g2 = ctx.createLinearGradient(0, by - fade, 0, by); g2.addColorStop(0, c[1].replace('rgb', 'rgba').replace(')', ',0)')); g2.addColorStop(1, c[1]);
+      ctx.fillStyle = g2; ctx.fillRect(0, by - fade, cw, fade);
+    }
+    ctx.globalAlpha = 1; return true;
+  }
+  var probe = document.createElement('canvas'); probe.width = probe.height = 8; var pctx = probe.getContext('2d', { willReadFrequently: true });
+  function edges(img) {       // average color of the top and bottom strips (cached per image)
+    if (img._edges) return img._edges;
+    var iw = img.naturalWidth, ih = img.naturalHeight, out = [];
+    [[0, ih * 0.06], [ih * 0.94, ih * 0.06]].forEach(function (r) {
+      pctx.clearRect(0, 0, 8, 8); pctx.drawImage(img, 0, r[0], iw, r[1], 0, 0, 1, 1);
+      var d = pctx.getImageData(0, 0, 1, 1).data; out.push('rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')');
+    });
+    return (img._edges = out);
+  }
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function clamp(t) { return Math.max(0, Math.min(1, t)); }
+
+  var capEl = document.getElementById('storyCap'), capT = document.getElementById('capTitle'), capX = document.getElementById('capText');
+  var hint = document.getElementById('storyHint'), curCap = -1, bg = document.getElementById('storyBg');
+  function progress() {
+    var r = story.getBoundingClientRect(), total = story.offsetHeight - window.innerHeight;
+    return clamp(-r.top / total);
+  }
+  function draw() {
+    pending = false;
+    var p = progress(), key = Math.round(p * 4000);
+    document.body.classList.toggle('immersive', window.scrollY > 24 && story.getBoundingClientRect().bottom > 90);
+    if (key === lastKey) return; lastKey = key;
+    ctx.clearRect(0, 0, cw, ch);
+    var phoneClose = false;
+    bg.classList.toggle('on', phoneClose);
+    if (phoneClose) { var want = (p > (P.zoomEnd + P.sweepEnd) / 2) ? 'story/close-multi.jpg' : 'story/close-warm.jpg'; if (bg._src !== want) { bg._src = want; bg.style.backgroundImage = 'url(' + want + ')'; } }
+    if (p < P.aEnd) {
+      drawSeq(A, (p / P.aEnd) * (A.length - 1));
+    } else if (p < P.bEnd) {
+      drawSeq(B, ((p - P.aEnd) / (P.bEnd - P.aEnd)) * (B.length - 1));
+    } else if (p < P.zoomEnd) {
+      drawSeq(Z, ((p - P.bEnd) / (P.zoomEnd - P.bEnd)) * (Z.length - 1));
+    } else {
+      paint(warm, 1, 0, 0, 0, true);
+      var sw = clamp((p - P.zoomEnd) / (P.sweepEnd - P.zoomEnd));
+      if (sw > 0 && ready(multi)) {   // soft left-to-right blend from warm white to multicolor
+        if (off.width !== cw || off.height !== ch) { off.width = cw; off.height = ch; }
+        var main = ctx; ctx = octx; octx.globalCompositeOperation = 'source-over'; octx.clearRect(0, 0, cw, ch);
+        paint(multi, 1, 0, 0, 0, true); ctx = main;
+        var feather = cw * (cw / ch < 1 ? 0.6 : 0.18), edge = sw * (cw + feather);
+        var gm = octx.createLinearGradient(edge - feather, 0, edge, 0);
+        gm.addColorStop(0, 'rgba(0,0,0,1)'); gm.addColorStop(1, 'rgba(0,0,0,0)');
+        octx.globalCompositeOperation = 'destination-in'; octx.fillStyle = gm; octx.fillRect(0, 0, cw, ch);
+        octx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(off, 0, 0);
+      }
+    }
+    for (var k = 0; k < CAPS.length; k++) {
+      if (p >= CAPS[k][0] && p < CAPS[k][1]) {
+        if (k !== curCap) {
+          curCap = k; capEl.classList.remove('on');
+          (function (c) { setTimeout(function () { capT.textContent = c[2]; capX.textContent = c[3]; if (c[2]) capEl.classList.add('on'); }, 180); })(CAPS[k]);
+        }
+        break;
+      }
+    }
+    hint.classList.toggle('off', p > 0.02);
+  }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', size);
+  size();
+})();
+</script>
+
+
+<!-- ================= SIX MOODS ================= -->
+<section class="mz" id="moods" aria-labelledby="mz-heading">
+  <div class="container">
+    <p class="mz-eyebrow">Pick your colors</p>
+    <h2 class="mz-title" id="mz-heading">Same house, six moods</h2>
+    <div class="mz-stage">
+      <img class="mz-img on" data-mood="warm" src="story/moods/1-warm.jpg" srcset="story/moods/1-warm-m.jpg 900w, story/moods/1-warm.jpg 1600w" sizes="(max-width:760px) 100vw, 1180px" alt="The same brick home at night with warm white Christmas lights" width="1600" height="900">
+      <img class="mz-img" data-mood="cool" src="story/moods/2-cool.jpg" srcset="story/moods/2-cool-m.jpg 900w, story/moods/2-cool.jpg 1600w" sizes="(max-width:760px) 100vw, 1180px" alt="The same brick home at night with cool white Christmas lights" width="1600" height="900" loading="lazy">
+      <img class="mz-img" data-mood="multi" src="story/moods/3-multi.jpg" srcset="story/moods/3-multi-m.jpg 900w, story/moods/3-multi.jpg 1600w" sizes="(max-width:760px) 100vw, 1180px" alt="The same brick home at night with classic multicolor Christmas lights" width="1600" height="900" loading="lazy">
+      <img class="mz-img" data-mood="candy" src="story/moods/4-candy.jpg" srcset="story/moods/4-candy-m.jpg 900w, story/moods/4-candy.jpg 1600w" sizes="(max-width:760px) 100vw, 1180px" alt="The same brick home at night with candy cane Christmas lights" width="1600" height="900" loading="lazy">
+      <img class="mz-img" data-mood="redgreen" src="story/moods/5-redgreen.jpg" srcset="story/moods/5-redgreen-m.jpg 900w, story/moods/5-redgreen.jpg 1600w" sizes="(max-width:760px) 100vw, 1180px" alt="The same brick home at night with red & green Christmas lights" width="1600" height="900" loading="lazy">
+      <img class="mz-img" data-mood="icy" src="story/moods/6-icy.jpg" srcset="story/moods/6-icy-m.jpg 900w, story/moods/6-icy.jpg 1600w" sizes="(max-width:760px) 100vw, 1180px" alt="The same brick home at night with icy blue & white Christmas lights" width="1600" height="900" loading="lazy">
+    </div>
+    <div class="mz-pills" role="radiogroup" aria-label="Light color">
+      <span class="mz-label">Colors</span>
+      <button type="button" role="radio" aria-checked="true" data-mood-btn="warm"><i style="background:#ffcf7a"></i>Warm white</button>
+      <button type="button" role="radio" aria-checked="false" data-mood-btn="cool"><i style="background:#eef4ff"></i>Cool white</button>
+      <button type="button" role="radio" aria-checked="false" data-mood-btn="multi"><i style="background:conic-gradient(#e53935 0 25%,#43a047 0 50%,#1e88e5 0 75%,#fbc02d 0)"></i>Classic multicolor</button>
+      <button type="button" role="radio" aria-checked="false" data-mood-btn="candy"><i style="background:linear-gradient(90deg,#e53935 50%,#fff 50%)"></i>Candy cane</button>
+      <button type="button" role="radio" aria-checked="false" data-mood-btn="redgreen"><i style="background:linear-gradient(90deg,#e53935 50%,#43a047 50%)"></i>Red & green</button>
+      <button type="button" role="radio" aria-checked="false" data-mood-btn="icy"><i style="background:linear-gradient(90deg,#64b5f6 50%,#eef4ff 50%)"></i>Icy blue & white</button>
+    </div>
+    <div class="mz-pills mz-extras" aria-label="Extras">
+      <span class="mz-label">Add</span>
+      <button type="button" aria-pressed="false" data-extra="B">Bushes</button>
+      <button type="button" aria-pressed="false" data-extra="W">Window wraps</button>
+      <button type="button" aria-pressed="false" data-extra="R">Wreaths</button>
+    </div>
+    <button type="button" class="btn btn-red mz-cta" id="mzCta">Get a free quote in <span id="mzName">Warm white</span></button>
+  </div>
+  <script>
+  (function () {
+    var stage = document.querySelector('.mz-stage'), btns = document.querySelectorAll('[data-mood-btn]'), xb = document.querySelectorAll('[data-extra]');
+    var HAVE = { B: 1, W: 1, R: 1, BW: 1, BR: 1, WR: 1, BWR: 1 };   // extras pictures available
+    var mood = 'warm', ex = { B: false, W: false, R: false }, cache = {};
+    function key() { return ['B', 'W', 'R'].filter(function (k) { return ex[k]; }).join(''); }
+    function img(src, alt) {
+      if (cache[src]) return cache[src];
+      var i = document.createElement('img'); i.className = 'mz-img'; i.alt = alt; i.width = 1600; i.height = 900;
+      i.srcset = src.replace('.jpg', '-m.jpg') + ' 900w, ' + src + ' 1600w'; i.sizes = '(max-width:760px) 100vw, 1180px'; i.src = src;
+      stage.appendChild(i); return (cache[src] = i);
+    }
+    function render() {
+      var k = key(), show;
+      if (k && mood === 'warm') show = img('story/extras/x-' + k + '.jpg', 'The same home with warm white lights and the extras you picked');
+      else show = document.querySelector('.mz-img[data-mood="' + mood + '"]');
+      stage.querySelectorAll('.mz-img').forEach(function (i) { i.classList.toggle('on', i === show); });
+      btns.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.moodBtn === mood); });
+      xb.forEach(function (b) {
+        b.setAttribute('aria-pressed', ex[b.dataset.extra]);
+        var next = Object.assign({}, ex); next[b.dataset.extra] = !next[b.dataset.extra];
+        var nk = ['B', 'W', 'R'].filter(function (q) { return next[q]; }).join('');
+        b.disabled = !!nk && !HAVE[nk] && !ex[b.dataset.extra];
+      });
+      var names = [document.querySelector('[data-mood-btn="' + mood + '"]').textContent.trim()];
+      if (ex.B) names.push('bushes'); if (ex.W) names.push('window wraps'); if (ex.R) names.push('wreaths');
+      document.getElementById('mzName').textContent = names.join(' + ');
+    }
+    btns.forEach(function (b) { b.onclick = function () { mood = b.dataset.moodBtn; if (mood !== 'warm') ex = { B: false, W: false, R: false }; render(); }; });
+    xb.forEach(function (b) { b.onclick = function () { ex[b.dataset.extra] = !ex[b.dataset.extra]; if (key()) mood = 'warm'; render(); }; });
+    document.getElementById('mzCta').onclick = function () {
+      openModal(); var n = document.getElementById('f_notes'), t = 'Design picked: ' + document.getElementById('mzName').textContent;
+      if (n) n.value = (t + '\n' + n.value.replace(/^(Color|Design) picked:.*\n?/, '')).trim();
+    };
+    render();
+  })();
+  </script>
+</section>
 
 <!-- ================= EARLY-BIRD OFFER ================= -->
 <div class="top-offer">
     <div class="container top-offer-inner">
       <ul class="trust-bar">
-        <li><strong>★ 5.0</strong> 80+ Google reviews</li>
+        <li><strong>★ 4.9</strong> 90+ Google reviews</li>
         <li><strong>$1M</strong> insured through Hiscox</li>
         <li><strong>All-in</strong> install, fixes, takedown &amp; storage</li>
         <li><strong>Local</strong> Connecticut crew, not a subcontractor</li>
@@ -602,21 +852,26 @@
 
   <main id="main">
 
-  <!-- ================= REAL INSTALL ================= -->
+    <!-- ================= REAL INSTALL ================= -->
   <section class="section work-dark" id="real-install" aria-labelledby="install-heading">
     <div class="container">
       <div class="section-head center">
         <div class="eyebrow">Our Work</div>
-        <h2 class="h2" id="install-heading">Real Homes We&rsquo;ve Lit Up.</h2>
+        <h2 class="h2" id="install-heading">Real homes we&rsquo;ve lit</h2>
         <p class="lede">These are real Connecticut homes our own crew designed and installed.</p>
       </div>
 
       <div class="gal-grid">
-        <a class="gal-tile g-a" href="gal-1802.jpg" data-lb><img src="gal-1802.jpg" alt="A wooded hillside home lit up behind the trees" loading="lazy"></a>
-        <a class="gal-tile g-b" href="gal-7142.jpg" data-lb><img src="gal-7142.jpg" alt="Brick home with three lit gables under a full moon" loading="lazy"></a>
-        <a class="gal-tile g-c" href="gal-1993.jpg" data-lb><img src="gal-1993.jpg" alt="Brick colonial with every gable edge lit" loading="lazy"></a>
-        <a class="gal-tile g-d" href="gal-1996.jpg" data-lb><img src="gal-1996.jpg" alt="Tree wrapped in blue lights beside a warm white roofline" loading="lazy"></a>
-        <a class="gal-tile g-e" href="gal-9638.jpg" data-lb><img src="gal-9638.jpg" alt="Lit entry gable, garage and long roofline on a stone ranch" loading="lazy"></a>
+        <a class="gal-tile" href="gal-tan-crew.jpg" data-lb><img src="gal-tan-crew.jpg" alt="Our installer on a ladder outlining the windows of a two-story home, with lit trees and walkway" loading="lazy"></a>
+        <a class="gal-tile" href="gal-7142.jpg" data-lb><img src="gal-7142.jpg" alt="Brick home with three lit gables under a full moon" loading="lazy"></a>
+        <a class="gal-tile" href="gal-colonial-front.jpg" data-lb><img src="gal-colonial-front.jpg" alt="Stone-front colonial with lit roofline, dormers, balcony rail and wrapped columns" loading="lazy"></a>
+        <a class="gal-tile" href="gal-tan-side.jpg" data-lb><img src="gal-tan-side.jpg" alt="Side wing of a home with every window outlined in warm white C9 bulbs and two wrapped evergreens" loading="lazy"></a>
+        <a class="gal-tile" href="gal-1993.jpg" data-lb><img src="gal-1993.jpg" alt="Brick colonial with every gable edge lit" loading="lazy"></a>
+        <a class="gal-tile" href="gal-detail-window.jpg" data-lb><img src="gal-detail-window.jpg" alt="Close-up of C9 bulbs outlining a window and running down a stone corner, with a wrapped evergreen" loading="lazy"></a>
+        <a class="gal-tile" href="gal-1802.jpg" data-lb><img src="gal-1802.jpg" alt="A wooded hillside home lit up behind the trees" loading="lazy"></a>
+        <a class="gal-tile" href="gal-tree-wrap.jpg" data-lb><img src="gal-tree-wrap.jpg" alt="A bare tree wrapped in warm white lights next to a lit roofline" loading="lazy"></a>
+        <a class="gal-tile" href="gal-9638.jpg" data-lb><img src="gal-9638.jpg" alt="Lit entry gable, garage and long roofline on a stone ranch" loading="lazy"></a>
+        <a class="gal-tile" href="gal-1996.jpg" data-lb><img src="gal-1996.jpg" alt="Tree wrapped in blue lights beside a warm white roofline" loading="lazy"></a>
       </div>
       <div class="crew-strip">
         <div class="crew-text">
@@ -647,12 +902,12 @@
   </section>
 
   <!-- ================= SERVICE INTRODUCTION ================= -->
-  <section class="section" id="services" style="background:var(--white);" aria-labelledby="services-heading">
+  <section class="section" id="services" style="background:var(--cream);" aria-labelledby="services-heading">
     <div class="container">
       <div class="intro-grid">
         <div>
           <div class="eyebrow">What's Included</div>
-          <h2 class="h2" id="services-heading">One Team, Every Detail of Your Display.</h2>
+          <h2 class="h2" id="services-heading">One local team handles everything</h2>
           <p class="lede">From the first sketch to next year's storage bin, Evergreen handles the entire season so you don't have to touch a ladder.</p>
           <div class="intro-benefits">
             <div class="intro-benefit">
@@ -691,7 +946,7 @@
     <div class="container">
       <div class="section-head center">
         <div class="eyebrow">Pick Your Package</div>
-        <h2 class="h2" id="packages-heading">Choose Your Display.</h2>
+        <h2 class="h2" id="packages-heading">Choose your package</h2>
         <p class="lede">Every package starts with the same custom design and clean install. Pick the level of display you want.</p>
       </div>
 
@@ -744,7 +999,6 @@
       </div>
 
       <div class="pkg-footer">
-        <p class="pkg-link"><a href="#bulbs" class="link-arrow">Next: choose your bulb style</a></p>
         <div class="offer-box">
           <p class="eyebrow">The Evergreen Holiday Offer</p>
           <h3>A custom display, installed and taken down, for one price.</h3>
@@ -768,106 +1022,13 @@
     </div>
   </section>
 
-  <!-- ================= BULB PICKER ================= -->
-  <section class="section" id="bulbs" style="background:var(--white);" aria-labelledby="bulbs-heading">
-    <div class="container">
-      <div class="section-head center">
-        <div class="eyebrow">Choose Your Bulbs</div>
-        <h2 class="h2" id="bulbs-heading">Pick Your Glow.</h2>
-        <p class="lede">Slide through the styles and see how each one looks. Every strand is commercial-grade C9 LED.</p>
-      </div>
-
-      <div class="bulb-picker" data-bulb-picker>
-        <div class="bulb-stage">
-          <div class="bulb-strand" data-strand aria-hidden="true"></div>
-          <div class="bulb-info">
-            <h3 data-name>Warm White</h3>
-            <p data-desc></p>
-          </div>
-        </div>
-        <div class="bulb-controls">
-          <button type="button" class="bulb-nav" data-prev aria-label="Previous bulb style">&#8249;</button>
-          <input type="range" class="bulb-range" min="0" max="5" step="1" value="0" data-range aria-label="Choose a bulb style">
-          <button type="button" class="bulb-nav" data-next aria-label="Next bulb style">&#8250;</button>
-        </div>
-        <div class="bulb-dots" data-dots></div>
-      </div>
-        <p class="pkg-link bulb-link"><a href="#packages" class="link-arrow">Back to packages</a></p>
-    </div>
-  </section>
-
-  <script>
-  (function () {
-    var options = [
-      { name: 'Warm White', desc: 'The classic golden glow. Soft C9 bulbs that look like the holiday lights you grew up with, and work on every home.', colors: ['#FFE2A8'] },
-      { name: 'Cool White', desc: 'Crisp, bright white with a modern look. Clean and sharp on homes with dark trim or modern lines.', colors: ['#F4F8FF'] },
-      { name: 'Candy Cane', desc: 'Red and white alternating bulbs for a classic, playful look. Great on porches, posts, and walkways.', colors: ['#D83A34', '#FFFDF8'] },
-      { name: 'Red & Green', desc: 'Traditional holiday colors, alternating across the strand for a timeless display.', colors: ['#D83A34', '#2E9E4F'] },
-      { name: 'Multicolor', desc: 'A full mix of C9 colors for a bold, family-friendly display.', colors: ['#D83A34', '#E9B949', '#2E9E4F', '#3B82F6', '#A855F7'] },
-      { name: 'Blue', desc: 'Cool blue bulbs that stand out against snow and give a winter feel.', colors: ['#3B82F6'] }
-    ];
-    var root = document.querySelector('[data-bulb-picker]');
-    if (!root) return;
-    var strand = root.querySelector('[data-strand]');
-    var nameEl = root.querySelector('[data-name]');
-    var descEl = root.querySelector('[data-desc]');
-    var range = root.querySelector('[data-range]');
-    var dots = root.querySelector('[data-dots]');
-    var prev = root.querySelector('[data-prev]');
-    var next = root.querySelector('[data-next]');
-    var BULBS = 18;
-    var index = 0;
-    range.max = options.length - 1;
-    options.forEach(function (o, i) {
-      var d = document.createElement('button');
-      d.type = 'button';
-      d.className = 'bulb-dot';
-      d.setAttribute('aria-label', 'Show ' + o.name);
-      d.addEventListener('click', function () { show(i); });
-      dots.appendChild(d);
-    });
-    function render(opt) {
-      strand.innerHTML = '';
-      for (var i = 0; i < BULBS; i++) {
-        var c = opt.colors[i % opt.colors.length];
-        var b = document.createElement('span');
-        b.className = 'bulb';
-        b.style.background = c;
-        b.style.boxShadow = '0 0 12px 4px ' + c + '88';
-        strand.appendChild(b);
-      }
-    }
-    function show(i) {
-      index = (i + options.length) % options.length;
-      var opt = options[index];
-      render(opt);
-      nameEl.textContent = opt.name;
-      descEl.textContent = opt.desc;
-      range.value = index;
-      Array.prototype.forEach.call(dots.children, function (d, j) {
-        d.classList.toggle('active', j === index);
-      });
-    }
-    range.addEventListener('input', function () { show(parseInt(range.value, 10)); });
-    prev.addEventListener('click', function () { show(index - 1); });
-    next.addEventListener('click', function () { show(index + 1); });
-    show(0);
-  })();
-  </script>
-
   <!-- ================= ADD-ON CATALOG ================= -->
   <section class="section" id="catalog" style="background:var(--cream);" aria-labelledby="catalog-heading">
     <div class="container">
       <div class="section-head center">
         <div class="eyebrow">Add to Your Display</div>
-        <h2 class="h2" id="catalog-heading">Make It Yours.</h2>
-        <p class="lede">Add any of these to your package. Pricing is set on your quote.</p>
-      </div>
-
-      <div class="cat-tabs" role="group" aria-label="Filter add-ons">
-        <button type="button" class="cat-tab active" data-cat-tab="all">All</button>
-        <button type="button" class="cat-tab" data-cat-tab="lighting">Lighting</button>
-        <button type="button" class="cat-tab" data-cat-tab="decor">D&eacute;cor</button>
+        <h2 class="h2" id="catalog-heading">Popular add-ons</h2>
+        <p class="lede">Add any of these to your display. Each one is priced on your free quote.</p>
       </div>
 
       <div class="cat-grid" data-cat-grid>
@@ -892,54 +1053,6 @@
           <div class="cat-body">
             <h3>Walkway Lights</h3>
             <p>Your walkway outlined on both edges, from the front steps to the lawn.</p>
-            <button type="button" class="cat-ask" onclick="openModal()">Ask about this &rarr;</button>
-          </div>
-        </article>
-        <article class="cat-card" data-cat="lighting">
-          <div class="cat-art" aria-hidden="true"><span>Landscape Uplighting</span></div>
-          <div class="cat-body">
-            <h3>Landscape Uplighting</h3>
-            <p>Spotlights that light the front of the house and the trees from below.</p>
-            <button type="button" class="cat-ask" onclick="openModal()">Ask about this &rarr;</button>
-          </div>
-        </article>
-        <article class="cat-card" data-cat="lighting">
-          <div class="cat-art" aria-hidden="true"><span>Arch & Garden Lights</span></div>
-          <div class="cat-body">
-            <h3>Arch & Garden Lights</h3>
-            <p>Lights on arbors, arches, and garden features.</p>
-            <button type="button" class="cat-ask" onclick="openModal()">Ask about this &rarr;</button>
-          </div>
-        </article>
-        <article class="cat-card" data-cat="decor">
-          <div class="cat-art" aria-hidden="true"><span>Wreaths</span></div>
-          <div class="cat-body">
-            <h3>Wreaths</h3>
-            <p>Front door, garage, or window wreaths with red bows.</p>
-            <button type="button" class="cat-ask" onclick="openModal()">Ask about this &rarr;</button>
-          </div>
-        </article>
-        <article class="cat-card" data-cat="decor">
-          <div class="cat-art" aria-hidden="true"><span>Garland</span></div>
-          <div class="cat-body">
-            <h3>Garland</h3>
-            <p>Garland wrapped around porch columns, railings, and posts.</p>
-            <button type="button" class="cat-ask" onclick="openModal()">Ask about this &rarr;</button>
-          </div>
-        </article>
-        <article class="cat-card" data-cat="decor">
-          <div class="cat-art" aria-hidden="true"><span>Lanterns & Steps</span></div>
-          <div class="cat-body">
-            <h3>Lanterns & Steps</h3>
-            <p>Lanterns and lit markers along the front steps.</p>
-            <button type="button" class="cat-ask" onclick="openModal()">Ask about this &rarr;</button>
-          </div>
-        </article>
-        <article class="cat-card" data-cat="decor">
-          <div class="cat-art" aria-hidden="true"><span>Holiday Trees</span></div>
-          <div class="cat-body">
-            <h3>Holiday Trees</h3>
-            <p>A lit tree in the front yard or on the porch.</p>
             <button type="button" class="cat-ask" onclick="openModal()">Ask about this &rarr;</button>
           </div>
         </article>
@@ -975,7 +1088,7 @@
     <div class="container">
       <div class="section-head center">
         <div class="eyebrow">The Details</div>
-        <h2 class="h2" id="included-heading">What Comes With Every Install.</h2>
+        <h2 class="h2" id="included-heading">What every install includes</h2>
         <p class="lede">The little things most companies skip are the ones that make a display look right, and last.</p>
       </div>
       <div class="steps-grid feature-grid-3">
@@ -1007,79 +1120,12 @@
     </div>
   </section>
 
-  <!-- ================= HOW IT WORKS ================= -->
-  <section class="section" id="how-it-works" style="background:var(--white);" aria-labelledby="how-heading">
-    <div class="container">
-      <div class="section-head center">
-        <div class="eyebrow">How It Works</div>
-        <h2 class="h2" id="how-heading">Four Steps to a Brighter Season.</h2>
-        <p class="lede">From first call to next November, we handle every detail.</p>
-      </div>
-      <div class="steps-wrap">
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num" aria-hidden="true">1</div>
-            <h3>Design</h3>
-            <p>A custom lighting plan built for your home's exact roofline and features.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num" aria-hidden="true">2</div>
-            <h3>Install</h3>
-            <p>Custom-cut strands installed cleanly by our insured local crew.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num" aria-hidden="true">3</div>
-            <h3>Maintain</h3>
-            <p>Something goes out mid-season? We come back and fix it, free.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num" aria-hidden="true">4</div>
-            <h3>Remove &amp; Store</h3>
-            <p>We take it all down, label it, and store it until next year.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= WHY CHOOSE US ================= -->
-  <section class="section" id="why-us" style="background:var(--white);" aria-labelledby="why-heading">
-    <div class="container">
-      <div class="section-head center">
-        <div class="eyebrow">Why Evergreen</div>
-        <h2 class="h2" id="why-heading">A Local Crew That Treats Your Home Like Ours.</h2>
-        <p class="lede">Evergreen is run by the same local team behind Clear View Window Co., not a franchise, not a subcontractor.</p>
-      </div>
-      <div class="why-grid">
-        <div class="intro-benefit">
-          <span class="ico" aria-hidden="true">★</span>
-          <p><strong>Experience.</strong> The same insured crew that's cleaned hundreds of Connecticut homes' windows, now doing lights the same careful way.</p>
-        </div>
-        <div class="intro-benefit">
-          <span class="ico" aria-hidden="true">★</span>
-          <p><strong>Safety first.</strong> Every install follows the same safety standards as our window work, proper anchoring, no shortcuts on the roof.</p>
-        </div>
-        <div class="intro-benefit">
-          <span class="ico" aria-hidden="true">★</span>
-          <p><strong>Built for your house.</strong> No generic strands. Every design is measured and cut for your home's actual roofline and features.</p>
-        </div>
-        <div class="intro-benefit">
-          <span class="ico" aria-hidden="true">★</span>
-          <p><strong>We don't leave until it's right.</strong> If a bulb goes out mid-season or a clip comes loose, we come back and fix it, free.</p>
-        </div>
-      </div>
-      <p style="text-align:center;max-width:640px;margin:2rem auto 0;color:var(--muted);font-size:14.5px;line-height:1.7;">
-        Every strand is LED, so displays run bright without spiking your power bill, and everything we install is rated to handle a Connecticut winter, wind, ice, and all. From your first consultation to takedown in January, we handle the whole season so you don't have to think about it again until next fall.
-      </p>
-    </div>
-  </section>
-
   <!-- ================= REVIEWS ================= -->
-  <section class="section" id="reviews" style="background:var(--white);" aria-labelledby="reviews-heading">
+  <section class="section" id="reviews" style="background:var(--cream);" aria-labelledby="reviews-heading">
     <div class="container">
       <div class="section-head center">
         <div class="eyebrow">Reviews</div>
-        <h2 class="h2" id="reviews-heading">Trusted by Connecticut Homeowners.</h2>
+        <h2 class="h2" id="reviews-heading">What our customers say</h2>
         <p class="lede">Evergreen is a new seasonal service, so these are real reviews of the same local Clear View team now installing your lights.</p>
       </div>
 
@@ -1130,12 +1176,12 @@
           </button>
         </div>
       </div>
-      <p class="review-google"><a href="https://share.google/CAEY8v003mP2SQPkd" target="_blank" rel="noopener" class="link-arrow">See all 80+ reviews on Google →</a></p>
+      <p class="review-google"><a href="https://share.google/CAEY8v003mP2SQPkd" target="_blank" rel="noopener" class="link-arrow">See all 90+ reviews on Google →</a></p>
     </div>
   </section>
 
   <!-- ================= CLEAR VIEW CONNECTION ================= -->
-  <section class="section" id="clear-view" style="background:var(--white);" aria-labelledby="cv-heading">
+  <section class="section" id="clear-view" style="background:var(--cream);" aria-labelledby="cv-heading">
     <div class="container">
       <div class="cv-connect">
         <img src="clearview-logo-full.png" alt="Clear View Window Co." class="cv-connect-logo">
@@ -1155,8 +1201,8 @@
     <div class="container">
       <div class="section-head center">
         <div class="eyebrow">Where We Install</div>
-        <h2 class="h2" id="area-heading">Every Town in Connecticut.</h2>
-        <p class="lede">Most jobs are worth it, so we work the whole state. Find your town below.</p>
+        <h2 class="h2" id="area-heading">Where we install</h2>
+        <p class="lede">We install across Connecticut. Type your town to check.</p>
       </div>
       <input type="search" class="town-search" placeholder="Search your town" aria-label="Search Connecticut towns" data-town-search>
       <ul class="town-list" data-town-list>
@@ -1335,6 +1381,7 @@
     <script>
     (function () {
       var input = document.querySelector('[data-town-search]');
+      if (input) setTimeout(function () { input.dispatchEvent(new Event('input')); }, 0);
       var list = document.querySelector('[data-town-list]');
       var empty = document.querySelector('[data-town-empty]');
       if (!input || !list) return;
@@ -1342,22 +1389,22 @@
         var q = input.value.trim().toLowerCase();
         var shown = 0;
         Array.prototype.forEach.call(list.children, function (li) {
-          var match = li.textContent.toLowerCase().indexOf(q) !== -1;
+          var match = q.length > 1 && li.textContent.toLowerCase().indexOf(q) !== -1;
           li.hidden = !match;
           if (match) shown++;
         });
-        empty.hidden = shown !== 0;
+        empty.hidden = shown !== 0 || q.length < 2;
       });
     })();
     </script>
   </section>
 
   <!-- ================= FAQ ================= -->
-  <section class="section" id="faq" style="background:var(--white);" aria-labelledby="faq-heading">
+  <section class="section" id="faq" style="background:var(--cream);" aria-labelledby="faq-heading">
     <div class="container faq-wrap">
       <div class="section-head center">
         <div class="eyebrow">Questions</div>
-        <h2 class="h2" id="faq-heading">Good Questions, Straight Answers.</h2>
+        <h2 class="h2" id="faq-heading">Questions, answered</h2>
       </div>
       <details class="faq-item">
         <summary>Is it too late to book for this Christmas?</summary>
@@ -1407,7 +1454,7 @@
         </div>
         <div class="final-cta-overlay" aria-hidden="true"></div>
         <div class="final-cta-inner">
-          <h2 class="final-cta-title">Make This Your Brightest Holiday Yet.</h2>
+          <h2 class="final-cta-title">Let&rsquo;s light up your home</h2>
           <p class="final-cta-desc">Tell us about your home and we'll design a custom display, free consult, professional installation, free takedown &amp; storage.</p>
           <div class="final-cta-buttons">
             <button class="btn btn-red" onclick="openModal()">Get Your Free Quote</button>
@@ -1439,7 +1486,7 @@
         <div class="footer-list">
           <a href="#services">Services</a>
           <a href="#real-install">Our Work</a>
-          <a href="#how-it-works">How It Works</a>
+          <a href="#whats-included">What&rsquo;s Included</a>
           <a href="#reviews">Reviews</a>
           <a href="about.html">About</a>
         </div>
