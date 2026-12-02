@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Christmas Light Installation in Connecticut | Evergreen Holiday Lights</title>
   <link rel="canonical" href="https://clearviewwindowsct.com/evergreen-lights.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://clearviewwindowsct.com/evergreen-lights.html">
+  <meta property="og:title" content="Christmas Light Installation in Connecticut | Evergreen Holiday Lights">
+  <meta property="og:description" content="Custom C9 Christmas lights designed, installed, maintained, taken down and stored by a local, insured Connecticut crew. Free quote.">
+  <meta property="og:image" content="https://clearviewwindowsct.com/story/moods/1-warm.jpg">
+  <meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Service","serviceType":"Christmas light installation","name":"Evergreen Holiday Lights",
+   "description":"Custom holiday lighting design, professional installation, in-season maintenance, takedown and storage for Connecticut homes.",
+   "url":"https://clearviewwindowsct.com/evergreen-lights.html","areaServed":{"@type":"State","name":"Connecticut"},
+   "provider":{"@type":"HomeAndConstructionBusiness","name":"Clear View Window Co.","url":"https://clearviewwindowsct.com/","telephone":"+1-860-966-3149","image":"https://clearviewwindowsct.com/story/moods/1-warm.jpg","areaServed":"Connecticut"}}
+  </script>
+
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -496,6 +510,11 @@
     .story-bg { position:absolute; inset:-40px; background:#120c08 center/cover no-repeat; filter:blur(28px) brightness(.6) saturate(1.2); opacity:0; transition:opacity .4s ease; }
     .story-bg.on { opacity:1; }
     .story-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 34%), linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 18%); }
+    .story-intro { position:absolute; left:clamp(20px,5vw,64px); bottom:clamp(64px,11vh,110px); max-width:min(640px,88vw); color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.5); transition:opacity .5s ease, transform .5s ease; pointer-events:none; }
+    .story-intro.off { opacity:0; transform:translateY(10px); }
+    @media (max-width:768px){ .story-intro { bottom:130px; } .story-cap { bottom:120px; } }
+    .story-intro h1 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(34px,5.2vw,66px); line-height:1.02; letter-spacing:-.01em; margin:0 0 10px; color:#fff; }
+    .story-intro p { font-size:clamp(14px,1.3vw,17px); color:rgba(255,255,255,.9); margin:0; }
     .story-cap { position:absolute; left:clamp(20px,5vw,64px); bottom:clamp(28px,7vh,72px); max-width:min(560px,86vw); color:#fff; opacity:0; transform:translateY(10px); transition:opacity .45s ease, transform .45s ease; pointer-events:none; text-shadow:0 2px 16px rgba(0,0,0,.45); }
     .story-cap.on { opacity:1; transform:none; }
     .story-cap-title { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(30px,4.6vw,58px); line-height:1.05; letter-spacing:-.01em; margin:0 0 8px; color:#fff; }
@@ -598,6 +617,10 @@
     <div class="story-bg" id="storyBg" aria-hidden="true"></div>
     <canvas class="story-canvas" id="storyCanvas" role="img" aria-label="Timelapse of our crew installing warm white C9 lights on a brick home, then night falls and the lights turn on"></canvas>
     <div class="story-shade" aria-hidden="true"></div>
+    <div class="story-intro" id="storyIntro">
+      <h1>Christmas light installation in Connecticut</h1>
+      <p>Evergreen Holiday Lights &middot; designed, installed, taken down and stored for you</p>
+    </div>
     <div class="story-cap" id="storyCap" aria-live="polite">
       <h2 class="story-cap-title" id="capTitle"></h2>
       <p class="story-cap-text" id="capText"></p>
@@ -716,7 +739,7 @@
   function clamp(t) { return Math.max(0, Math.min(1, t)); }
 
   var capEl = document.getElementById('storyCap'), capT = document.getElementById('capTitle'), capX = document.getElementById('capText');
-  var hint = document.getElementById('storyHint'), curCap = -1, bg = document.getElementById('storyBg');
+  var hint = document.getElementById('storyHint'), curCap = -1, bg = document.getElementById('storyBg'), intro = document.getElementById('storyIntro');
   function progress() {
     var r = story.getBoundingClientRect(), total = story.offsetHeight - window.innerHeight;
     return clamp(-r.top / total);
@@ -763,6 +786,7 @@
       }
     }
     hint.classList.toggle('off', p > 0.02);
+    intro.classList.toggle('off', p > 0.025);
   }
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', size);
