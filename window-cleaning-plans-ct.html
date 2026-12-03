@@ -2,7 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JNXRMC7TVF"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-JNXRMC7TVF');
+(function(){
+var f=window.fetch;
+if(f){window.fetch=function(u,o){var p=f.apply(this,arguments);try{if(String(u).indexOf('/api/lead')>-1&&o&&String(o.method).toUpperCase()==='POST'){p.then(function(r){if(r&&r.ok)gtag('event','generate_lead',{form_page:location.pathname});},function(){});}}catch(e){}return p;};}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="sms:"]');if(a)gtag('event',a.getAttribute('href').indexOf('tel:')===0?'phone_call_click':'text_click',{page:location.pathname});},true);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Window Cleaning Maintenance Plans CT | Save Up to 15% | Clear View Window Cleaning</title>
   <link rel="canonical" href="https://clearviewwindowsct.com/window-cleaning-plans-ct.html">
   <meta name="description" content="Recurring window cleaning plans for Connecticut homes: 2, 3 or 4 cleanings a year, save 10% to 15% on every visit, price locked 12 months, pause or cancel any time." />
