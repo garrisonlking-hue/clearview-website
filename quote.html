@@ -40,6 +40,10 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   .qb-brand small{display:block;font-family:'Inter';font-weight:700;font-size:.6rem;letter-spacing:.18em;color:var(--red)}
   .qb-total{background:var(--blue-pale);color:var(--navy);font-weight:700;font-size:.95rem;padding:.5rem 1rem;border-radius:30px;white-space:nowrap}
   .qb-total b{color:var(--red)}
+  .qb-right{display:flex;align-items:center;gap:.5rem}
+  .qb-contact{display:inline-flex;align-items:center;gap:.4rem;color:var(--navy);font-weight:600;font-size:.92rem;padding:.45rem .7rem;border:1px solid rgba(22,40,74,.15);border-radius:30px;white-space:nowrap;text-decoration:none}
+  .qb-contact:hover{background:var(--blue-pale)}
+  @media(max-width:640px){ .qb-num,.qb-lbl{display:none} .qb-contact{padding:.5rem} .qb-brand span{display:none} }
 
   /* progress */
   .qb-progress{display:flex;gap:6px;max-width:1180px;margin:1.25rem auto 0;padding:0 1.25rem}
@@ -210,7 +214,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <div class="qb-top">
   <div class="qb-top-inner">
     <a href="index.html" class="qb-brand"><img src="logo.png" alt="Clear View"><span>CLEAR VIEW<small>WINDOW CO.</small></span></a>
-    <div class="qb-total" id="totalPill">Estimate: <b id="totalAmt">, </b></div>
+    <div class="qb-right"><a class="qb-contact" href="tel:+18609663149" aria-label="Call (860) 966-3149"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg><span class="qb-num">(860) 966-3149</span></a><a class="qb-contact" href="sms:+18609663149" aria-label="Text (860) 966-3149"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="qb-lbl">Text</span></a><div class="qb-total" id="totalPill">Estimate: <b id="totalAmt">, </b></div></div>
   </div>
 </div>
 
@@ -644,8 +648,33 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   // attach calendar render after schedule step
   steps.find(s=>s.key==='schedule').after=renderCal;
 
+
+  // ---- unfinished quotes: if they gave contact info and leave before submitting, still send it ----
+  let leadDone=false, partialSent=false;
+  window.addEventListener('pagehide', function(){
+    const ci=steps.findIndex(s=>s.key==='contact');
+    if(leadDone || partialSent || cur<=ci || !validContact() || !navigator.sendBeacon) return;
+    partialSent=true;
+    const plan=PLANS.find(p=>p.id===S.plan);
+    const notes=[
+      'UNFINISHED quote - left at: '+(steps[cur].key==='plan'?'picking a plan':steps[cur].key==='addons'?'add-ons':steps[cur].key==='schedule'?'picking a date':'final review'),
+      'Property: '+cap(S.propType)+', '+S.sizeLabel,
+      'Condition: last cleaned '+S.cleanedLabel,
+      'French panes: '+S.frenchLabel,
+      'Storm windows: '+S.stormLabel,
+      'Scope: '+S.scope,
+      (plan && cur>steps.findIndex(s=>s.key==='plan'))?'Plan picked: '+plan.t:'',
+      S.date?'Requested: '+S.date+(S.time?' at '+S.time:''):'',
+      S.notes?'Customer notes: '+S.notes:'',
+      S.address?'Address: '+S.address:''
+    ].filter(Boolean).join('\n');
+    const body=JSON.stringify({name:S.name,phone:S.phone,email:S.email||null,address:S.address||null,service:'',notes:notes,sms_consent:S.smsConsent});
+    navigator.sendBeacon('/api/lead', new Blob([body],{type:'application/json'}));
+  });
+
   // ---- submit ----
   async function submit(){
+    leadDone=true;
     const btn=document.getElementById('nextBtn'); btn.disabled=true; btn.textContent='Sending...';
     const plan=PLANS.find(p=>p.id===S.plan);
     const off=plan?plan.off:0;
@@ -706,6 +735,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       window.scrollTo({top:0,behavior:'smooth'});
     }catch(e){
       console.error(e);
+      leadDone=false;
       btn.disabled=false; btn.textContent='Submit Request →';
       const el=document.getElementById('submitErr'); if(el) el.textContent='Could not submit, please call us at (860) 966-3149 and we\'ll take care of it.';
     }

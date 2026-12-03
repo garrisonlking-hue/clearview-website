@@ -850,6 +850,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   .cv-sticky-btn { flex:1; background:var(--blue-bright,#C9473A); color:#fff; padding:15px 18px; border-radius:12px; font-family:inherit; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; letter-spacing:-0.01em; box-shadow:0 4px 14px rgba(201,71,58,0.35); text-decoration:none; }
   .cv-sticky-call { background:var(--navy,#16284A); color:#fff; min-width:52px; height:52px; padding:0 14px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:8px; flex-shrink:0; text-decoration:none; font-weight:700; font-size:15px; }
   @media (max-width:767px){ .cv-sticky { display:flex; } body { padding-bottom:80px; } }
+  @media (max-width:400px){ .cv-sticky { gap:8px; padding-left:10px; padding-right:10px; } .cv-sticky-btn { font-size:15px; padding:15px 10px; } .cv-sticky-btn svg { display:none; } .cv-sticky-call { padding:0 11px; } }
 </style>
 <div class="cv-sticky">
   <a href="quote.html" class="cv-sticky-btn">
@@ -859,6 +860,10 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <a href="tel:+18609663149" class="cv-sticky-call" aria-label="Call Clear View at (860) 966-3149">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
     Call
+  </a>
+  <a href="sms:+18609663149" class="cv-sticky-call cv-sticky-text" aria-label="Text Clear View at (860) 966-3149">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    Text
   </a>
 </div>
 </body>
