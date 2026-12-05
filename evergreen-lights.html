@@ -27,7 +27,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   {"@context":"https://schema.org","@type":"Service","serviceType":"Christmas light installation","name":"Evergreen Holiday Lights",
    "description":"Custom holiday lighting design, professional installation, in-season maintenance, takedown and storage for Connecticut homes.",
    "url":"https://clearviewwindowsct.com/evergreen-lights.html","areaServed":{"@type":"State","name":"Connecticut"},
-   "provider":{"@type":"HomeAndConstructionBusiness","name":"Clear View Window Co.","url":"https://clearviewwindowsct.com/","telephone":"+1-860-966-3149","image":"https://clearviewwindowsct.com/story/moods/1-warm.jpg","areaServed":"Connecticut"}}
+   "brand":{"@type":"Brand","name":"Evergreen Holiday Lights"},"image":"https://clearviewwindowsct.com/story/moods/1-warm.jpg","provider":{"@type":"LocalBusiness","@id":"https://clearviewwindowsct.com/#business","name":"Clear View Window Cleaning","url":"https://clearviewwindowsct.com/","telephone":"+18609663149","address":{"@type":"PostalAddress","addressLocality":"Columbia","addressRegion":"CT","postalCode":"06237","addressCountry":"US"}}}
   </script>
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -545,6 +545,16 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     body.immersive .mobile-sticky-cta { transform:translateY(110%); }
     .mobile-sticky-cta { transition:transform .35s ease; }
   </style>
+  <style id="phone-header-fix">
+    @media (max-width:640px){
+      .site-header .header-actions .btn.btn-red{display:none}
+      .site-header .brand-lockup{flex:1 1 auto;overflow:visible}
+      .site-header .brand-evergreen-logo{height:28px;max-width:none}
+      .site-header .brand-cv-logo{height:19px;max-width:none}
+      .site-header .brand-lockup{gap:7px;margin-right:10px}
+    }
+    @media (max-width:360px){ .site-header .brand-sep,.site-header .brand-cv-logo{display:none} }
+  </style>
 </head>
 <style id="cv-navfix">
     .nav-dd { position:relative; }
@@ -675,7 +685,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   }
   var A = load(CLIP_A, 5), B = load(CLIP_B, 4), Z = load(CLIP_Z, 5);
   var warm = new Image(), multi = new Image(), first = new Image();
-  first.onload = function () { lastKey = -1; queue(); }; first.src = HD ? 'story/first-hd.webp' : 'story/first-m.webp';
+  first.onload = function () { lastKey = -1; queue(); }; first.src = 'story/first-sharp.webp';
   // first frame immediately, then key frames, then the rest
   function start(img) { if (!img.src) { img.onload = redraw; img.src = img._src; } }
   start(A[0]);
@@ -703,8 +713,9 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   function queue() { if (!pending) { pending = true; requestAnimationFrame(draw); } }
   function redraw() { lastKey = -1; queue(); }
   function size() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
     cw = cv.width = Math.round(cv.clientWidth * dpr); ch = cv.height = Math.round(cv.clientHeight * dpr);
+    ctx.imageSmoothingEnabled = octx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = octx.imageSmoothingQuality = 'high';
     story.style.marginTop = header ? (-header.offsetHeight) + 'px' : '0';
     lastKey = -1; queue();
   }
