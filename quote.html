@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/cv-track.js"></script>
 <meta charset="UTF-8">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JNXRMC7TVF"></script>
@@ -685,7 +686,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       (plan && cur>steps.findIndex(s=>s.key==='plan'))?'Plan picked: '+plan.t:'',
       S.date?'Requested: '+S.date+(S.time?' at '+S.time:''):'',
       S.notes?'Customer notes: '+S.notes:'',
-      S.address?'Address: '+S.address:''
+      S.address?'Address: '+S.address:'',
+      window.cvSourceNote?window.cvSourceNote():''
     ].filter(Boolean).join('\n');
     const body=JSON.stringify({name:S.name,phone:S.phone,email:S.email||null,address:S.address||null,service:'',notes:notes,sms_consent:S.smsConsent});
     navigator.sendBeacon('/api/lead', new Blob([body],{type:'application/json'}));

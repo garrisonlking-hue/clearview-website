@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/cv-track.js"></script>
   <meta charset="UTF-8" />
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JNXRMC7TVF"></script>
@@ -555,6 +556,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     }
     @media (max-width:360px){ .site-header .brand-sep,.site-header .brand-cv-logo{display:none} }
   </style>
+<link rel="stylesheet" href="/cv-site.css">
 </head>
 <style id="cv-navfix">
     .nav-dd { position:relative; }
@@ -1565,6 +1567,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
     </div>
   </div>
+<p class="cv-updated">Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
 </footer>
 
 <!-- ================= QUOTE MODAL ================= -->
@@ -1771,5 +1774,6 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 document.querySelectorAll('[data-lb]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var lb=document.getElementById('lb');var i=lb.querySelector('img');i.src=a.getAttribute('href');i.alt=a.querySelector('img').alt;lb.classList.add('open');});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('open');});
 </script>
+<script src="/cv-site.js" defer></script>
 </body>
 </html>
