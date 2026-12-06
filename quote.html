@@ -288,14 +288,14 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   // Stories barely matter, only a small bump at 3+
   const STORIES = [{v:1.0,t:'1 Story'},{v:1.0,t:'2 Stories'},{v:1.10,t:'3+ Stories'}];
   // Interior is priced at 3/4 of exterior. Tracks are INCLUDED FREE (no toggle).
-  // Screens = $4/screen (count ≈ panes). Solar = $10/panel.
+  // Screens = $5/screen (count ≈ panes). Solar = $10/panel.
   const INT_FACTOR = 0.75;     // interior = 0.75 × exterior
   const SCREEN_RATE = 5;       // $ per screen
   const SOLAR_RATE = 10;       // $ per solar panel
   const SERVICES = [
     {id:'exterior',t:'Exterior Windows',base:true,d:'Outside glass, pure-water'},
     {id:'interior',t:'Interior Windows',base:true,d:'Inside glass, hand-cleaned'},
-    {id:'screens',t:'Screen Cleaning',perScreen:true,d:'$4 per screen, removed & washed'},
+    {id:'screens',t:'Screen Cleaning',perScreen:true,d:'$5 per screen, removed & washed'},
     {id:'solar',t:'Solar Panel Cleaning',perPanel:true,d:'$10 per panel, pure-water'},
   ];
   // What the customer wants cleaned. Interior lives HERE now (not as an add-on),
@@ -352,7 +352,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     else                         p = (outsidePart()+insidePart())*stormMult();  // both
     return Math.max(p, MIN_JOB);
   }
-  // Screens ≈ half the panes (most windows = 2 panes but 1 screen) × $4 each.
+  // Screens ≈ half the panes (most windows = 2 panes but 1 screen) × $5 each.
   function screenCount(){ return S.screens||0; }   // customer-entered count
   // Optional add-ons only: screens + solar. No interior here (it's in the scope).
   function addOnTotal(){

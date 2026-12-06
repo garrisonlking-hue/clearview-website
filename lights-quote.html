@@ -410,8 +410,21 @@ function pass(){
 }
 function api(body,asBlob){
   if(!pass()){$('passIn').focus();return Promise.reject(new Error('Type your passcode in the box at the top right and click "Save passcode" first.'))}
-  return fetch('/api/lights',{method:'POST',headers:{'Content-Type':'application/json','x-lights-pass':pass()},body:JSON.stringify(body)})
-  .then(function(r){
+  var readOnly=['suggest','lookup','roof','footprint','svSpots','streetview','satellite','flyraWho','flyraMatch','flyraPhotos'].indexOf(body.action)>-1;
+  var data=JSON.stringify(body);
+  if(data.length>4400000)return Promise.reject(new Error('Those photos are too large to send. Use fewer or smaller photos.'));
+  function send(){
+    var o={method:'POST',headers:{'Content-Type':'application/json','x-lights-pass':pass()},body:data};
+    if(window.AbortSignal&&AbortSignal.timeout)o.signal=AbortSignal.timeout(body.action==='mockup'?300000:90000);
+    return fetch('/api/lights',o);
+  }
+  return send().catch(function(e){
+    if(readOnly)return new Promise(function(ok){setTimeout(ok,1200)}).then(send);
+    throw e;
+  }).catch(function(e){
+    var slow=e&&(e.name==='TimeoutError'||e.name==='AbortError');
+    throw new Error((slow?'That took too long.':'No connection to the server.')+(body.action==='flyraEstimate'?' Check Flyra before sending again.':' Check your signal and try again.'));
+  }).then(function(r){
     if(r.status===401){S.pass='';try{localStorage.removeItem('lightsPass')}catch(e){}passState()}
     if(!r.ok){return r.json().catch(function(){return{error:'Request failed ('+r.status+'). Is api/lights.js uploaded?'}}).then(function(j){throw new Error(j.error||('Request failed ('+r.status+')'))})}
     return asBlob?r.blob():r.json();
@@ -671,7 +684,7 @@ $('lookupBtn').onclick=lookup;
 
 $('svRefresh').onclick=loadSV;
 $('heading').oninput=function(){$('headingV').textContent=this.value+'°'};
-$('upload').onchange=function(){var f=this.files[0];if(!f)return;blobToImg(f).then(function(img){setPhoto(imgToDataURL(img,1536),'your uploaded photo')}).catch(function(){$('photoMsg').textContent='Could not read that file. Try a JPG or PNG.'})};
+$('upload').onchange=function(){var f=this.files[0];if(!f)return;if(f.size>30*1024*1024){$('photoMsg').textContent='That photo is over 30 MB. Pick a smaller one.';this.value='';return}blobToImg(f).then(function(img){setPhoto(imgToDataURL(img,1536),'your uploaded photo')}).catch(function(){$('photoMsg').textContent='Could not read that file. Try a JPG or PNG.'})};
 $('promptBtn').onclick=buildPrompt;
 $('mockBtn').onclick=mockup;
 $('buildBtn').onclick=function(){if(S.loc&&S.mock&&!$('runCard').classList.contains('hidden'))finishQuote();else{buildProposal();saveQuote()}};

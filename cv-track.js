@@ -54,14 +54,25 @@
   if (f) window.fetch = function (u, o) {
     if (String(u).indexOf('/api/lead') > -1 && o && String(o.method).toUpperCase() === 'POST') {
       o = Object.assign({}, o, { body: addSource(o.body) });
+      if (!o.signal && window.AbortSignal && AbortSignal.timeout) o.signal = AbortSignal.timeout(20000);
       var root = document.documentElement, done = function () { root.classList.remove('cv-sending'); };
       root.classList.add('cv-sending');
       var p = f.call(this, u, o);
-      p.then(done, done);
+      p.then(function (r) { done(); if (r && !r.ok) report('lead send failed ' + r.status); }, function () { done(); report('lead send failed network'); });
       return p;
     }
     return f.apply(this, arguments);
   };
+
+  /* Error log: page errors and failed lead sends show in Google Analytics as js_error (not if cookies were declined) */
+  var logged = 0;
+  function report(msg) {
+    if (logged++ > 2 || get('cvConsent') === 'no' || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'js_error', { message: String(msg).slice(0, 100), page: location.pathname });
+  }
+  window.addEventListener('error', function (e) { if (e.message && e.message !== 'Script error.') report(e.message); });
+  window.addEventListener('unhandledrejection', function (e) { report((e.reason && e.reason.message) || e.reason); });
+  window.cvReport = report;
 
   var st = document.createElement('style');
   st.textContent = '@keyframes cvspin{to{transform:rotate(360deg)}}' +
