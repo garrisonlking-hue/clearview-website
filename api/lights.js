@@ -11,6 +11,33 @@
 
 export const config = { maxDuration: 300 };
 
+/* Guards. Memory is per server instance, so limits, caps and caches are best effort.
+   The hard spending caps are set in the OpenAI and Google accounts. */
+const VERSION = 'v5';
+const rawFetch = (...a) => globalThis.fetch(...a);
+function fetch(url, opts = {}) {   // every outside call gets a time limit
+  const u = String(url);
+  const ms = u.includes('/v1/images/') ? 150000 : u.includes('api.openai.com') ? 45000 : 20000;
+  return rawFetch(url, { ...opts, signal: opts.signal || AbortSignal.timeout(ms) });
+}
+function log(level, event, extra) {
+  (level === 'error' ? console.error : console.log)(JSON.stringify({ at: new Date().toISOString(), api: 'lights', level, event, ...extra }));
+}
+const buckets = new Map();
+function over(key, max, windowMs, add = true) {
+  if (buckets.size > 5000) buckets.clear();
+  const now = Date.now(), list = (buckets.get(key) || []).filter((t) => now - t < windowMs);
+  if (add) list.push(now);
+  buckets.set(key, list);
+  return add ? list.length > max : list.length >= max;
+}
+const DAY = 86400000;
+const CAPS = { mockup: Number(process.env.LIGHTS_DAILY_MOCKUPS) || 60, vision: Number(process.env.LIGHTS_DAILY_CHECKS) || 300 };
+const VISION = ['match', 'compare', 'crop', 'pick'];
+const CACHEABLE = ['lookup', 'roof', 'footprint', 'svSpots'];
+const cache = new Map(), estimates = new Map();
+const MAX_BODY = 4400000;
+
 const G = 'https://maps.googleapis.com/maps/api';
 const FLYRA = 'https://app.flyra.io/v2026-06-01';
 
@@ -117,11 +144,55 @@ async function googleImage(res, url) {
 }
 
 export default async function handler(req, res) {
+  res.setHeader('X-CV-Api', VERSION);
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  const ip = String((req.headers['x-real-ip'] || req.headers['x-forwarded-for']) || 'unknown').split(',')[0].trim();
+  const busy = (msg) => { res.setHeader('Retry-After', '60'); return res.status(429).json({ error: msg }); };
+  if (over('all:' + ip, 300, 60000)) return busy('Too many requests. Wait a minute and try again.');
 
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
   b = b || {};
+  const PASS = process.env.LIGHTS_PASSCODE;
+  const given = req.headers['x-lights-pass'] || '';
+  if (PASS && given !== PASS) {
+    if (over('bad:' + ip, 10, 15 * 60000)) { log('error', 'passcode_lockout', {}); return busy('Too many wrong passcodes. Try again in 15 minutes.'); }
+    return res.status(401).json({ error: 'Wrong passcode.' });
+  }
+  if (!PASS) return run(req, res, b);
+  const size = JSON.stringify(b).length;
+  if (size > MAX_BODY) return res.status(413).json({ error: 'Those photos are too large to send. Use fewer or smaller photos.' });
+
+  const action = String(b.action || '');
+  const group = action === 'mockup' ? 'mockup' : VISION.includes(action) ? 'vision' : null;
+  if (group && over('day:' + group, CAPS[group], DAY)) {
+    log('error', 'daily_cap', { group });
+    return busy(group === 'mockup' ? 'Daily mockup limit reached. Try again tomorrow.' : 'Daily photo check limit reached. Try again tomorrow.');
+  }
+
+  const now = Date.now();
+  const key = CACHEABLE.includes(action) || action === 'flyraEstimate' ? JSON.stringify(b) : null;
+  const store = action === 'flyraEstimate' ? estimates : cache;
+  const ttl = action === 'flyraEstimate' ? 2 * 60000 : 10 * 60000;
+  if (key) {
+    store.forEach((v, k) => { if (now - v.at > ttl) store.delete(k); });
+    const hit = store.get(key);
+    if (hit) {
+      const saved = await hit.done;
+      if (saved) return res.status(200).json(saved);
+      if (action === 'flyraEstimate') return res.status(502).json({ error: 'The first try did not finish. Check Flyra before sending again.' });
+    }
+  }
+  let finish = () => {};
+  if (key) { if (store.size > 200) store.clear(); store.set(key, { at: now, done: new Promise((ok) => { finish = ok; }) }); }
+  let saved = null;
+  const send = res.json.bind(res);
+  res.json = (o) => { if (res.statusCode === 200) saved = o; if (res.statusCode >= 500) log('error', 'action_failed', { action, status: res.statusCode, detail: String((o && o.error) || '').slice(0, 300) }); return send(o); };
+  try { return await run(req, res, b); }
+  finally { finish(saved); if (key && !saved) store.delete(key); }
+}
+
+async function run(req, res, b) {
 
   const PASS = process.env.LIGHTS_PASSCODE;
   const FKEY = process.env.FLYRA_API_KEY;
@@ -521,8 +592,8 @@ export default async function handler(req, res) {
       const params = { model: models[0], prompt, size: b.portrait ? '1024x1536' : '1536x1024', quality: QUALITY,
         input_fidelity: b.fidelity === 'low' ? 'low' : 'high', output_format: 'jpeg', output_compression: '85' };
 
-      let last = ''; const tried = [];
-      for (let attempt = 0; attempt < 12; attempt++) {
+      let last = ''; const tried = []; const began = Date.now();
+      for (let attempt = 0; attempt < 8 && Date.now() - began < 120000; attempt++) {
         const fd = new FormData();
         for (const [k, v] of Object.entries(params)) fd.append(k, v);
         if (rm) { fd.append('image[]', new Blob([buf], { type: m[1] }), 'house.' + ext); fd.append('image[]', new Blob([Buffer.from(rm[2], 'base64')], { type: rm[1] }), 'reference.' + rm[1].split('/')[1].replace('jpeg', 'jpg')); }
@@ -554,6 +625,9 @@ export default async function handler(req, res) {
 
     return res.status(400).json({ error: 'Unknown action.' });
   } catch (e) {
+    if (e && (e.name === 'TimeoutError' || e.name === 'AbortError')) {
+      return res.status(504).json({ error: 'An outside service took too long. ' + (b.action === 'flyraEstimate' ? 'Check Flyra before sending again.' : 'Try again in a minute.') });
+    }
     return res.status(500).json({ error: 'Server error: ' + (e && e.message ? e.message : String(e)) });
   }
 }

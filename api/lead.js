@@ -8,6 +8,48 @@
 
 const FORM_ID = 'rappydf6';
 
+/* Guards. Memory is per server instance, so limits and duplicate checks are best effort. */
+const VERSION = 'v5';
+const LIMIT = 30, WINDOW = 10 * 60 * 1000;   // loose on purpose: phone carriers share one IP
+const DUP_TTL = 5 * 60 * 1000, TIMEOUT = 12000, MAX_BODY = 20000;
+const hits = new Map(), recent = new Map();
+
+function log(level, event, extra) {
+  (level === 'error' ? console.error : console.log)(JSON.stringify({ at: new Date().toISOString(), api: 'lead', level, event, ...extra }));
+}
+function ipOf(req) {
+  return String((req.headers && (req.headers['x-real-ip'] || req.headers['x-forwarded-for'])) || 'unknown').split(',')[0].trim();
+}
+function limited(ip, now) {
+  if (hits.size > 5000) hits.clear();
+  const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
+  list.push(now); hits.set(ip, list);
+  return list.length > LIMIT;
+}
+const clip = (v, n) => (v == null ? v : String(v).slice(0, n));
+
+async function sendToFlyra(payload) {
+  // No automatic retry: every accepted submit can text the customer.
+  try {
+    const r = await fetch(`https://app.flyra.io/api/forms/public/${FORM_ID}/submit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ payload }),
+      signal: AbortSignal.timeout(TIMEOUT),
+    });
+    const text = await r.text();
+    if (!r.ok) {
+      log('error', 'flyra_rejected', { status: r.status, detail: text.slice(0, 300) });
+      return { code: 502, body: { error: 'Could not save your request. Please call (860) 966-3149.' } };
+    }
+    return { code: 200, body: { ok: true } };
+  } catch (e) {
+    const slow = e && (e.name === 'TimeoutError' || e.name === 'AbortError');
+    log('error', slow ? 'flyra_timeout' : 'flyra_unreachable', { detail: String((e && e.message) || e).slice(0, 200) });
+    return { code: slow ? 504 : 500, body: { error: 'Could not reach our system. Please call (860) 966-3149.' } };
+  }
+}
+
 const SERVICE_VALUES = {
   'exterior windows': 'exterior_windows',
   'interior windows': 'interior_windows',
@@ -22,6 +64,7 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('X-CV-Api', VERSION);
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
@@ -29,8 +72,21 @@ export default async function handler(req, res) {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
   b = b || {};
 
+  if (typeof b !== 'object' || Array.isArray(b)) b = {};
+  if (JSON.stringify(b).length > MAX_BODY) {
+    log('error', 'too_large', {});
+    return res.status(413).json({ error: 'That message is too long. Please call (860) 966-3149.' });
+  }
+
   if (!b.phone && !b.email) {
     return res.status(400).json({ error: 'Phone or email required' });
+  }
+
+  const now = Date.now();
+  if (limited(ipOf(req), now)) {
+    log('error', 'rate_limited', {});
+    res.setHeader('Retry-After', '600');
+    return res.status(429).json({ error: 'Too many requests. Please call (860) 966-3149.' });
   }
 
   // Normalize US phone to a clean form
@@ -49,37 +105,30 @@ export default async function handler(req, res) {
 
   // Send only the first name to Flyra so texts can say "Hey Jane".
   // Any last name goes into the notes so it isn't lost.
-  const fullName = String(b.name || '').trim();
+  const fullName = String(b.name || '').trim().slice(0, 120);
   const [firstOnly, ...restName] = fullName.split(/\s+/);
   const lastName = restName.join(' ');
   const notesWithLast = [lastName ? `Last name: ${lastName}` : '', b.notes || ''].filter(Boolean).join('\n');
 
   const payload = {
     first_name: firstOnly || 'Website Lead',
-    phone: phone || undefined,
-    email: b.email || undefined,
-    address: b.address || undefined,
+    phone: phone.slice(0, 20) || undefined,
+    email: clip(b.email, 200) || undefined,
+    address: clip(b.address, 300) || undefined,
     service_type,
     preferred_date: b.scheduled_start ? String(b.scheduled_start).slice(0, 10) : undefined,
-    notes: notesWithLast || undefined,
+    notes: notesWithLast.slice(0, 6000) || undefined,
     sms_consent: !!b.sms_consent,
   };
 
-  try {
-    const r = await fetch(`https://app.flyra.io/api/forms/public/${FORM_ID}/submit`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ payload }),
-    });
-
-    const text = await r.text();
-    if (!r.ok) {
-      console.error('Flyra form error', r.status, text);
-      return res.status(502).json({ error: 'Flyra rejected the lead', detail: text });
-    }
-    return res.status(200).json({ ok: true });
-  } catch (e) {
-    console.error('Lead create failed', e);
-    return res.status(500).json({ error: 'Could not reach Flyra' });
-  }
+  // An identical submission within a few minutes (double tap, resend) is sent to Flyra only once.
+  const key = JSON.stringify(payload);
+  recent.forEach((v, k) => { if (now - v.at > DUP_TTL) recent.delete(k); });
+  let entry = recent.get(key);
+  const duplicate = !!entry;
+  if (!entry) { entry = { at: now, result: sendToFlyra(payload) }; recent.set(key, entry); }
+  const out = await entry.result;
+  if (out.code !== 200) recent.delete(key);      // failures can be retried right away
+  log('info', duplicate ? 'duplicate_ignored' : 'lead', { status: out.code });
+  return res.status(out.code).json(duplicate && out.code === 200 ? { ok: true, duplicate: true } : out.body);
 }
