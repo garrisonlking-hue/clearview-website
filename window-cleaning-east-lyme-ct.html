@@ -379,7 +379,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .faq-item.open .faq-q::after { content:'−'; }
     .faq-a { max-height:0; overflow:hidden; transition:max-height .3s ease; }
     .faq-a-inner { padding:0 2.8rem 1.3rem; color:var(--gray-500); line-height:1.75; font-size:.97rem; }
-    .faq-item.open .faq-a { max-height:400px; }
+    .faq-item.open .faq-a { max-height:900px; }
 
     /* Sidebar */
     .svc-side { position:sticky; top:90px; }
@@ -446,6 +446,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .mobile-menu-close { align-self:flex-end; background:#f1f5f9; width:40px; height:40px; border-radius:50%; font-size:1.4rem; color:#16284A; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; }
   </style>
   <script>function toggleMobileMenu(){var m=document.getElementById('mobileMenu');if(m)m.classList.toggle('open');}</script>
+<style>@media (max-width:360px){.nav-inner .nav-logo{gap:8px}.nav-inner .nav-logo-badge{width:46px;height:46px}.nav-inner .nav-logo-text{font-size:19px}.nav-inner .nav-logo-sub{letter-spacing:.18em;gap:5px}}</style>
 <body>
 <div class="xmas-banner">
   <div class="xmas-banner-inner">
@@ -578,7 +579,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>How much does window cleaning cost in East Lyme?</button>
-        <div class="faq-a"><div class="faq-a-inner">Every home is different, so we quote by window count and type. Use the instant quote tool on our site for a real number in under a minute, or call (860) 966-3149, and we confirm the final price in person before any work begins. See typical prices in our <a href="window-cleaning-cost-ct.html" style="font-weight:600;text-decoration:underline;">Connecticut window cleaning cost guide</a>.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Every home is different, so we quote by window count and type. Most Connecticut homes we clean run about $150 to $600 per visit, and our minimum visit is $150. Use the instant quote tool on our site for a real number, or call (860) 966-3149, and we confirm the final price in person before any work begins. See typical prices in our <a href="window-cleaning-cost-ct.html" style="font-weight:600;text-decoration:underline;">Connecticut window cleaning cost guide</a>.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Are you insured?</button>
@@ -664,7 +665,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">J</div>
-          <div><div class="rev-name">Joanne Buck</div><div class="rev-date">18 hours ago</div></div>
+          <div><div class="rev-name">Joanne Buck</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Garrison and his co-worker did an amazing job on our house. Very professional, super courteous, arrived on time and gave us a very fair price. We highly recommend them!!</p>
@@ -672,7 +673,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">H</div>
-          <div><div class="rev-name">Holly Sawtelle</div><div class="rev-date">1 week ago</div></div>
+          <div><div class="rev-name">Holly Sawtelle</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Very pleased with the professionalism as well as the quality of final product. My windows shine!!! Definitely recommend Garrison and co.!</p>
@@ -680,7 +681,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">D</div>
-          <div><div class="rev-name">Diane Sauer</div><div class="rev-date">1 week ago</div></div>
+          <div><div class="rev-name">Diane Sauer</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Our windows were beautiful after being cleaned by Garrison and his coworker. They took great care in the work they did, were respectful of our property, and the results were great.</p>
@@ -688,7 +689,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">S</div>
-          <div><div class="rev-name">Scott Majek</div><div class="rev-date">1 week ago</div></div>
+          <div><div class="rev-name">Scott Majek</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">We hired Clear View to clean our church windows. They were prompt, professional, and did a great job! They even cleaned the screens. Very efficient!</p>
@@ -696,7 +697,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">K</div>
-          <div><div class="rev-name">Kathleen Joppru</div><div class="rev-date">1 week ago</div></div>
+          <div><div class="rev-name">Kathleen Joppru</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Wonderful job! Windows look terrific. We will have Garrison come every year to do our windows.</p>
@@ -704,7 +705,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">J</div>
-          <div><div class="rev-name">Jackson Simms</div><div class="rev-date">2 weeks ago</div></div>
+          <div><div class="rev-name">Jackson Simms</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Great working with kids their age, always stayed on task and truly thoughtful with their work. They put a lot of effort in and made sure I was happy with their job.</p>
@@ -712,7 +713,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">O</div>
-          <div><div class="rev-name">Oscar Flores</div><div class="rev-date">2 weeks ago</div></div>
+          <div><div class="rev-name">Oscar Flores</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">I used Clear View Window Cleaning to tidy up the exterior of my home prior to selling. They did an amazing job.</p>
@@ -720,7 +721,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">A</div>
-          <div><div class="rev-name">Ann Hudd</div><div class="rev-date">2 weeks ago</div></div>
+          <div><div class="rev-name">Ann Hudd</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">I have washed windows for years. Due to my medical issues, Garrison came by & gave me a quote. Reliable! On time! Great result! Will use him every year. He deserves a 5 star review.</p>
@@ -728,7 +729,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">M</div>
-          <div><div class="rev-name">Mike Burke</div><div class="rev-date">2 weeks ago</div></div>
+          <div><div class="rev-name">Mike Burke</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">They did a great job cleaning the windows and screens. They were on time and a good price as well.</p>
@@ -736,7 +737,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">S</div>
-          <div><div class="rev-name">Steve Hudd</div><div class="rev-date">2 weeks ago</div></div>
+          <div><div class="rev-name">Steve Hudd</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Garrison was great - on time and work was excellent. The technology utilized in his method is also impressive in that it leaves no water marks on the glass. Will do this annually. Thanks!</p>
@@ -744,7 +745,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">J</div>
-          <div><div class="rev-name">Joanne Buck</div><div class="rev-date">18 hours ago</div></div>
+          <div><div class="rev-name">Joanne Buck</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Garrison and his co-worker did an amazing job on our house. Very professional, super courteous, arrived on time and gave us a very fair price. We highly recommend them!!</p>
@@ -752,7 +753,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">H</div>
-          <div><div class="rev-name">Holly Sawtelle</div><div class="rev-date">1 week ago</div></div>
+          <div><div class="rev-name">Holly Sawtelle</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Very pleased with the professionalism as well as the quality of final product. My windows shine!!! Definitely recommend Garrison and co.!</p>
@@ -760,7 +761,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">D</div>
-          <div><div class="rev-name">Diane Sauer</div><div class="rev-date">1 week ago</div></div>
+          <div><div class="rev-name">Diane Sauer</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Our windows were beautiful after being cleaned by Garrison and his coworker. They took great care in the work they did, were respectful of our property, and the results were great.</p>
@@ -768,7 +769,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">S</div>
-          <div><div class="rev-name">Scott Majek</div><div class="rev-date">1 week ago</div></div>
+          <div><div class="rev-name">Scott Majek</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">We hired Clear View to clean our church windows. They were prompt, professional, and did a great job! They even cleaned the screens. Very efficient!</p>
@@ -776,7 +777,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">K</div>
-          <div><div class="rev-name">Kathleen Joppru</div><div class="rev-date">1 week ago</div></div>
+          <div><div class="rev-name">Kathleen Joppru</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Wonderful job! Windows look terrific. We will have Garrison come every year to do our windows.</p>
@@ -784,7 +785,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">J</div>
-          <div><div class="rev-name">Jackson Simms</div><div class="rev-date">2 weeks ago</div></div>
+          <div><div class="rev-name">Jackson Simms</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Great working with kids their age, always stayed on task and truly thoughtful with their work. They put a lot of effort in and made sure I was happy with their job.</p>
@@ -792,7 +793,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">O</div>
-          <div><div class="rev-name">Oscar Flores</div><div class="rev-date">2 weeks ago</div></div>
+          <div><div class="rev-name">Oscar Flores</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">I used Clear View Window Cleaning to tidy up the exterior of my home prior to selling. They did an amazing job.</p>
@@ -800,7 +801,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">A</div>
-          <div><div class="rev-name">Ann Hudd</div><div class="rev-date">2 weeks ago</div></div>
+          <div><div class="rev-name">Ann Hudd</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">I have washed windows for years. Due to my medical issues, Garrison came by & gave me a quote. Reliable! On time! Great result! Will use him every year. He deserves a 5 star review.</p>
@@ -808,7 +809,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">M</div>
-          <div><div class="rev-name">Mike Burke</div><div class="rev-date">2 weeks ago</div></div>
+          <div><div class="rev-name">Mike Burke</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">They did a great job cleaning the windows and screens. They were on time and a good price as well.</p>
@@ -816,7 +817,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-card">
         <div class="rev-card-top">
           <div class="rev-avatar">S</div>
-          <div><div class="rev-name">Steve Hudd</div><div class="rev-date">2 weeks ago</div></div>
+          <div><div class="rev-name">Steve Hudd</div><div class="rev-date">On Google</div></div>
         </div>
         <div class="rev-stars">★★★★★</div>
         <p class="rev-text">Garrison was great - on time and work was excellent. The technology utilized in his method is also impressive in that it leaves no water marks on the glass. Will do this annually. Thanks!</p>

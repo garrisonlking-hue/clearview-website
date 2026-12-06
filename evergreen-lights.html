@@ -1426,6 +1426,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <li>Woodstock</li>
       </ul>
       <p class="town-empty" data-town-empty hidden>Not in our list? Call (860) 966-3149 and we'll check for you.</p>
+      <p class="lede" style="margin:24px auto 0;text-align:center;">Need your windows cleaned too? The same local team cleans windows in <a href="window-cleaning-glastonbury-ct.html" style="color:var(--evergreen);font-weight:700;text-decoration:underline;">Glastonbury</a>, <a href="window-cleaning-manchester-ct.html" style="color:var(--evergreen);font-weight:700;text-decoration:underline;">Manchester</a>, <a href="window-cleaning-south-windsor-ct.html" style="color:var(--evergreen);font-weight:700;text-decoration:underline;">South Windsor</a>, <a href="window-cleaning-west-hartford-ct.html" style="color:var(--evergreen);font-weight:700;text-decoration:underline;">West Hartford</a>, <a href="window-cleaning-avon-ct.html" style="color:var(--evergreen);font-weight:700;text-decoration:underline;">Avon</a> and <a href="areas.html" style="color:var(--evergreen);font-weight:700;text-decoration:underline;">20 more Connecticut towns</a>.</p>
     </div>
     <script>
     (function () {
@@ -1696,10 +1697,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         status.innerHTML = '<div class="form-status error">Could not save your request. Please call us at (860) 966-3149</div>';
       } else {
         status.innerHTML = '<div class="form-status success">Got it! We&rsquo;ll text you within 24 hours with your quote.</div>';
-        setTimeout(() => {
-          closeModal();
-          ['f_fname','f_lname','f_phone','f_email','f_address','f_city','f_zip','f_notes'].forEach(id => document.getElementById(id).value = '');
-        }, 2800);
+        ['f_fname','f_lname','f_phone','f_email','f_address','f_city','f_zip','f_notes'].forEach(id => document.getElementById(id).value = '');
       }
     } catch (e) {
       console.error(e);
