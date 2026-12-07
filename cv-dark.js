@@ -83,7 +83,7 @@
     b.setAttribute('aria-label', t); b.title = t; b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.querySelector('svg').innerHTML = on ? SUN : MOON;
   }
-  if (!window.cvFab) return;
+  if (!window.cvFab || window.innerWidth <= 760) return;
   var btn = window.cvFab('Switch to dark mode', MOON, function () { if (on) turnOff(); else turnOn(); save(on ? 'dark' : 'light'); label(btn); });
   window.cvStack.insertBefore(btn, window.cvStack.querySelector('.cv-contact'));
   if (get() === 'dark') { turnOn(); label(btn); }

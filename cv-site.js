@@ -59,7 +59,7 @@
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = out.querySelector('a'); if (a) location.href = a.href; } });
   search.querySelector('.cv-x').onclick = closeSearch;
   search.addEventListener('click', function (e) { if (e.target === search) closeSearch(); });
-  fab('Search the site', '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', openSearch);
+  if (window.innerWidth > 760) fab('Search the site', '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', openSearch);
 
   /* Contact button + copy buttons */
   var panel = el('div', 'cv-panel', '<h2>Contact Clear View</h2><button type="button" class="cv-x" aria-label="Close contact box">&times;</button>' +
