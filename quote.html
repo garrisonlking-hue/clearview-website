@@ -215,6 +215,10 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   .hidden{display:none}
   .info-note{background:#eef4fb;border-radius:12px;padding:.85rem 1.1rem;font-size:.88rem;color:var(--navy);margin-top:1.4rem}
   .success-wrap{text-align:center;padding:2rem 1rem}
+  .next-steps{list-style:none;margin:1rem 0 0;padding:0;counter-reset:ns;text-align:left;max-width:480px}
+  .next-steps li{counter-increment:ns;position:relative;padding:.35rem 0 .35rem 2rem;font-size:.92rem;color:var(--gray-700,#334155);line-height:1.4}
+  .next-steps li::before{content:counter(ns);position:absolute;left:0;top:.35rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--red);color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .next-steps-h{font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-top:1.25rem;color:var(--gray-500)}
   .success-wrap .big{font-family:'Playfair Display',serif;font-size:2.2rem;margin:.5rem 0}
   .err{color:var(--red);font-size:.9rem;margin-top:.6rem;text-align:center}
   .price-pill{display:inline-block;background:var(--navy);color:#fff;font-weight:700;padding:.5rem 1.1rem;border-radius:30px;margin-top:1rem}
@@ -603,6 +607,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-total"><span class="lbl">Estimated price${off>0?` (${pctLabel(off)} off / visit)`:''}</span><span class="amt">${fmtRange(null, off)}</span></div>
     </div>
     <div class="info-note">Final price confirmed at your free in-person walkthrough. Fully insured · $1M coverage.</div>
+    <div class="next-steps-h">What happens next</div><ol class="next-steps"><li>We text or call to confirm your time.</li><li>Your free in-person walkthrough confirms the final price.</li><li>We clean. Every visit is covered by our 48-hour re-clean guarantee.</li></ol>
     <div id="submitErr" class="err"></div>`;
   }
 
@@ -750,7 +755,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         })
       });
       if(!r.ok){ throw new Error('lead post failed: '+r.status); }
-      document.getElementById('card').innerHTML=`<div class="success-wrap"><div style="font-size:3rem">✓</div><div class="big">Request received!</div><p style="color:var(--gray-500);max-width:480px;margin:0 auto 1rem">Thanks ${S.name.split(' ')[0]||''}, we've got your details and your requested time of <b>${S.date} at ${S.time}</b>. We'll confirm by phone or text shortly.</p><div class="price-pill">Estimated: ${fmtRange(null, off)}</div><div style="margin-top:1.5rem"><a href="index.html" class="btn btn-next">Back to home →</a></div></div>`;
+      document.getElementById('card').innerHTML=`<div class="success-wrap"><div style="font-size:3rem">✓</div><div class="big">Request received!</div><p style="color:var(--gray-500);max-width:480px;margin:0 auto 1rem">Thanks ${S.name.split(' ')[0]||''}, we've got your details and your requested time of <b>${S.date} at ${S.time}</b>. We'll confirm by phone or text shortly.</p><div class="price-pill">Estimated: ${fmtRange(null, off)}</div><div style="display:flex;flex-direction:column;align-items:center"><div class="next-steps-h">What happens next</div><ol class="next-steps"><li>We text or call to confirm your time.</li><li>Your free in-person walkthrough confirms the final price.</li><li>We clean. Every visit is covered by our 48-hour re-clean guarantee.</li></ol></div><div style="margin-top:1.5rem"><a href="index.html" class="btn btn-next">Back to home →</a></div></div>`;
       document.querySelector('.qb-nav').style.display='none';
       document.getElementById('progress').style.display='none';
       window.scrollTo({top:0,behavior:'smooth'});
