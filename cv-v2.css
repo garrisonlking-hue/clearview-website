@@ -1,0 +1,44 @@
+/* ClearView v2 page style (W15, 12/7/2026): matches the W14 homepage. Loaded last on service, town and commercial pages. */
+header.svc-hero.v2{position:relative;display:flex;align-items:flex-end;min-height:min(64vh,600px);padding:150px 2.5rem 60px!important;text-align:left!important;color:#fff;background-color:#0d1830!important;background-image:linear-gradient(90deg,rgba(13,24,48,.8) 0%,rgba(13,24,48,.5) 40%,rgba(13,24,48,.05) 72%),linear-gradient(0deg,rgba(13,24,48,.5),rgba(13,24,48,0) 40%),var(--v2-img)!important;background-size:cover!important;background-position:center 40%!important;overflow:hidden}
+header.svc-hero.v2.v2-plain{min-height:min(52vh,480px);background-image:radial-gradient(120% 140% at 100% 0%,#24406f 0%,#16284A 45%,#0d1830 100%)!important}
+header.svc-hero.v2::before,header.svc-hero.v2::after{display:none!important}
+.v2-inner{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto}
+header.svc-hero.v2 .eyebrow{display:none!important}
+header.svc-hero.v2 h1{font-family:'Playfair Display',Georgia,serif!important;font-size:clamp(40px,5.6vw,76px)!important;line-height:1!important;letter-spacing:-.025em;font-weight:800!important;color:#fff!important;margin:0 0 18px!important;max-width:16ch;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+header.svc-hero.v2 p{font-family:'Inter',sans-serif;font-size:19px!important;line-height:1.55;max-width:46ch!important;margin:0 0 28px!important;opacity:.95!important;color:rgba(246,242,234,.95)!important;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+header.svc-hero.v2 .svc-hero-ctas,.v2-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-start!important;margin:0!important}
+header.svc-hero.v2 .btn,.v2-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px!important;border-radius:999px!important;font-family:'Inter',sans-serif;font-weight:700!important;font-size:16px!important;text-decoration:none;transition:transform .15s ease,background-color .15s ease}
+header.svc-hero.v2 .btn-primary,.v2-btn-main{background:#C9473A!important;color:#fff!important;border:0!important;box-shadow:0 10px 26px rgba(201,71,58,.35)!important}
+header.svc-hero.v2 .btn-outline-light,.v2-btn-ghost{background:transparent!important;color:#fff!important;border:2px solid rgba(255,255,255,.7)!important}
+header.svc-hero.v2 .btn:hover,.v2-btn:hover{transform:translateY(-2px)}
+header.svc-hero.v2 .btn:focus-visible,.v2-btn:focus-visible{outline:3px solid #F2A59B;outline-offset:3px}
+/* trust tiles */
+.v2-trust{background:#fff;padding:40px 1.5rem}
+.v2-trust-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.v2-trust-tile{background:#F6F2EA;border-radius:16px;padding:20px}
+.v2-trust-tile svg{width:26px;height:26px;fill:none;stroke:#C9473A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.v2-trust-tile h3{font-family:'Playfair Display',Georgia,serif;color:#16284A;font-size:18px;line-height:1.2;margin:0 0 6px}
+.v2-trust-tile p{font-family:'Inter',sans-serif;color:#4B5563;font-size:14px;line-height:1.5;margin:0}
+/* site-wide on these pages: red pill buttons, calmer headings */
+.section .btn-primary,.cta-band .btn-primary,form .btn-primary{background:#C9473A!important;color:#fff!important;border-color:#C9473A!important;border-radius:999px!important}
+.section-title .blue,h2 .blue{color:inherit!important;font-style:normal!important}
+.section .eyebrow{display:none}
+@media (prefers-reduced-motion:reduce){header.svc-hero.v2 .btn,.v2-btn{transition:none}header.svc-hero.v2 .btn:hover,.v2-btn:hover{transform:none}}
+@media (max-width:1024px){.v2-trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  header.svc-hero.v2{min-height:min(78svh,620px);padding:150px 1.25rem 36px!important;background-image:linear-gradient(0deg,rgba(13,24,48,.92) 0%,rgba(13,24,48,.62) 45%,rgba(13,24,48,.05) 80%),var(--v2-img)!important;background-position:60% 30%!important}
+  header.svc-hero.v2.v2-plain{min-height:auto;padding:120px 1.25rem 40px!important}
+  header.svc-hero.v2 p{font-size:17px!important}
+  header.svc-hero.v2 .btn-outline-light,header.svc-hero.v2 .v2-btn-ghost{display:none!important}
+  .xmas-banner{padding:8px .75rem 12px!important}
+  .xmas-banner-inner{gap:10px!important}
+  .xmas-tree{display:none!important}
+  .xmas-banner-text,.xmas-banner-btn{font-size:13px!important}
+  .xmas-banner-btn{padding:6px 14px!important}
+  header.svc-hero.v2 .btn,.v2-btn{width:100%}
+  .v2-trust{padding:28px 1.25rem}
+  .v2-trust-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .v2-trust-tile{padding:14px}
+  .v2-trust-tile p{display:none}
+  .v2-trust-tile h3{font-size:15px;margin:0}
+}
