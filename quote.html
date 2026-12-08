@@ -573,14 +573,14 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="info-note">Add-ons apply to your initial visit and can be added to future visits anytime.</div>`;
   }
   function stepContact(){
-    return `<div class="qb-step-eyebrow">Step ${stepNum('contact')} of ${TOTAL_STEPS} · About Your Home</div><h1 class="qb-h">Your contact info.</h1><p class="qb-sub">So we can confirm your appointment and price.</p>
+    return `<div class="qb-step-eyebrow">Step ${stepNum('contact')} of ${TOTAL_STEPS} · About Your Home</div><h1 class="qb-h">Where should we send your quote?</h1><p class="qb-sub">Your price shows on the next screen. We use this to confirm your appointment.</p>
     <div class="fld-grid">
-      <div class="fld"><label>Name <span class="req">*</span></label><input id="f_name" value="${S.name}" oninput="S.name=this.value;refreshNext()" placeholder="Full name" autocomplete="name" autocapitalize="words"></div>
-      <div class="fld"><label>Phone <span class="req">*</span></label><input id="f_phone" value="${S.phone}" oninput="S.phone=this.value;refreshNext()" placeholder="(860) 000-0000" type="tel" inputmode="tel" autocomplete="tel"></div>
+      <div class="fld"><label for="f_name">Name <span class="req">*</span></label><input id="f_name" value="${S.name}" oninput="S.name=this.value;refreshNext()" onchange="S.name=this.value;refreshNext()" enterkeyhint="next" placeholder="Full name" autocomplete="name" autocapitalize="words"></div>
+      <div class="fld"><label for="f_phone">Phone <span class="req">*</span></label><input id="f_phone" value="${S.phone}" oninput="S.phone=this.value;refreshNext()" onchange="S.phone=this.value;refreshNext()" enterkeyhint="next" placeholder="(860) 000-0000" type="tel" inputmode="tel" autocomplete="tel"></div>
     </div>
-    <div class="fld"><label>Email</label><input id="f_email" value="${S.email}" oninput="S.email=this.value" placeholder="you@email.com" type="email" inputmode="email" autocomplete="email" autocapitalize="off"></div>
-    <div class="fld"><label>Property Address <span class="req">*</span></label><input id="f_addr" value="${S.address}" oninput="S.address=this.value;refreshNext()" placeholder="Street, Town, CT" autocomplete="street-address" autocapitalize="words"></div>
-    <div class="fld"><label>Notes (optional)</label><textarea id="f_notes" oninput="S.notes=this.value" placeholder="Gate codes, pets, special requests, approx window count...">${S.notes}</textarea></div>
+    <div class="fld"><label for="f_email">Email</label><input id="f_email" value="${S.email}" oninput="S.email=this.value" onchange="S.email=this.value" enterkeyhint="next" placeholder="you@email.com" type="email" inputmode="email" autocomplete="email" autocapitalize="off"></div>
+    <div class="fld"><label for="f_addr">Property Address <span class="req">*</span></label><input id="f_addr" value="${S.address}" oninput="S.address=this.value;refreshNext()" onchange="S.address=this.value;refreshNext()" enterkeyhint="done" placeholder="Street, Town, CT" autocomplete="street-address" autocapitalize="words"></div>
+    <div class="fld"><label for="f_notes">Notes (optional)</label><textarea id="f_notes" oninput="S.notes=this.value" placeholder="Gate codes, pets, special requests, approx window count...">${S.notes}</textarea></div>
     <label class="consent-row"><input type="checkbox" id="f_consent" ${S.smsConsent?'checked':''} onchange="S.smsConsent=this.checked;refreshNext()"> <span>Text me updates from Clear View about my quote, appointment and service. Optional. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
     <div class="info-note">If you do not finish, we may still get these details and call you about your quote.</div>`;
   }
@@ -811,5 +811,19 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   .qb-trust{padding:0 1rem;margin:1rem auto 0;font-size:.8rem}
 }
 </style>
+<script id="cv-w18">
+/* W18: re-read contact fields after browser/iOS autofill (which may not fire input events), so the button never stays grey. */
+(function(){
+  function sync(){
+    var map={f_name:'name',f_phone:'phone',f_email:'email',f_addr:'address'};
+    var any=false;
+    for(var id in map){var el=document.getElementById(id); if(el && typeof S!=='undefined' && S[map[id]]!==el.value){S[map[id]]=el.value; any=true;}}
+    if(any && typeof refreshNext==='function') refreshNext();
+  }
+  document.addEventListener('animationstart',sync,true);
+  document.addEventListener('focusout',sync,true);
+  setInterval(function(){ if(document.getElementById('f_name')) sync(); },800);
+})();
+</script>
 </body>
 </html>
