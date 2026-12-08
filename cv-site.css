@@ -110,8 +110,8 @@ html body .bh-towns-list a:active, html body .cv-panel a:active, html body .eb-h
 }
 
 /* Focus: one consistent, visible ring everywhere (keyboard only) */
-html body a:focus-visible, html body button:focus-visible, html body summary:focus-visible, html body input:focus-visible, html body select:focus-visible, html body textarea:focus-visible {
-  outline: 3px solid #E9B949; outline-offset: 3px; border-radius: inherit;
+html body a:focus-visible, html body button:focus-visible, html body summary:focus-visible {
+  outline: 3px solid #E9B949; outline-offset: 3px;
 }
 
 /* Depth: neutral elevation instead of a red glow on the main buttons */
@@ -127,8 +127,9 @@ html body .qb-contact { min-height: var(--cv-tap); }
 
 /* Spacing, phone: hero buttons sit fully above the sticky bottom bar (they were half under it) */
 @media (max-width: 760px) {
-  html body .bh-inner { padding-bottom: 92px; }
-  html body header.svc-hero.v2 { padding-bottom: 92px !important; }
+  /* --cv-banner is the first-visit cookie banner height (0 once answered), set by cv-site.js */
+  html body .bh-inner { padding-top: calc(180px - var(--cv-banner, 0px)); padding-bottom: calc(92px + var(--cv-banner, 0px)); }
+  html body header.svc-hero.v2 { padding-bottom: calc(92px + var(--cv-banner, 0px)) !important; }
   html body .bh-title { line-height: 1.06; margin-bottom: 18px; }
   html body .bh-desc { margin-bottom: 24px; }
 }
