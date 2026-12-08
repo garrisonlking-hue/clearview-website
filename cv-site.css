@@ -54,7 +54,8 @@ img.cv-fade { opacity: 0; }
 img.cv-fade.cv-in { opacity: 1; transition: opacity .45s ease; }
 
 @keyframes cvup { from { transform: translateY(10px); opacity: 0; } }
-@media (max-width: 640px) { .cv-fab { width: 40px; height: 40px; } .cv-contact { width: auto; } .cv-cookie { font-size: 12px; padding: 10px 12px; } }
+@media (max-width: 640px) { .cv-fab { width: 40px; height: 40px; } .cv-contact { width: auto; } .cv-cookie { font-size: 12px; padding: 8px 12px; flex-wrap: nowrap; justify-content: space-between; gap: 10px; } .cv-cookie p { flex: 1 1 auto; line-height: 1.35; } .cv-cookie div { flex: 0 0 auto; gap: 6px; } .cv-cookie button { padding: 0 14px; } }
+@media (max-width: 1024px) { .cv-cookie button { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .cv-panel.cv-open, .cv-box { animation: none; } img.cv-fade { opacity: 1; } .cv-fab { transition: none; } }
 
 @media print {
