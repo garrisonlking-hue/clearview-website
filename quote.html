@@ -243,6 +243,11 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   </aside>
 </div>
 
+<div class="qb-trust" aria-label="Our promises">
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="m9 12 2 2 4-4"/></svg>48-hour re-clean guarantee</span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>$1M insured through Hiscox</span>
+  <span>Questions? <a href="tel:+18609663149">(860) 966-3149</a></span>
+</div>
 <div class="qb-nav">
   <button class="btn btn-back" id="backBtn" onclick="prev()" aria-label="Back">←</button>
   <button class="btn btn-next" id="nextBtn" onclick="next()">Continue →</button>
@@ -769,5 +774,42 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 
   renderStep();
 </script>
+<style id="cv-w16">
+/* W16: phone-first quote flow (Garrison 12/7). Visual only; quote logic untouched. */
+.qb-trust{max-width:1180px;margin:1rem auto 0;padding:0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.85rem;font-weight:600;color:var(--gray-500)}
+.qb-trust span{display:inline-flex;align-items:center;gap:.35rem}
+.qb-trust svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qb-trust a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.opt:focus-visible,.plan:focus-visible,.slot:focus-visible,.cal-day:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:680px){
+  .qb-progress{margin-top:.75rem}
+  body{padding-bottom:110px}
+  .qb-layout{margin-top:.9rem;padding:0 .75rem}
+  .qb-card{padding:1.25rem 1.1rem;border-radius:20px}
+  .qb-step-eyebrow{font-size:.66rem}
+  .qb-h{font-size:1.65rem;margin:.3rem 0 .25rem}
+  .qb-sub{font-size:.95rem;margin-bottom:1.1rem}
+  /* answers as compact rows: more choices on one screen, big thumb targets */
+  .opt-grid{gap:10px}
+  .opt{display:flex;align-items:center;gap:.85rem;text-align:left;padding:.85rem 1rem;min-height:64px;border-radius:14px}
+  .opt:hover{transform:none}
+  .opt .ic{width:40px;height:40px;margin:0;flex-shrink:0;font-size:1.2rem}
+  .opt .t{font-size:1rem}
+  .opt .d{font-size:.8rem;margin-top:1px}
+  .opt.multi.sel::after{top:50%;transform:translateY(-50%)}
+  /* plans: tighter cards */
+  .plan-grid{gap:18px}
+  .plan{padding:1.1rem 1rem}
+  .plan h3{font-size:1.25rem}
+  .plan .freq{min-height:0;margin-bottom:.5rem}
+  .plan .price{font-size:1.7rem}
+  .plan-perks{margin:.6rem 0 .5rem}
+  .plan-perks li{padding:.2rem 0;font-size:.82rem}
+  .addon{padding:.9rem 1rem}
+  .fld{margin-bottom:.85rem}
+  .fld input,.fld textarea{font-size:16px;padding:.8rem .9rem}
+  .qb-trust{padding:0 1rem;margin:1rem auto 0;font-size:.8rem}
+}
+</style>
 </body>
 </html>
