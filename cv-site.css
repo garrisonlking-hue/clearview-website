@@ -68,3 +68,89 @@ img.cv-fade.cv-in { opacity: 1; transition: opacity .45s ease; }
   img { max-height: 3.2in; break-inside: avoid; opacity: 1 !important; }
   a[href^="tel:"] { color: #000 !important; }
 }
+
+/* ===== W22 polish layer (12/8/2026): spacing, type, motion, interaction. Phone first.
+   Prefixed "html body" so it wins over each page's inline styles without !important where possible. ===== */
+:root {
+  --cv-ease-out: cubic-bezier(.23, 1, .32, 1);   /* strong ease-out for UI feedback */
+  --cv-press: scale(.97);
+  --cv-space-1: 4px; --cv-space-2: 8px; --cv-space-3: 12px; --cv-space-4: 16px; --cv-space-5: 24px; --cv-space-6: 32px; --cv-space-7: 48px; --cv-space-8: 64px;
+  --cv-tap: 44px;
+}
+
+/* Type: balanced headlines, no orphans in body copy, crisp rendering */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 112px; }
+html body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+html body h1, html body h2, html body h3, html body .section-title { text-wrap: balance; }
+html body p, html body li, html body blockquote, html body figcaption { text-wrap: pretty; }
+html body .bh-title { line-height: 1; }
+
+/* Interaction: native-feeling taps (no gray flash, no 300ms delay) */
+html body a, html body button, html body summary, html body label, html body [role="button"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Press feedback on every main button: quick scale-down on pointer-down */
+html body .bh-btn, html body .v2-btn, html body header.svc-hero.v2 .btn, html body .btn, html body .cv-fab,
+html body .xmas-banner-btn, html body .mobile-sticky-cta a, html body .cv-sticky a, html body .qb-contact,
+html body .bh-towns-list a, html body .cv-panel a, html body .eb-home a, html body .cv-actions button {
+  transition-property: transform, background-color, border-color, box-shadow, color, opacity;
+  transition-duration: .16s; transition-timing-function: var(--cv-ease-out);
+}
+html body .bh-btn:active, html body .v2-btn:active, html body header.svc-hero.v2 .btn:active, html body .btn:active, html body .cv-fab:active,
+html body .xmas-banner-btn:active, html body .mobile-sticky-cta a:active, html body .cv-sticky a:active, html body .qb-contact:active,
+html body .bh-towns-list a:active, html body .cv-panel a:active, html body .eb-home a:active, html body .cv-actions button:active {
+  transform: var(--cv-press); transition-duration: .08s;
+}
+
+/* Hover lifts only where a real mouse exists: on phones a tapped button no longer stays "lifted" */
+@media (hover: none), (pointer: coarse) {
+  html body .bh-btn:hover, html body .bh-btn:active, html body .bh-towns-list a:hover, html body .cv-fab:hover { transform: none; }
+  html body header.svc-hero.v2 .btn:hover, html body .v2-btn:hover { transform: none !important; }
+  html body .bh-btn:active, html body .bh-towns-list a:active, html body .cv-fab:active { transform: var(--cv-press); }
+  html body header.svc-hero.v2 .btn:active, html body .v2-btn:active { transform: var(--cv-press) !important; }
+}
+
+/* Focus: one consistent, visible ring everywhere (keyboard only) */
+html body a:focus-visible, html body button:focus-visible, html body summary:focus-visible, html body input:focus-visible, html body select:focus-visible, html body textarea:focus-visible {
+  outline: 3px solid #E9B949; outline-offset: 3px; border-radius: inherit;
+}
+
+/* Depth: neutral elevation instead of a red glow on the main buttons */
+html body .bh-btn-main { box-shadow: 0 1px 2px rgba(13,24,48,.25), 0 8px 20px rgba(13,24,48,.28); }
+html body header.svc-hero.v2 .btn-primary, html body .v2-btn-main { box-shadow: 0 1px 2px rgba(13,24,48,.25), 0 8px 20px rgba(13,24,48,.28) !important; }
+
+/* Tap targets: 44px minimum on phone controls that were 32-40px */
+html body .mobile-btn { min-width: var(--cv-tap); min-height: var(--cv-tap); align-items: center; justify-content: center; padding: 10px; }
+html body .xmas-banner-btn { display: inline-flex; align-items: center; min-height: 40px; }
+html body .cv-x { width: var(--cv-tap); height: var(--cv-tap); top: 6px; right: 6px; }
+html body .qb-contact { min-height: var(--cv-tap); }
+@media (max-width: 640px) { html body .cv-fab { width: var(--cv-tap); height: var(--cv-tap); } }
+
+/* Spacing, phone: hero buttons sit fully above the sticky bottom bar (they were half under it) */
+@media (max-width: 760px) {
+  html body .bh-inner { padding-bottom: 92px; }
+  html body header.svc-hero.v2 { padding-bottom: 92px !important; }
+  html body .bh-title { line-height: 1.06; margin-bottom: 18px; }
+  html body .bh-desc { margin-bottom: 24px; }
+}
+
+/* Motion: respect reduced-motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  html body *, html body *::before, html body *::after { transition-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  /* Reviews marquee: stop it and let people swipe through instead (duplicate loop cards hidden) */
+  html body .rev-track { animation: none !important; transform: none !important; }
+  html body .rev-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+  html body .rev-card { scroll-snap-align: start; }
+  html body .rev-card[aria-hidden="true"] { display: none; }
+  html body .bh-btn:active, html body .v2-btn:active, html body .btn:active, html body .cv-fab:active { transform: none !important; }
+}
+/* Marquee also pauses while someone is touching or tabbing through it */
+html body .rev-marquee:focus-within .rev-track, html body .rev-marquee:active .rev-track { animation-play-state: paused; }
+
+/* Contrast (WCAG AA 4.5:1): small red labels use the deeper brand red; muted gray text darkened a step */
+html body .eyebrow, html body .bh-towns-all { color: #B53D31; }
+html body .section-subtitle { color: #545e70; }
+html body .footer-bottom { color: rgba(255,255,255,.62); }
+html body .mobile-toggle { min-width: var(--cv-tap); min-height: var(--cv-tap); }
+html body .plans-grid li.no, html body li.no, html body .plan-finePrint { color: #5b6578; }
+html body .nav-call, html body .sticky-cta-btn, html body .btn-curved.primary, html body .cv-sticky-btn { box-shadow: 0 1px 2px rgba(13,24,48,.2), 0 6px 16px rgba(13,24,48,.18); }
