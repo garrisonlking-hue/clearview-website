@@ -697,10 +697,16 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   function start(img) { if (!img.src) { img.onload = redraw; img.src = img._src; } }
   start(A[0]);
   A.concat(B, Z).filter(function (i) { return i._prio; }).forEach(start);
-  setTimeout(function () {
+  /* W17: the remaining frames load once the visitor starts to scroll or touch (was: 400 ms after load, ~17 MB up front on phones). Key frames above keep the story drawable meanwhile. */
+  var restLoaded = false;
+  function loadRest() {
+    if (restLoaded) return; restLoaded = true;
+    ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) { window.removeEventListener(ev, loadRest, { passive: true }); });
     A.concat(B, Z).forEach(start);
     warm.onload = multi.onload = redraw; warm.src = HD ? 'story/close-warm-hd.jpg' : 'story/close-warm.jpg'; multi.src = HD ? 'story/close-multi-hd.jpg' : 'story/close-multi.jpg';
-  }, 400);
+  }
+  ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, loadRest, { passive: true }); });
+  if (window.scrollY > 0) loadRest();
 
   function ready(img) { return img && img.complete && img.naturalWidth; }
   function drawSeq(list, f) {
