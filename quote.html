@@ -229,7 +229,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <div class="qb-top">
   <div class="qb-top-inner">
     <a href="/" class="qb-brand"><img src="logo-112.webp" alt="Clear View" width="34" height="34"><span>CLEAR VIEW<small>WINDOW CO.</small></span></a>
-    <div class="qb-right"><a class="qb-contact" href="tel:+18609663149" aria-label="Call (860) 966-3149"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg><span class="qb-num">(860) 966-3149</span></a><a class="qb-contact" href="sms:+18609663149" aria-label="Text (860) 966-3149"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="qb-lbl">Text</span></a><div class="qb-total" id="totalPill">Estimate: <b id="totalAmt">, </b></div></div>
+    <div class="qb-right"><a class="qb-contact" href="tel:+18609663149" aria-label="Call (860) 966-3149"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg><span class="qb-num">(860) 966-3149</span></a><a class="qb-contact" href="sms:+18609663149" aria-label="Text (860) 966-3149"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="qb-lbl">Text</span></a><div class="qb-total" id="totalPill">Estimate: <b id="totalAmt">pending</b></div></div>
   </div>
 </div>
 
@@ -392,7 +392,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   // Single firm estimate (rounded to nearest $5), after plan off + add-ons.
   function fmtRange(v, planOff){
     const b=scopeBase();
-    if(b===null) return ', ';
+    if(b===null) return 'pending';
     if(b===-1) return 'Custom quote';
     const off = (planOff!==undefined ? planOff : (S.plan ? (PLANS.find(p=>p.id===S.plan)?.off||0) : 0));
     const price = Math.round(priceForPlan(off)/5)*5;
@@ -464,7 +464,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       {k:'Property Size', v:S.sizeLabel},
     ];
     document.getElementById('sideRows').innerHTML = rows.map(r=>
-      `<div class="qb-side-row"><div class="qb-side-k">${r.k}</div><div class="qb-side-v ${r.v?'set':'empty'}">${r.v||', '}</div></div>`
+      `<div class="qb-side-row"><div class="qb-side-k">${r.k}</div><div class="qb-side-v ${r.v?'set':'empty'}">${r.v||'Not set'}</div></div>`
     ).join('');
   }
   function refreshNext(){ document.getElementById('nextBtn').disabled = !steps[cur].valid(); }
@@ -595,7 +595,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   function stepReview(){
     const addonNames={screens:'Screen Cleaning ('+(S.screens||0)+' screens)',solar:'Solar Panels ('+(S.solarPanels||0)+' panels)'};
     const addons = S.services.map(id=>addonNames[id]||id);
-    const svc = [scopeName()||', '].concat(addons).join(', ');
+    const svc = [scopeName()||'Windows'].concat(addons).join(', ');
     const plan = PLANS.find(p=>p.id===S.plan);
     const off = plan?plan.off:0;
     return `<div class="qb-step-eyebrow">Step ${stepNum('review')} of ${TOTAL_STEPS} · Review &amp; Confirm</div><h1 class="qb-h">Review &amp; submit.</h1><p class="qb-sub">Please review your details below. We'll follow up shortly to confirm.</p>
