@@ -191,10 +191,10 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 
   /* review */
   .rev-box{background:var(--gray-50);border-radius:16px;padding:1.5rem;margin-bottom:1.2rem}
-  .rev-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid rgba(22,40,74,.08);font-size:.95rem}
+  .rev-row{display:flex;justify-content:space-between;gap:.75rem;padding:.5rem 0;border-bottom:1px solid rgba(22,40,74,.08);font-size:.95rem}
   .rev-row:last-child{border-bottom:none}
-  .rev-row .k{color:var(--gray-500)}
-  .rev-row .v{font-weight:600;text-align:right}
+  .rev-row .k{color:var(--gray-500);flex-shrink:0}
+  .rev-row .v{font-weight:600;text-align:right;min-width:0;overflow-wrap:break-word;text-wrap:pretty}
   .rev-total{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:1rem;border-top:2px solid rgba(22,40,74,.12)}
   .rev-total .lbl{font-weight:700}
   .rev-total .amt{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:800;color:var(--red)}
