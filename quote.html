@@ -575,11 +575,11 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   function stepContact(){
     return `<div class="qb-step-eyebrow">Step ${stepNum('contact')} of ${TOTAL_STEPS} · About Your Home</div><h1 class="qb-h">Where should we send your quote?</h1><p class="qb-sub">Your price shows on the next screen. We use this to confirm your appointment.</p>
     <div class="fld-grid">
-      <div class="fld"><label for="f_name">Name <span class="req">*</span></label><input id="f_name" value="${S.name}" oninput="S.name=this.value;refreshNext()" onchange="S.name=this.value;refreshNext()" enterkeyhint="next" placeholder="Full name" autocomplete="name" autocapitalize="words"></div>
-      <div class="fld"><label for="f_phone">Phone <span class="req">*</span></label><input id="f_phone" value="${S.phone}" oninput="S.phone=this.value;refreshNext()" onchange="S.phone=this.value;refreshNext()" enterkeyhint="next" placeholder="(860) 000-0000" type="tel" inputmode="tel" autocomplete="tel"></div>
+      <div class="fld"><label for="f_name">Name <span class="req">*</span></label><input id="f_name" value="${esc(S.name)}" oninput="S.name=this.value;refreshNext()" onchange="S.name=this.value;refreshNext()" enterkeyhint="next" placeholder="Full name" autocomplete="name" autocapitalize="words"></div>
+      <div class="fld"><label for="f_phone">Phone <span class="req">*</span></label><input id="f_phone" value="${esc(S.phone)}" oninput="S.phone=this.value;refreshNext()" onchange="S.phone=this.value;refreshNext()" enterkeyhint="next" placeholder="(860) 000-0000" type="tel" inputmode="tel" autocomplete="tel"></div>
     </div>
-    <div class="fld"><label for="f_email">Email</label><input id="f_email" value="${S.email}" oninput="S.email=this.value" onchange="S.email=this.value" enterkeyhint="next" placeholder="you@email.com" type="email" inputmode="email" autocomplete="email" autocapitalize="off"></div>
-    <div class="fld"><label for="f_addr">Property Address <span class="req">*</span></label><input id="f_addr" value="${S.address}" oninput="S.address=this.value;refreshNext()" onchange="S.address=this.value;refreshNext()" enterkeyhint="done" placeholder="Street, Town, CT" autocomplete="street-address" autocapitalize="words"></div>
+    <div class="fld"><label for="f_email">Email</label><input id="f_email" value="${esc(S.email)}" oninput="S.email=this.value" onchange="S.email=this.value" enterkeyhint="next" placeholder="you@email.com" type="email" inputmode="email" autocomplete="email" autocapitalize="off"></div>
+    <div class="fld"><label for="f_addr">Property Address <span class="req">*</span></label><input id="f_addr" value="${esc(S.address)}" oninput="S.address=this.value;refreshNext()" onchange="S.address=this.value;refreshNext()" enterkeyhint="done" placeholder="Street, Town, CT" autocomplete="street-address" autocapitalize="words"></div>
     <div class="fld"><label for="f_notes">Notes (optional)</label><textarea id="f_notes" oninput="S.notes=this.value" placeholder="Gate codes, pets, special requests, approx window count...">${S.notes}</textarea></div>
     <label class="consent-row"><input type="checkbox" id="f_consent" ${S.smsConsent?'checked':''} onchange="S.smsConsent=this.checked;refreshNext()"> <span>Text me updates from Clear View about my quote, appointment and service. Optional. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
     <div class="info-note">If you do not finish, we may still get these details and call you about your quote.</div>`;
@@ -606,8 +606,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="rev-row"><span class="k">Storm windows</span><span class="v">${S.stormLabel}</span></div>
       <div class="rev-row"><span class="k">Services</span><span class="v">${svc}</span></div>
       <div class="rev-row"><span class="k">Plan</span><span class="v">${plan.t} (${plan.freq})</span></div>
-      <div class="rev-row"><span class="k">Contact</span><span class="v">${S.name} · ${S.phone}</span></div>
-      <div class="rev-row"><span class="k">Address</span><span class="v">${S.address}</span></div>
+      <div class="rev-row"><span class="k">Contact</span><span class="v">${esc(S.name)} · ${esc(fmtPhone(S.phone))}</span></div>
+      <div class="rev-row"><span class="k">Address</span><span class="v">${esc(S.address)}</span></div>
       <div class="rev-row"><span class="k">Requested</span><span class="v">${S.date} · ${S.time}</span></div>
       <div class="rev-total"><span class="lbl">Estimated price${off>0?` (${pctLabel(off)} off / visit)`:''}</span><span class="amt">${fmtRange(null, off)}</span></div>
     </div>
@@ -640,6 +640,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   function noAddons(){ S.services=[]; S.screens=0; S.solarPanels=0; document.getElementById('card').innerHTML=stepAddons(); refreshNext(); updateTotal(); }
   function validContact(){ return S.name.trim() && S.phone.trim().length>=7 && S.address.trim(); }
   function cap(s){ return s? s.charAt(0).toUpperCase()+s.slice(1):''; }
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function fmtPhone(v){ var d=String(v||'').replace(/\D/g,''); if(d.length===11&&d[0]==='1') d=d.slice(1); return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):String(v||''); }
 
   // ---- calendar ----
   function renderCal(){
@@ -760,7 +762,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         })
       });
       if(!r.ok){ throw new Error('lead post failed: '+r.status); }
-      document.getElementById('card').innerHTML=`<div class="success-wrap"><div style="font-size:3rem">✓</div><div class="big">Request received!</div><p style="color:var(--gray-500);max-width:480px;margin:0 auto 1rem">Thanks ${S.name.split(' ')[0]||''}, we've got your details and your requested time of <b>${S.date} at ${S.time}</b>. We'll confirm by phone or text shortly.</p><div class="price-pill">Estimated: ${fmtRange(null, off)}</div><div style="display:flex;flex-direction:column;align-items:center"><div class="next-steps-h">What happens next</div><ol class="next-steps"><li>We text or call to confirm your time.</li><li>Your free in-person walkthrough confirms the final price.</li><li>We clean. Every visit is covered by our 48-hour re-clean guarantee.</li></ol></div><div style="margin-top:1.5rem"><a href="/" class="btn btn-next">Back to home →</a></div></div>`;
+      document.getElementById('card').innerHTML=`<div class="success-wrap"><div style="font-size:3rem">✓</div><div class="big">Request received!</div><p style="color:var(--gray-500);max-width:480px;margin:0 auto 1rem">Thanks ${esc(S.name.split(' ')[0]||'')}, we've got your details and your requested time of <b>${S.date} at ${S.time}</b>. We'll confirm by phone or text shortly.</p><div class="price-pill">Estimated: ${fmtRange(null, off)}</div><div style="display:flex;flex-direction:column;align-items:center"><div class="next-steps-h">What happens next</div><ol class="next-steps"><li>We text or call to confirm your time.</li><li>Your free in-person walkthrough confirms the final price.</li><li>We clean. Every visit is covered by our 48-hour re-clean guarantee.</li></ol></div><div style="margin-top:1.5rem"><a href="/" class="btn btn-next">Back to home →</a></div></div>`;
       document.querySelector('.qb-nav').style.display='none';
       document.getElementById('progress').style.display='none';
       window.scrollTo({top:0,behavior:'smooth'});
