@@ -680,18 +680,33 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
-<!--
-  TODO: Turn this section on once we have real commercial job photos.
-  Do not publish stock or placeholder photos as "our work."
+<!-- ================= RECENT COMMERCIAL WORK (real job photos, W33 12/12/2026) ================= -->
+<style>
+  .work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+  .work-grid figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(22,40,74,.08);background:#e9e4da}
+  .work-grid img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;aspect-ratio:3/4}
+  .work-grid .wide{grid-column:span 2}
+  .work-grid .wide img{aspect-ratio:3/2}
+  @media(max-width:900px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.work-grid{grid-template-columns:1fr}.work-grid .wide{grid-column:auto}.work-grid img,.work-grid .wide img{aspect-ratio:4/3}}
+</style>
 <section class="section" style="background:var(--gray-50);">
   <div class="section-inner">
     <div class="section-head center">
       <div class="eyebrow">Recent Work</div>
       <h2 class="section-title">Commercial Properties We've Cleaned</h2>
+      <p class="section-lede">December 2026, Manchester, CT: the exterior windows of a two-story brick education center, including the classroom window banks under the awnings. Two technicians, one day.</p>
+    </div>
+    <div class="work-grid">
+      <figure class="wide"><picture><source srcset="com-manchester-5.webp" type="image/webp"><img src="com-manchester-5.jpg" width="1000" height="750" loading="lazy" alt="Front of a two-story brick education center in Manchester, CT with awning-covered classroom windows cleaned by Clear View Window Company"></picture></figure>
+      <figure><picture><source srcset="com-manchester-1.webp" type="image/webp"><img src="com-manchester-1.jpg" width="750" height="1000" loading="lazy" alt="Corner view of a brick education center in Manchester, CT after a commercial window cleaning by Clear View"></picture></figure>
+      <figure><picture><source srcset="com-manchester-2.webp" type="image/webp"><img src="com-manchester-2.jpg" width="750" height="1000" loading="lazy" alt="Side wall of a brick education center in Manchester, CT with tall classroom windows cleaned by Clear View"></picture></figure>
+      <figure><picture><source srcset="com-manchester-3.webp" type="image/webp"><img src="com-manchester-3.jpg" width="750" height="1000" loading="lazy" alt="Entrance and ramp of a two-story brick school building in Manchester, CT, exterior windows cleaned by Clear View"></picture></figure>
+      <figure class="wide"><picture><source srcset="com-manchester-4.webp" type="image/webp"><img src="com-manchester-4.jpg" width="1000" height="667" loading="lazy" alt="Front entrance and classroom windows of a brick education center in Manchester, CT, commercial window cleaning by Clear View"></picture></figure>
+      <figure style="display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:var(--navy);color:#fff"><div><p style="font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.25;margin:0 0 16px">Have a school, office or storefront?</p><a href="#quote-form" class="btn btn-primary" style="display:inline-block;margin-bottom:10px">Book a Free Site Walk</a><br><a href="tel:+18609663149" style="color:#fff;font-weight:600">(860) 966-3149</a></div></figure>
     </div>
   </div>
 </section>
--->
 
 <!--
   TODO: Turn this section on once we have real commercial client reviews.

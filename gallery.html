@@ -341,7 +341,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     @media(max-width:760px){ .gal-grid{ column-count:2; } }
     @media(max-width:480px){ .gal-grid{ column-count:1; } }
     .gal-item { break-inside:avoid; margin-bottom:16px; border-radius:16px; overflow:hidden; position:relative; box-shadow:0 6px 24px rgba(22,40,74,.08); }
-    .gal-item img { width:100%; display:block; transition:transform .4s; }
+    .gal-item img { width:100%; height:auto; display:block; transition:transform .4s; }
     .gal-item:hover img { transform:scale(1.04); }
     .gal-tag { position:absolute; top:12px; left:12px; background:rgba(22,40,74,.85); color:#fff; padding:.25rem .7rem; border-radius:20px; font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; z-index:2; }
   </style>
@@ -457,8 +457,19 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <button class="gal-filter" onclick="filterGal(this,'ext')">Exterior</button>
       <button class="gal-filter" onclick="filterGal(this,'int')">Interior</button>
       <button class="gal-filter" onclick="filterGal(this,'sky')">Skylights</button>
+      <button class="gal-filter" onclick="filterGal(this,'com')">Commercial</button>
+      <button class="gal-filter" onclick="filterGal(this,'lights')">Holiday Lights</button>
     </div>
     <div class="gal-grid" id="galGrid">
+      <div class="gal-item" data-cat="com"><span class="gal-tag">Commercial</span><picture><source srcset="com-manchester-1.webp" type="image/webp"><img src="com-manchester-1.jpg" width="750" height="1000" alt="Brick education center in Manchester, CT after a commercial exterior window cleaning by Clear View" loading="lazy"></picture></div>
+      <div class="gal-item" data-cat="lights"><span class="gal-tag">Holiday Lights</span><picture><source srcset="lights-red-colonial.webp" type="image/webp"><img src="lights-red-colonial.jpg" width="1000" height="750" alt="Red colonial in Connecticut with warm-white roofline lights, lit lamp post and shrub nets installed by Clear View" loading="lazy"></picture></div>
+      <div class="gal-item" data-cat="com"><span class="gal-tag">Commercial</span><picture><source srcset="com-manchester-2.webp" type="image/webp"><img src="com-manchester-2.jpg" width="750" height="1000" alt="Side wall of a two-story brick school building in Manchester, CT with clean classroom windows, Clear View commercial job" loading="lazy"></picture></div>
+      <div class="gal-item" data-cat="lights"><span class="gal-tag">Holiday Lights</span><picture><source srcset="lights-tree-wrap.webp" type="image/webp"><img src="lights-tree-wrap.jpg" width="750" height="1000" alt="Tall evergreen wrapped in warm-white lights at dusk by Clear View, Connecticut" loading="lazy"></picture></div>
+      <div class="gal-item" data-cat="lights"><span class="gal-tag">Holiday Lights</span><picture><source srcset="lights-brick-gables.webp" type="image/webp"><img src="lights-brick-gables.jpg" width="1000" height="750" alt="Brick Connecticut home with warm-white lights on every gable and a lit shrub, installed by Clear View" loading="lazy"></picture></div>
+      <div class="gal-item" data-cat="com"><span class="gal-tag">Commercial</span><picture><source srcset="com-manchester-5.webp" type="image/webp"><img src="com-manchester-5.jpg" width="1000" height="750" alt="Front of a brick education center in Manchester, CT with awning-covered windows cleaned by Clear View" loading="lazy"></picture></div>
+      <div class="gal-item" data-cat="lights"><span class="gal-tag">Holiday Lights</span><picture><source srcset="lights-red-garage.webp" type="image/webp"><img src="lights-red-garage.jpg" width="1000" height="750" alt="Garage dormers and porch roofline outlined in warm-white lights with red bows, Clear View install in Connecticut" loading="lazy"></picture></div>
+      <div class="gal-item" data-cat="com"><span class="gal-tag">Commercial</span><picture><source srcset="com-manchester-3.webp" type="image/webp"><img src="com-manchester-3.jpg" width="750" height="1000" alt="Entrance of a brick school building in Manchester, CT, commercial window cleaning by Clear View" loading="lazy"></picture></div>
+      <div class="gal-item" data-cat="lights"><span class="gal-tag">Holiday Lights</span><picture><source srcset="lights-brick-front.webp" type="image/webp"><img src="lights-brick-front.jpg" width="750" height="1000" alt="Front of a brick Connecticut home with roofline lights and a lit shrub, Clear View holiday lighting" loading="lazy"></picture></div>
       <div class="gal-item" data-cat="ext"><span class="gal-tag">Exterior</span><img src="cv-work-arch.webp" alt="Stone archway framing a poolside view of Long Island Sound at a Connecticut shoreline home cleaned by Clear View" loading="lazy"></div>
       <div class="gal-item" data-cat="ext"><span class="gal-tag">Exterior</span><img src="cv-work-turret.webp" alt="Cedar-shingle Connecticut estate with a turret and hydrangea beds, windows cleaned by Clear View" loading="lazy"></div>
       <div class="gal-item" data-cat="ext"><span class="gal-tag">Exterior</span><img src="cv-work-estate.webp" alt="Wide view of a Connecticut shoreline home with wraparound porch and seawall, windows cleaned by Clear View" loading="lazy"></div>
