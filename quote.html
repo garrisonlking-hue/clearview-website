@@ -248,6 +248,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="m9 12 2 2 4-4"/></svg>48-hour re-clean guarantee</span>
   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>$1M insured through Hiscox</span>
   <span>Questions? <a href="tel:+18609663149">(860) 966-3149</a></span>
+  <span><a href="privacy.html" target="_blank" rel="noopener">Privacy and terms</a></span>
 </div>
 <div class="qb-nav">
   <button class="btn btn-back" id="backBtn" onclick="prev()" aria-label="Back">←</button>
@@ -583,6 +584,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="fld"><label for="f_addr">Property Address <span class="req">*</span></label><input id="f_addr" value="${esc(S.address)}" oninput="S.address=this.value;refreshNext()" onchange="S.address=this.value;refreshNext()" enterkeyhint="done" placeholder="Street, Town, CT" autocomplete="street-address" autocapitalize="words"></div>
     <div class="fld"><label for="f_notes">Notes (optional)</label><textarea id="f_notes" oninput="S.notes=this.value" placeholder="Gate codes, pets, special requests, approx window count...">${S.notes}</textarea></div>
     <label class="consent-row"><input type="checkbox" id="f_consent" ${S.smsConsent?'checked':''} onchange="S.smsConsent=this.checked;refreshNext()"> <span>Text me updates from Clear View about my quote, appointment and service. Optional. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+    <div style="font-size:.85rem;margin:.1rem 0 .8rem 1.6rem;text-align:left"><a href="privacy.html" target="_blank" rel="noopener" style="display:inline-block;padding:.6rem 0;color:var(--navy);text-decoration:underline;text-underline-offset:3px">Privacy and terms</a></div>
     <div class="info-note">If you do not finish, we may still get these details and call you about your quote.</div>`;
   }
   // calendar state
