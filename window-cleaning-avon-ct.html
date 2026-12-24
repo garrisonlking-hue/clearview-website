@@ -369,8 +369,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .svc-body h2 { font-family:'Playfair Display',Georgia,serif; color:var(--navy); font-size:1.9rem; margin:0 0 1rem; }
     .svc-body p { color:var(--gray-500); line-height:1.8; margin-bottom:1.1rem; font-size:1.02rem; }
     .svc-incl { list-style:none; padding:0; margin:1.5rem 0 2.5rem; display:grid; gap:.8rem; }
-    .svc-incl li { display:flex; gap:.7rem; align-items:flex-start; color:var(--navy); font-weight:500; }
-    .svc-incl li::before { content:'✓'; color:var(--red); font-weight:800; }
+    .svc-incl li { display:block; position:relative; padding-left:1.7rem; color:var(--navy); font-weight:500; }
+    .svc-incl li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--red); font-weight:800; }
 
     /* FAQ accordion */
     .svc-faq { margin-top:1rem; }
@@ -546,7 +546,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="svc-layout">
       <div class="svc-body">
         <h2>Avon window cleaning</h2>
-        <p>We've cleaned a good number of homes in Avon since August, and we've been back regularly this fall. It's a longer drive from our base in Columbia, so we group Avon homes on the same days.</p>
+        <p>We've cleaned the windows at nine Avon homes since August 2026: four in August, four in November and one in December. Avon is a longer drive from Columbia, where we're based, so we book homes there together. One afternoon in November we did three.</p>
         <p>Avon is hill country. A lot of houses on Avon Mountain, Huckleberry Hill and Woodford Hills sit up on the slope with big windows facing the Farmington River valley, and the newer homes in West Avon tend to have two-story great rooms and foyers. That's a lot of glass, much of it high.</p>
 
         <h2>High glass without ladders on the outside</h2>
@@ -554,10 +554,10 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 
         <h2>What we clean</h2>
         <ul class="svc-incl">
-          <li><a href="exterior.html" style="color:inherit;">Outside windows</a>, purified water, frames and sills wiped down</li>
-          <li><a href="interior.html" style="color:inherit;">Inside windows</a>, every pane finished by hand</li>
-          <li><a href="tracks.html" style="color:inherit;">Tracks and sills</a>, vacuumed and scrubbed, included on every job</li>
-          <li><a href="screens.html" style="color:inherit;">Screens</a>, removed, washed and reinstalled</li>
+          <li><a href="exterior.html" style="color:inherit;">Exterior window cleaning</a> (glass, frames and sills), which all nine Avon homes had</li>
+          <li><a href="interior.html" style="color:inherit;">Interior window cleaning</a>, which about half of them had on the same visit</li>
+          <li><a href="tracks.html" style="color:inherit;">Tracks and sills</a>, free with any window cleaning</li>
+          <li><a href="screens.html" style="color:inherit;">Screens</a>, washed and put back. Two Avon homes in August had 41 and 45 of them</li>
           <li><a href="skylights.html" style="color:inherit;">Skylights</a></li>
           <li><a href="hardwater.html" style="color:inherit;">Hard water spots</a> from sprinklers</li>
           <li><a href="pressure.html" style="color:inherit;">Pressure washing</a> for patios and walkways</li>
@@ -576,11 +576,11 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <!-- /clear-view-job -->
 
         <h2>How often</h2>
-        <p>Spring and fall for most homes. Wooded hillside lots get heavy pollen in May, so the screens are worth doing on the spring visit.</p>
-        <p>Our <a href="window-cleaning-plans-ct.html" style="font-weight:600;">spring and fall plan</a> takes 10% off every cleaning, gets you priority scheduling in the busy season, and if we miss anything we come back and fix it free.</p>
+        <p>Twice a year suits most Avon homes, once in spring and once in fall. Wooded hillside lots get heavy pollen in May, so the screens are worth doing on the spring visit.</p>
+        <p>The <a href="window-cleaning-plans-ct.html" style="font-weight:600;">spring and fall plan</a> covers both Avon visits at 10% off each. Plan customers get priority scheduling when the busy season fills up, and if you tell us within 7 days about something we missed, we fix it free.</p>
 
         <h2>Where we work in Avon</h2>
-        <p>Avon Center, West Avon, Avon Mountain, Huckleberry Hill and the neighborhoods off Route 44 and Route 10. Nearby we also cover <a href="window-cleaning-farmington-ct.html" style="color:inherit;">Farmington</a>, <a href="window-cleaning-simsbury-ct.html" style="color:inherit;">Simsbury</a> and <a href="window-cleaning-west-hartford-ct.html" style="color:inherit;">West Hartford</a>.</p>
+        <p>Avon Center, West Avon, Avon Mountain, Huckleberry Hill and the neighborhoods off Route 44 and Route 10. We also clean windows in the towns next door: <a href="window-cleaning-farmington-ct.html" style="color:inherit;">Farmington</a>, <a href="window-cleaning-simsbury-ct.html" style="color:inherit;">Simsbury</a> and <a href="window-cleaning-west-hartford-ct.html" style="color:inherit;">West Hartford</a>.</p>
         <div style="border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(22,40,74,.12);margin:18px 0 8px;">
           <iframe src="https://www.google.com/maps?q=Avon,+Connecticut&output=embed" width="100%" height="360" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Avon, Connecticut, Clear View Window Cleaning service area"></iframe>
         </div>
@@ -589,7 +589,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <div class="svc-faq">
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Do you really come out to Avon?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We've done many Avon homes this year and schedule them together.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. We cleaned windows at nine Avon homes between August and December 2026. Text us your address and ask about the next Avon day.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Can you clean two-story great-room windows?</button>
@@ -601,16 +601,16 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Are you insured?</button>
-        <div class="faq-a"><div class="faq-a-inner">We are. Clear View carries $1M in general liability insurance.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. We have a $1M general liability policy with Hiscox, and it covers window cleaning.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Do I need to be home?</button>
-        <div class="faq-a"><div class="faq-a-inner">Only if we're cleaning inside. Outside-only jobs can be done while you're out. Before an inside cleaning, please move things off the sills.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Can I be out while you clean?</button>
+        <div class="faq-a"><div class="faq-a-inner">For outside windows, yes. If you want the inside done too, someone needs to let us in, and clearing the sills first saves time.</div></div>
       </div>
         </div>
 
-        <h2>Book your Avon window cleaning today</h2>
-        <p>Get a price in about a minute with our <a href="quote.html" style="font-weight:600;">instant quote builder</a>, or call or text (860) 966-3149 and talk to the owner directly.</p>
+        <h2>See what your Avon windows would cost</h2>
+        <p>The <a href="quote.html" style="font-weight:600;">quote builder</a> asks about French panes, storm windows and the size of your house, and gives you a price in about a minute. If you have a two-story foyer or great room, call or text the owner at (860) 966-3149 and describe it.</p>
       </div>
       <aside class="svc-side">
         <h3>Our Services</h3>
@@ -848,8 +848,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <section class="curved-cta">
   <svg class="curved-top" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,80 C360,0 1080,0 1440,80 Z" fill="var(--navy)"/></svg>
   <div class="curved-inner">
-    <h2>Ready for the cleanest windows in Avon?</h2>
-    <p>Spotless results, honest pricing, and a local crew your neighbors already trust. Get your free quote today.</p>
+    <h2>Want to know when we're in Avon next?</h2>
+    <p>Check your price online, then call or text to ask about the next Avon day. If you see a streak or a missed spot within 48 hours, we come back to fix it.</p>
     <div class="curved-btns">
       <a href="quote.html" class="btn-curved primary">Get Instant Quote →</a>
       <a href="tel:+18609663149" class="btn-curved ghost">Call (860) 966-3149</a>
