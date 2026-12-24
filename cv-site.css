@@ -155,3 +155,17 @@ html body .footer-bottom { color: rgba(255,255,255,.62); }
 html body .mobile-toggle { min-width: var(--cv-tap); min-height: var(--cv-tap); }
 html body .plans-grid li.no, html body li.no, html body .plan-finePrint { color: #5b6578; }
 html body .nav-call, html body .sticky-cta-btn, html body .btn-curved.primary, html body .cv-sticky-btn { box-shadow: 0 1px 2px rgba(13,24,48,.2), 0 6px 16px rgba(13,24,48,.18); }
+
+/* ===== Dark mode contrast (W90, 12/24/2026). Every rule needs html.cv-dark, which only cv-dark.js sets, so light mode is untouched.
+   cv-dark.js sets a light -webkit-text-fill-color on containers and children inherit it, even dark text on a white button.
+   This hands each element its own colour back. No specificity, so page rules and cv-dark.js still win. ===== */
+:where(html.cv-dark body *) { -webkit-text-fill-color: currentcolor; }
+/* Hover backgrounds stay dark under light text */
+html.cv-dark body .nav-dd-menu a:hover, html.cv-dark body .cv-results a:hover, html.cv-dark body .cv-results a:focus { background: #2b3650; }
+/* Top bar: solid enough to read when a bright photo scrolls under it */
+html.cv-dark body .nav { background: rgba(31,38,55,.97); }
+/* Small arrows after links */
+html.cv-dark body .nav-dd > a::after, html.cv-dark body .svc-side-links a::after, html.cv-dark body .town-link::after { opacity: .8; }
+html.cv-dark body span.town-link::after { opacity: 1; }
+/* Phone menu bars when a wide window is made narrow after the page loads. A shadow, because cv-dark.js would turn a light background dark. */
+html.cv-dark body .mobile-btn span { box-shadow: inset 0 0 0 2px #eaf0fb; }
