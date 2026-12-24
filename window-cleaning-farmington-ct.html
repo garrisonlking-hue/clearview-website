@@ -369,8 +369,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .svc-body h2 { font-family:'Playfair Display',Georgia,serif; color:var(--navy); font-size:1.9rem; margin:0 0 1rem; }
     .svc-body p { color:var(--gray-500); line-height:1.8; margin-bottom:1.1rem; font-size:1.02rem; }
     .svc-incl { list-style:none; padding:0; margin:1.5rem 0 2.5rem; display:grid; gap:.8rem; }
-    .svc-incl li { display:flex; gap:.7rem; align-items:flex-start; color:var(--navy); font-weight:500; }
-    .svc-incl li::before { content:'✓'; color:var(--red); font-weight:800; }
+    .svc-incl li { display:block; position:relative; padding-left:1.7rem; color:var(--navy); font-weight:500; }
+    .svc-incl li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--red); font-weight:800; }
 
     /* FAQ accordion */
     .svc-faq { margin-top:1rem; }
@@ -529,13 +529,14 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <header class="svc-hero v2" style="--v2-img:url('hero-1600.webp')"><div class="v2-inner">
   <div class="eyebrow">Serving Farmington</div>
   <h1>Window Cleaning in Farmington, CT</h1>
-  <p>Main Street colonials, Unionville village homes and big newer houses, inside and out.</p>
+  <p>Old small-pane windows near Main Street and high glass on newer houses, inside and out.</p>
   <div class="v2-ctas"><a href="quote.html" class="v2-btn v2-btn-main">Get Instant Quote &rarr;</a><a href="tel:+18609663149" class="v2-btn v2-btn-ghost">Call (860) 966-3149</a></div>
+  <div style="font-size:.8rem;margin-top:16px;opacity:.85;">Photo: a Clear View job in Connecticut</div>
 </div></header>
 <section class="v2-trust" aria-label="Why homeowners choose Clear View">
   <div class="v2-trust-grid">
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="m9 12 2 2 4-4"/></svg><h3>48-hour re-clean guarantee</h3><p>See a streak or a spot we missed within 48 hours? We come back to fix it.</p></div>
-    <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><h3>$1M insured through Hiscox</h3><p>General liability coverage on every job.</p></div>
+    <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><h3>$1M insured through Hiscox</h3><p>A general liability policy that covers window cleaning.</p></div>
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16V8h12v8"/><path d="M9 12h6"/></svg><h3>Sills and tracks, free</h3><p>Included with every window cleaning.</p></div>
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg><h3>Your price before we come</h3><p>Instant quote online, then pick your day.</p></div>
   </div>
@@ -545,41 +546,44 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <div class="section-inner">
     <div class="svc-layout">
       <div class="svc-body">
-        <h2>Window cleaning in Farmington</h2>
-        <p>We work in Farmington and right next door in Avon, where we've cleaned a lot of homes this year, so the Farmington Valley is a regular trip for us.</p>
-        <p>Farmington has some of the oldest houses in the state along Main Street, colonials from the 1700s and earlier in the historic district. Unionville has village homes and older houses near the river, and the neighborhoods off Route 4 and Route 10 are mostly big newer colonials.</p>
+        <h2>Our Farmington work so far</h2>
+        <p>Since August 2026 we've washed windows at three homes in Farmington, one of them in Unionville. The first two were on back-to-back days in August, and each had 40 screens washed as well. We went back to one in September for the inside glass, and to the other in November to clean the gutters. The Unionville home had the inside and outside done in a single November visit.</p>
 
-        <h2>Old Main Street glass</h2>
-        <p>Very old windows with small panes and wavy glass get cleaned by hand, one pane at a time. No pressure washing near old glazing, and if something is loose or cracked we point it out first.</p>
+        <h2>High windows on newer houses</h2>
+        <p>The Census estimate is that about half of Farmington's homes and apartments were built in 1980 or later, more of them in the 1980s than in any other decade. If yours has tall gables or a lot of second-floor glass, we wash the outside from the ground with a long pole and purified water, which dries without spots. The inside is done by hand.</p>
 
-        <h2>Big newer homes</h2>
-        <p>High gables and second-story glass get cleaned from the ground with our water-fed pole and purified water. Inside, every pane is finished by hand, frames, tracks and sills included.</p>
+        <h2>Small panes near Main Street</h2>
+        <p>The village is a different job. When it was put forward for the National Register in 1971, the application counted about 115 houses from before 1835 in and around the historic district. It describes one from about 1740 with twelve-over-twelve windows, which means 24 little panes in each.</p>
+        <p>Glass like that gets cleaned by hand, pane by pane, and we keep pressure washers away from old glazing. If we find a pane that's loose or cracked, you'll hear about it before we start on that window.</p>
 
-        <h2>Services</h2>
+        <h2>Trees and screens</h2>
+        <p>Farmington is mostly wooded, and Connecticut's tree pollen is at its worst in May. Screens hold on to dust that blows back onto clean glass, so if your lot is shady, have them washed on the same visit as the windows. Early June is a good time for it.</p>
+
+        <h2>Pick what you need</h2>
         <ul class="svc-incl">
-          <li><a href="exterior.html" style="color:inherit;">Outside windows</a>, purified water, frames and sills wiped down</li>
-          <li><a href="interior.html" style="color:inherit;">Inside windows</a>, every pane finished by hand</li>
-          <li><a href="tracks.html" style="color:inherit;">Tracks and sills</a>, vacuumed and scrubbed, included on every job</li>
-          <li><a href="screens.html" style="color:inherit;">Screens</a>, removed, washed and reinstalled</li>
-          <li><a href="skylights.html" style="color:inherit;">Skylights</a></li>
-          <li><a href="storms.html" style="color:inherit;">Storm windows</a></li>
+          <li><a href="exterior.html" style="color:inherit;">Outside glass</a>, plus a wipe of the frames and sills</li>
+          <li><a href="interior.html" style="color:inherit;">Inside glass</a>, the same day or on a later visit</li>
+          <li><a href="screens.html" style="color:inherit;">Screens</a>, pulled out, washed, dried and put back</li>
+          <li><a href="tracks.html" style="color:inherit;">Tracks and sills</a>, vacuumed and scrubbed for free when we do your windows</li>
+          <li><a href="storms.html" style="color:inherit;">Storm windows</a>, taken apart so both sides get cleaned</li>
+          <li><a href="skylights.html" style="color:inherit;">Skylights</a>, inside and out</li>
         </ul>
 
-        <h2>Some of our work</h2>
-        <p>A few jobs from around Connecticut. The <a href="gallery.html" style="font-weight:600;">gallery</a> has more.</p>
+        <h2>Three photos of our work</h2>
+        <p>All three are our own jobs, but we didn't note which town they were in. The <a href="gallery.html" style="font-weight:600;">gallery</a> has more.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0;">
-          <img src="work-ext-26.webp" alt="Exterior windows cleaned by Clear View Window Co." loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-int-14.webp" alt="Interior window cleaning by the Clear View crew" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-ext-27.webp" alt="Streak-free glass after a Clear View cleaning" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
+          <figure style="margin:0;"><img src="work-ext-26.webp" alt="Wide arched window with small divided panes high on the gable end of a gray house" width="1050" height="1400" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Arched window with divided panes, a Clear View job in Connecticut</figcaption></figure>
+          <figure style="margin:0;"><img src="work-int-14.webp" alt="Hand scrubbing the lower half of a window from inside, with a garden outside" width="1050" height="1400" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Scrubbing from the inside, a Clear View job in Connecticut</figcaption></figure>
+          <figure style="margin:0;"><img src="work-ext-27.webp" alt="Hand pulling a brass squeegee across the lower half of a wet window" width="1050" height="1400" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Squeegee on the outside, a Clear View job in Connecticut</figcaption></figure>
         </div>
 
         <h2>How often</h2>
-        <p>Spring and fall for most homes. Historic homes on Main Street with storms often do one full storm cleaning a year and an exterior rinse in between.</p>
-        <p>Our <a href="window-cleaning-plans-ct.html" style="font-weight:600;">spring and fall plan</a> takes 10% off every cleaning, gets you priority scheduling in the busy season, and if we miss anything we come back and fix it free.</p>
-        <p>Offices and medical buildings: see <a href="commercial-window-cleaning-farmington-ct.html" style="font-weight:600;">commercial window cleaning in Farmington</a>.</p>
+        <p>Under trees, plan on two cleanings: early June when the pollen is mostly done, and again once the leaves are down. Out in the open, one good cleaning a year may be all you want.</p>
+        <p>If you do want two, the <a href="window-cleaning-plans-ct.html" style="font-weight:600;">spring and fall plan</a> takes 10% off each one and puts you ahead in the schedule when we're busy. Spot something we missed and tell us within 7 days, and the touch-up is free.</p>
+        <p>Have an office or a medical building? That's on our <a href="commercial-window-cleaning-farmington-ct.html" style="font-weight:600;">Farmington commercial page</a>.</p>
 
-        <h2>Where we work</h2>
-        <p>Farmington center, Unionville, East Farmington Heights, Oakland Gardens and River Glen. We also cover <a href="window-cleaning-avon-ct.html" style="color:inherit;">Avon</a>, <a href="window-cleaning-west-hartford-ct.html" style="color:inherit;">West Hartford</a> and <a href="window-cleaning-simsbury-ct.html" style="color:inherit;">Simsbury</a>.</p>
+        <h2>Parts of town we cover</h2>
+        <p>All of it: Farmington center, Unionville, East Farmington Heights, Oakland Gardens and River Glen. Over the town line we also take bookings in <a href="window-cleaning-avon-ct.html" style="color:inherit;">Avon</a>, <a href="window-cleaning-west-hartford-ct.html" style="color:inherit;">West Hartford</a> and <a href="window-cleaning-simsbury-ct.html" style="color:inherit;">Simsbury</a>.</p>
         <div style="border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(22,40,74,.12);margin:18px 0 8px;">
           <iframe src="https://www.google.com/maps?q=Farmington,+Connecticut&output=embed" width="100%" height="360" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Farmington, Connecticut, Clear View Window Cleaning service area"></iframe>
         </div>
@@ -587,12 +591,12 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <h2>Farmington questions</h2>
         <div class="svc-faq">
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Can you clean very old windows?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes, by hand. We take our time on historic glass.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Can I book the outside now and the inside later?</button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. One Farmington customer had the outside and the screens done in August and the inside in September. If you'd rather get it over with, we can do both in one visit.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Do you clean Unionville?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes, Unionville and all of Farmington.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>How do I get a price for small divided panes?</button>
+        <div class="faq-a"><div class="faq-a-inner">Answer yes when the quote builder asks about French panes. It means windows split into small panes by grids, and those take longer. For very old or damaged glass, text us a photo at (860) 966-3149 first.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>How much does window cleaning cost in Farmington?</button>
@@ -600,16 +604,20 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Are you insured?</button>
-        <div class="faq-a"><div class="faq-a-inner">We are. Clear View carries $1M in general liability insurance.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Our general liability policy is for $1M, through Hiscox, and window cleaning is covered.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Do I need to be home?</button>
-        <div class="faq-a"><div class="faq-a-inner">Only if we're cleaning inside. Outside-only jobs can be done while you're out. Before an inside cleaning, please move things off the sills.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Do I have to be there?</button>
+        <div class="faq-a"><div class="faq-a-inner">Not for the outside. For the inside we need someone to open the door, and it helps if the window sills are empty when we get there.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">06</span>I live in Farmington Woods. What should I know?</button>
+        <div class="faq-a"><div class="faq-a-inner">It's a gated condominium community, so tell us when you book and let us know how to get through the gate. Check with the association first about which windows are yours to have cleaned.</div></div>
       </div>
         </div>
 
-        <h2>Book your Farmington window cleaning today</h2>
-        <p>Get a price in about a minute with our <a href="quote.html" style="font-weight:600;">instant quote builder</a>, or call or text (860) 966-3149 and talk to the owner directly.</p>
+        <h2>Get your Farmington price</h2>
+        <p>Use the <a href="quote.html" style="font-weight:600;">quote builder</a> and you'll have a number in about a minute. Not sure what to call your windows? Text a photo or call (860) 966-3149.</p>
       </div>
       <aside class="svc-side">
         <h3>Our Services</h3>
@@ -665,8 +673,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <!-- ================= SCROLLING REVIEWS BAR ================= -->
 <section class="rev-marquee-section">
   <div class="rev-marquee-head">
-    <div class="eyebrow" style="justify-content:center;">See what your</div>
-    <h2 class="section-title">Neighbors <span class="blue">are saying.</span></h2>
+    <div class="eyebrow" style="justify-content:center;">Google reviews</div>
+    <h2 class="section-title">What customers <span class="blue">are saying.</span></h2>
     <div class="rev-marquee-actions">
       <div class="rev-marquee-rating"><span class="stars">★★★★★</span> 4.9 rating on Google · 90+ reviews</div>
       <div class="rev-divider"></div>
@@ -847,8 +855,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <section class="curved-cta">
   <svg class="curved-top" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,80 C360,0 1080,0 1440,80 Z" fill="var(--navy)"/></svg>
   <div class="curved-inner">
-    <h2>Ready for the cleanest windows in Farmington?</h2>
-    <p>Spotless results, honest pricing, and a local crew your neighbors already trust. Get your free quote today.</p>
+    <h2>What would your windows cost?</h2>
+    <p>Answer a few questions about the house and see your price online, or call us.</p>
     <div class="curved-btns">
       <a href="quote.html" class="btn-curved primary">Get Instant Quote →</a>
       <a href="tel:+18609663149" class="btn-curved ghost">Call (860) 966-3149</a>
