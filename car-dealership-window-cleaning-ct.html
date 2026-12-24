@@ -97,8 +97,23 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How does pricing work for commercial window cleaning?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Every building is different, so every quote starts with a free site walk. We look at window count, height, access and glass condition, then send a written quote within 48 hours. There is no set price list because a one story storefront and a three story office building are not the same job." }
+        "name": "How often should a dealership clean its showroom windows?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Showroom fronts and busy entrances usually look best cleaned every month or every quarter. A back office can go longer. You get our recommendation once we have seen the store." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can all of our stores go on one account?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. We walk and price each building, then keep them together on one account. Photo reports come with the Executive and Signature Glass programs. One point of contact comes with Signature Glass." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do we have to move cars off the lot?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not the whole lot. Only cars parked right up against the glass may be in the way. We point those out on the walk, so your staff can move them before we arrive." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you get sprinkler spots off showroom glass?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Those white spots are minerals, and a normal wash often leaves them behind. Point them out on the walk so we can look at them before we quote. Signature Glass includes a hard water treatment once a year." }
       },
       {
         "@type": "Question",
@@ -107,48 +122,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       },
       {
         "@type": "Question",
-        "name": "How often should a commercial building get its windows cleaned?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most offices, medical buildings and storefronts do well on a two to four times a year schedule. High traffic glass, like a dealership showroom or a street level storefront, usually looks best on a quarterly plan. We will recommend a frequency during your site walk based on how the glass actually looks." }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you clean interior glass too?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Interior glass is included in our Executive and Signature Glass programs, and it can be added to a one time cleaning as well. Just let us know during your site walk." }
-      },
-      {
-        "@type": "Question",
-        "name": "How tall of a building can you service?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Our purified water fed pole system safely reaches upper floors from the ground on most low and mid rise commercial buildings. During your free site walk we will confirm exactly what we can reach safely at your property." }
-      },
-      {
-        "@type": "Question",
-        "name": "Can you work after hours or on weekends?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. We schedule around your business, not the other way around. Early mornings, evenings and weekends are all available so cleaning never interrupts customers, staff or patients." }
-      },
-      {
-        "@type": "Question",
-        "name": "How often should a dealership showroom be cleaned?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most showrooms look best with exterior glass cleaned at least monthly and interior glass on a regular rotation, since lot dust and sprinkler spots build up quickly on tall road-facing panes. We recommend a schedule during the free site walk." }
-      },
-      {
-        "@type": "Question",
-        "name": "What happens if it rains after you clean our windows?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Light rain will not undo a professional cleaning. If something about the glass is not right within 48 hours of your visit for any reason, tell us and we will come back and re clean it at no charge." }
-      },
-      {
-        "@type": "Question",
-        "name": "How tall a building can you clean?",
-        "acceptedAnswer": { "@type": "Answer", "text": "We clean low rise and mid rise buildings up to 40 feet (about 4 stories) from the ground with our purified water fed pole system. No lifts, no scaffolding, no crews trampling your landscaping. During your free site walk we will confirm exactly what we can reach safely at your property." }
-      },
-      {
-        "@type": "Question",
-        "name": "How often should commercial windows be cleaned?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Storefronts and high traffic entrances usually look best cleaned every month or every quarter. Most offices do well on a two to four times a year schedule. We will recommend a frequency for your building during the free site walk." }
-      },
-      {
-        "@type": "Question",
-        "name": "Will you damage our landscaping or need a lift?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Everything is done from the ground with purified water fed poles, so there are no lifts, no ladders propped against the building, and no equipment trampling your landscaping or taking up parking spaces." }
+        "name": "What if it rains the day after?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A light rain does not ruin clean glass. If you see a problem, tell us within 48 hours of the visit and we will come back and redo it for free." }
       }
     ]
   }
@@ -368,6 +343,35 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <style>@media (max-width:360px){.nav-inner .nav-logo{gap:8px}.nav-inner .nav-logo-badge{width:46px;height:46px}.nav-inner .nav-logo-text{font-size:19px}.nav-inner .nav-logo-sub{letter-spacing:.18em;gap:5px}}</style>
 <link rel="stylesheet" href="/cv-site.css">
 <link rel="stylesheet" href="/cv-v2.css">
+<style id="dealer-page">
+.dl-text{max-width:900px;margin:0 auto}
+.dl-text p,.dl-text li{color:var(--gray-600);line-height:1.75;margin-bottom:1rem}
+.dl-text ul{margin:0 0 1.2rem 1.3rem}
+.dl-text li{margin-bottom:.5rem}
+.dl-text p a,.dl-links a,.dl-cap a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.dl-tbl{width:100%;border-collapse:collapse;max-width:1040px;margin:0 auto;text-align:left}
+.dl-tbl th,.dl-tbl td{padding:1.1rem 1.2rem 1.1rem 0;border-bottom:1px solid rgba(125,135,155,.3);vertical-align:top;line-height:1.65;color:var(--gray-600)}
+.dl-tbl thead th{color:var(--navy);font-size:.92rem;padding-top:0}
+.dl-tbl tbody th{color:var(--navy);font-weight:700;width:25%}
+.dl-tbl td{width:37%}
+.dl-after{max-width:1040px;margin:1.4rem auto 0;color:var(--gray-600);line-height:1.7}
+.dl-two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.dl-two h2{font-size:1.7rem}
+.dl-photo{max-width:700px;margin:0 auto}
+.dl-photo img{width:100%;height:auto;border-radius:16px;display:block}
+.dl-cap{color:var(--gray-600);line-height:1.6;margin-top:.9rem}
+.dl-links{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;justify-content:center;margin-top:1.5rem}
+.dl-links a{padding:11px 0}
+@media(max-width:760px){
+.dl-two{grid-template-columns:1fr;gap:2.2rem}
+.dl-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dl-tbl,.dl-tbl tbody,.dl-tbl tr,.dl-tbl th,.dl-tbl td{display:block;width:100%}
+.dl-tbl tbody th{width:100%;padding:1.2rem 0 .3rem;border:0;font-size:1.08rem}
+.dl-tbl td{padding:0 0 .6rem;border:0}
+.dl-tbl td:last-child{padding-bottom:1.2rem;border-bottom:1px solid rgba(125,135,155,.3)}
+.dl-tbl td:last-child::before{content:"On the walk: ";font-weight:700;color:var(--navy)}
+}
+</style>
 </head>
 <style id="cv-navfix">
     .nav-dd { position:relative; }
@@ -472,7 +476,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <header class="svc-hero v2 v2-plain"><div class="v2-inner">
   <div class="eyebrow">Commercial Window Cleaning</div>
   <h1>Car Dealership Window Cleaning in Connecticut</h1>
-  <p>Floor-to-ceiling showroom glass cleaned before the doors open, on the schedule your lot needs.</p>
+  <p>Tall showroom glass and service drive doors, cleaned before your first customer walks in. For one store, or every store in your group.</p>
   <div class="svc-hero-ctas">
     <a href="#quote-form" class="btn btn-primary btn-lg">Book a Free Site Walk</a>
     <a href="tel:+18609663149" class="btn btn-outline-light btn-lg">Call (860) 966-3149</a>
@@ -480,29 +484,18 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 </div></header>
 
 
-<section class="section" style="background:#fff;padding-bottom:2rem;">
-  <div class="section-inner cv-copy" style="max-width:860px;">
-    <div class="eyebrow">Car Dealerships</div>
-    <h2 class="section-title">Showroom Glass That Looks as Good as the Inventory</h2>
-    
-        <p>A dealership showroom is mostly glass, and it is glass customers look straight through at your inventory. Road dust from the lot, sprinkler spots and fingerprints from shoppers show up fast on tall panes.</p>
-        <p>Our purified water-fed pole system cleans tall showroom glass from the ground with no lift on the lot and no ladders near the vehicles. Pure water dries spot free, which matters on big panes facing the road where every streak shows in the sun.</p>
-        <p>We clean before opening so the showroom is ready when the first customer walks in. Most dealerships do best on a frequent exterior schedule with interior glass and the service drive doors on a regular rotation.</p>
-        <p>Dealer groups with several rooftops can put every store on one account with one point of contact and a photo report after every visit.</p>
-        <p>What we cover:</p>
-        <ul style="color:var(--gray-500);line-height:1.9;margin:0 0 1.2rem 1.3rem;">
-          <li>Showroom exterior and interior glass</li>
-          <li>Service drive doors and customer lounge windows</li>
-          <li>Offices and finance area glass</li>
-          <li>Multi-store dealer groups</li>
-        </ul>
-        <p>Book a free site walk and you will have a written quote within 48 hours.</p>
-        
+<!-- ================= GROUPS ================= -->
+<section class="section" style="background:#fff;">
+  <div class="section-inner dl-text">
+    <h2 class="section-title">Running More Than One Store?</h2>
+    <p>You can put every store in the group on one account. We walk each building, because a glass showroom and a body shop are two different jobs. You get the quote in writing within 48 hours of the walk.</p>
+    <p>Two of our programs suit an owner who can't be at every store. Executive and Signature Glass both come with photo reports, so you can check the glass from your desk. Signature Glass also gives your account one point of contact.</p>
+    <p>Have a single store? The walk and the written quote work the same way. <a href="#quote-form">Ask for a walk</a>.</p>
   </div>
 </section>
 
 <!-- ================= TRUST STRIP ================= -->
-<section class="trust-strip" aria-label="Why property managers choose Clear View">
+<section class="trust-strip" aria-label="Insurance, guarantee and billing">
   <div class="trust-grid">
     <div class="trust-item">
       <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 6v6c0 5.25 3.75 9.75 9 11 5.25-1.25 9-5.75 9-11V6l-9-4z"/></svg></span>
@@ -531,26 +524,40 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
-<!-- ================= BUILDINGS WE CLEAN ================= -->
-<section class="section" style="background:#fff;">
+<!-- ================= FROM THE ROAD IN ================= -->
+<section class="section" style="background:var(--gray-50);">
   <div class="section-inner">
     <div class="section-head center">
-      <div class="eyebrow">Who We Work With</div>
-      <h2 class="section-title">Buildings We Clean</h2>
-      <p class="section-lede">From a single storefront to a multi-building office park, we scope every property the same way: a free walk-through, a written quote, and a crew that shows up when we say we will.</p>
+      <h2 class="section-title">Your Glass, From the Road In</h2>
+      <p class="section-lede">Walk the store the way a customer does. Here is what we look at with you.</p>
     </div>
-    <div class="bld-grid">
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2h11v20H4zm13 4h7v16h-7zM6 5h2v2H6zm4 0h2v2h-2zM6 9h2v2H6zm4 0h2v2h-2zM6 13h2v2H6zm4 0h2v2h-2zM19 11h2v2h-2zm0 4h2v2h-2z"/></svg></span><h3>Office Buildings &amp; Office Parks</h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-6 3h2v4h4v2h-4v4h-2v-4H9v-2h4V6z"/></svg></span><h3><a href="medical-office-window-cleaning-ct.html" style="color:inherit">Medical &amp; Dental Offices</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 8l10 6 8-4.8V17h2V8L12 2zM4 12.2V17l8 4.8 8-4.8v-4.8l-8 4.8-8-4.8z"/></svg></span><h3>Schools &amp; Libraries</h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10h16v2H4zm1 3h2v6H5zm4 0h2v6H9zm4 0h2v6h-2zm4 0h2v6h-2zM3 19h18v2H3zM12 3 3 8h18L12 3z"/></svg></span><h3><a href="bank-credit-union-window-cleaning-ct.html" style="color:inherit">Banks &amp; Credit Unions</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11h18v2H3zm2 3h14v6H5zm2-9h10l2 5H5l2-5z"/></svg></span><h3><a href="car-dealership-window-cleaning-ct.html" style="color:inherit">Car Dealerships</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10v20H7zm2 3h2v2H9zm4 0h2v2h-2zM9 9h2v2H9zm4 0h2v2h-2zM9 13h2v2H9zm4 0h2v2h-2zm-5 9v-4h6v4z"/></svg></span><h3>Hotels</h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V9l9-6 9 6v12h-6v-7H9v7z"/></svg></span><h3>Glass-Front Retail</h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 10 12 4l10 6v11h-3v-8H5v8H2zm5 5h10v2H7zm0 3h10v2H7z"/></svg></span><h3><a href="warehouse-industrial-window-cleaning-ct.html" style="color:inherit">Warehouses &amp; Industrial</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M5 2h6v9H5zm8 4h6v15h-6zM7 4h2v2H7zm0 4h2v2H7zm0 4h2v2H7zm8-2h2v2h-2zm0 4h2v2h-2zm0 4h2v2h-2z"/></svg></span><h3><a href="property-management-hoa-window-cleaning-ct.html" style="color:inherit">Property Managers, Condos &amp; HOAs</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h20v2H2zM4 8h4v10H4zm6-6h4v16h-4zm6 4h4v12h-4z"/></svg></span><h3><a href="post-construction-window-cleaning-ct.html" style="color:inherit">Post-Construction</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm-8 18c0-3.3 3.6-6 8-6s8 2.7 8 6v2H4z"/></svg></span><h3><a href="window-cleaning-subcontractor-ct.html" style="color:inherit">Cleaning Companies (Subcontract)</a></h3></div>
+    <table class="dl-tbl">
+      <thead><tr><th scope="col">Glass</th><th scope="col">What shows on it</th><th scope="col">What to settle on the walk</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Showroom front</th><td>Road dust and sprinkler spots. Sun on a tall pane makes both easy to see from the street.</td><td>How often this side needs cleaning compared with the rest of the store.</td></tr>
+        <tr><th scope="row">Showroom, inside</th><td>Fingerprints, mostly around the doors and beside the cars people stop to look at.</td><td>Which cars sit close to the glass, and which of them your staff can move back before we come.</td></tr>
+        <tr><th scope="row">Service drive doors</th><td>Dirt from cars coming through all day.</td><td>When the service drive is quiet enough for the doors to stay shut.</td></tr>
+        <tr><th scope="row">Customer lounge</th><td>Smudges at seat height, right where people wait for their cars.</td><td>Whether to do it before the service desk opens.</td></tr>
+        <tr><th scope="row">Sales and finance offices</th><td>Hand marks on glass doors and walls.</td><td>Which rooms are locked in the morning, and who can open them.</td></tr>
+        <tr><th scope="row">Body shop and other buildings</th><td>Dust and road dirt on the office and shop windows.</td><td>Which windows to include here, from the front office to the shop itself.</td></tr>
+      </tbody>
+    </table>
+    <p class="dl-after">Inside glass is part of the Executive and Signature Glass programs, and you can add it to a one-time cleaning. Essentials covers the outside only.</p>
+  </div>
+</section>
+
+<!-- ================= HOURS AND LOT ================= -->
+<section class="section" style="background:#fff;">
+  <div class="section-inner dl-two dl-text" style="max-width:1040px;">
+    <div>
+      <h2 class="section-title">Before the Doors Open</h2>
+      <p>Give us your sales hours and your service hours, since service often starts first. We can come early in the morning so the showroom is ready for the day. Evenings and weekends are open to you too.</p>
+      <p>Is there a big sale weekend or a new model arriving? Tell us the date and we will try to plan a visit ahead of it.</p>
+    </div>
+    <div>
+      <h2 class="section-title">With Cars on the Lot</h2>
+      <p>We wash outside glass from the ground using a pole that carries purified water. It reaches about four stories, or 40 feet, so there is no lift taking up space on your lot.</p>
+      <p>Washing windows is wet work. Show us any cars parked tight against the building, and we will agree with you before the first visit on which ones need to be out of the way when we arrive.</p>
     </div>
   </div>
 </section>
@@ -559,14 +566,13 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <section class="section" style="background:var(--gray-50);">
   <div class="section-inner">
     <div class="section-head center">
-      <div class="eyebrow">Commercial Programs</div>
-      <h2 class="section-title">Pick a Program, or Let Us Recommend One</h2>
-      <p class="section-lede">Three recurring programs, built around how often your glass actually needs attention.</p>
+      <h2 class="section-title">Choose a Program, or Book One Cleaning</h2>
+      <p class="section-lede">Storefronts and busy entrances usually look best cleaned every month or every quarter. We will recommend a schedule for each store after the walk.</p>
     </div>
     <div class="prog-grid">
       <div class="prog-card">
         <h3>Essentials</h3>
-        <p style="color:var(--gray-500);font-size:.92rem;">For buildings that need their glass looking sharp a couple times a year.</p>
+        <p style="color:var(--gray-500);font-size:.92rem;">For a building customers rarely walk into, or a store whose staff handle the inside glass.</p>
         <ul>
           <li>Exterior glass cleaning, 2 times a year</li>
           <li>Frames and sills included</li>
@@ -575,9 +581,9 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         </ul>
       </div>
       <div class="prog-card featured">
-        <span class="prog-badge">Most Popular</span>
+        <span class="prog-badge">Inside and Out</span>
         <h3>Executive</h3>
-        <p style="color:var(--gray-500);font-size:.92rem;">Inside and out, with a paper trail your property manager will actually use.</p>
+        <p style="color:var(--gray-500);font-size:.92rem;">Adds the showroom interior, the lounge and the offices, with photos to show for it.</p>
         <ul>
           <li>Interior and exterior glass, 2 times a year</li>
           <li>Photo condition report after each visit</li>
@@ -588,7 +594,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
       <div class="prog-card">
         <h3>Signature Glass</h3>
-        <p style="color:var(--gray-500);font-size:.92rem;">For high-visibility glass that needs to look perfect year round.</p>
+        <p style="color:var(--gray-500);font-size:.92rem;">For a showroom that faces the road, or a group that wants one person to call.</p>
         <ul>
           <li>Exterior cleaning, quarterly</li>
           <li>Interior cleaning, 2 times a year</li>
@@ -600,111 +606,45 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
     </div>
     <div class="prog-note">
-      <p><strong>Every building is different.</strong> We price each one after a free site walk and send your quote within 48 hours. <a href="commercial-window-cleaning-cost-ct.html" style="color:inherit;text-decoration:underline">See typical Connecticut price ranges.</a></p>
-      <p>One-time cleanings are available too, no program required. We also offer optional <strong>Weather &amp; Construction Protection</strong>, a free exterior touch up after storms, pollen, or nearby construction dust.</p>
+      <p>No program is required if you only want one cleaning. To set a budget before we meet, look at <a href="commercial-window-cleaning-cost-ct.html" style="color:inherit;text-decoration:underline">what commercial window cleaning tends to cost in Connecticut</a>.</p>
     </div>
   </div>
 </section>
 
-<!-- ================= HOW IT WORKS ================= -->
+<!-- ================= WALK AND PAPERWORK ================= -->
 <section class="section" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-head center">
-      <div class="eyebrow">How It Works</div>
-      <h2 class="section-title">Three Steps to Cleaner Glass</h2>
+  <div class="section-inner dl-two dl-text" style="max-width:1040px;">
+    <div>
+      <h2 class="section-title">Have These Ready for the Walk</h2>
+      <p>The walk is free. We count the panes, check the height and look at how we get to each side.</p>
+      <ul>
+        <li>The address of each store you want priced</li>
+        <li>Opening times for sales and for service</li>
+        <li>Who says yes: the store manager, the group office or the owner</li>
+        <li>Where the invoices should go</li>
+        <li>Any glass with white spots that never wash off</li>
+      </ul>
     </div>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>Free Site Walk</h3>
-        <p>We walk the property with you, look at window count, height and access, and talk through what you need.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>Custom Quote in 48 Hours</h3>
-        <p>You get a written quote built around your actual building, not a price list. No pressure, no obligation.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>We Show Up On Schedule</h3>
-        <p>Our crew arrives on the day we agreed on and sends a photo report when the work is done.</p>
-      </div>
+    <div>
+      <h2 class="section-title">What Your Office Gets on Paper</h2>
+      <p>You see a price before you commit to anything.</p>
+      <ul>
+        <li>A written quote, with no obligation to take it</li>
+        <li>Certificate of insurance sent to you or your landlord on request</li>
+        <li>An invoice after each visit</li>
+        <li>Photo reports, if you choose Executive or Signature Glass</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ================= METHOD ================= -->
+<!-- ================= COMMERCIAL JOB PHOTO ================= -->
 <section class="section" style="background:var(--gray-50);">
-  <div class="section-inner">
-    <div class="split-block">
-      <div>
-        <div class="eyebrow">Our Method</div>
-        <h2 class="section-title">Purified Water, No Chemicals, No Streaks</h2>
-        <p>We clean with a purified water fed pole system, using reverse osmosis and deionized water. Pure water carries no minerals, so it dries completely spot free with no soap or chemical residue left behind on the glass.</p>
-        <p>We clean low rise and mid rise buildings up to <strong>40 feet, about 4 stories</strong> from the ground with our purified water fed pole system. No lifts, no scaffolding, no crews trampling your landscaping.</p>
-        <p>The same system lets us reach upper floor windows safely from the ground, without ladders propped against your building or lifts blocking your parking lot.</p>
-      </div>
-      <div class="guarantee-box">
-        <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 6v6c0 5.25 3.75 9.75 9 11 5.25-1.25 9-5.75 9-11V6l-9-4zm-1 14.5-4-4 1.41-1.41L11 13.67l5.59-5.58L18 9.5z"/></svg></span>
-        <h2>48 Hour Guarantee</h2>
-        <p>If anything is not right after a visit, tell us within 48 hours and we will come back and re-clean it at no charge.</p>
-      </div>
-    </div>
+  <div class="section-inner dl-photo">
+    <picture><source srcset="com-manchester-5.webp" type="image/webp"><img src="com-manchester-5.jpg" width="1000" height="750" loading="lazy" alt="Two-story brick education center in Manchester, CT, after Clear View cleaned the outside windows"></picture>
+    <p class="dl-cap">This one is an education center in Manchester, not a dealership. We cleaned the outside windows in December 2026. <a href="commercial.html">More photos of that job</a>.</p>
   </div>
 </section>
-
-<!-- ================= FOR PROPERTY MANAGERS ================= -->
-<section class="section" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-head center">
-      <div class="eyebrow">For Property Managers</div>
-      <h2 class="section-title">Built Around How You Actually Manage Buildings</h2>
-    </div>
-    <div class="pm-grid">
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5z"/></svg></span>
-        <p>One point of contact for your whole account, no phone tag between crews</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14z"/></svg></span>
-        <p>Scheduled around tenants, so cleaning never disrupts a business day</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 7V3.5L19.5 9H14z"/></svg></span>
-        <p>Certificate of insurance sent to you or your landlord on request</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
-        <p>The same consistent crew learns your building instead of starting over each visit</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v2H4zm0 7h16v2H4zm0 7h10v2H4z"/></svg></span>
-        <p>Invoices that are simple to process, sent after every completed visit</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/></svg></span>
-        <p>You deal directly with the owner, not a franchise call center</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 6v6c0 5.25 3.75 9.75 9 11 5.25-1.25 9-5.75 9-11V6l-9-4zm-1 14.5-4-4 1.41-1.41L11 13.67l5.59-5.58L18 9.5z"/></svg></span>
-        <p>A 48 hour re-clean guarantee on every visit, no exceptions</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!--
-  TODO: Turn this section on once we have real commercial job photos.
-  Do not publish stock or placeholder photos as "our work."
-<section class="section" style="background:var(--gray-50);">
-  <div class="section-inner">
-    <div class="section-head center">
-      <div class="eyebrow">Recent Work</div>
-      <h2 class="section-title">Commercial Properties We've Cleaned</h2>
-    </div>
-  </div>
-</section>
--->
 
 <!--
   TODO: Turn this section on once we have real commercial client reviews.
@@ -720,57 +660,35 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 -->
 
 <!-- ================= FAQ ================= -->
-<section class="section" style="background:var(--gray-50);">
+<section class="section" style="background:#fff;">
   <div class="section-inner">
     <div class="section-head center">
-      <div class="eyebrow">Questions</div>
-      <h2 class="section-title">Frequently Asked Questions</h2>
-      <p class="section-lede" style="margin-inline:auto;text-align:center;">Common questions from businesses and property managers.</p>
+      <h2 class="section-title">What Store Managers May Want to Know</h2>
     </div>
     <div class="svc-faq">
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>How does pricing work for commercial window cleaning?</button>
-        <div class="faq-a"><div class="faq-a-inner">Every building is different, so every quote starts with a free site walk. We look at window count, height, access and glass condition, then send a written quote within 48 hours. There is no set price list because a one story storefront and a three story office building are not the same job.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>How often should a dealership clean its showroom windows?</button>
+        <div class="faq-a"><div class="faq-a-inner">Showroom fronts and busy entrances usually look best cleaned every month or every quarter. A back office can go longer. You get our recommendation once we have seen the store.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Are you insured for commercial work?</button>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Can all of our stores go on one account?</button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. We walk and price each building, then keep them together on one account. Photo reports come with the Executive and Signature Glass programs. One point of contact comes with Signature Glass.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>Do we have to move cars off the lot?</button>
+        <div class="faq-a"><div class="faq-a-inner">Not the whole lot. Only cars parked right up against the glass may be in the way. We point those out on the walk, so your staff can move them before we arrive.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Can you get sprinkler spots off showroom glass?</button>
+        <div class="faq-a"><div class="faq-a-inner">Those white spots are minerals, and a normal wash often leaves them behind. Point them out on the walk so we can look at them before we quote. Signature Glass includes a hard water treatment once a year.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Are you insured for commercial work?</button>
         <div class="faq-a"><div class="faq-a-inner">Yes. Clear View carries a $1M general liability policy, and we provide a certificate of insurance to your property manager or landlord on request.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>How often should a commercial building get its windows cleaned?</button>
-        <div class="faq-a"><div class="faq-a-inner">Most offices, medical buildings and storefronts do well on a two to four times a year schedule. High traffic glass, like a dealership showroom or a street level storefront, usually looks best on a quarterly plan. We will recommend a frequency during your site walk based on how the glass actually looks.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Do you clean interior glass too?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. Interior glass is included in our Executive and Signature Glass programs, and it can be added to a one time cleaning as well. Just let us know during your site walk.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>How tall of a building can you service?</button>
-        <div class="faq-a"><div class="faq-a-inner">Our purified water fed pole system safely reaches upper floors from the ground on most low and mid rise commercial buildings. During your free site walk we will confirm exactly what we can reach safely at your property.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">06</span>Can you work after hours or on weekends?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We schedule around your business, not the other way around. Early mornings, evenings and weekends are all available so cleaning never interrupts customers, staff or patients.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">07</span>How often should a dealership showroom be cleaned?</button>
-        <div class="faq-a"><div class="faq-a-inner">Most showrooms look best with exterior glass cleaned at least monthly and interior glass on a regular rotation, since lot dust and sprinkler spots build up quickly on tall road-facing panes. We recommend a schedule during the free site walk.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">08</span>What happens if it rains after you clean our windows?</button>
-        <div class="faq-a"><div class="faq-a-inner">Light rain will not undo a professional cleaning. If something about the glass is not right within 48 hours of your visit for any reason, tell us and we will come back and re clean it at no charge.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">09</span>How tall a building can you clean?</button>
-        <div class="faq-a"><div class="faq-a-inner">We clean low rise and mid rise buildings up to <strong>40 feet, about 4 stories</strong> from the ground with our purified water fed pole system. No lifts, no scaffolding, no crews trampling your landscaping. During your free site walk we will confirm exactly what we can reach safely at your property.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">10</span>How often should commercial windows be cleaned?</button>
-        <div class="faq-a"><div class="faq-a-inner">Storefronts and high traffic entrances usually look best cleaned every month or every quarter. Most offices do well on a two to four times a year schedule. We will recommend a frequency for your building during the free site walk.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">11</span>Will you damage our landscaping or need a lift?</button>
-        <div class="faq-a"><div class="faq-a-inner">No. Everything is done from the ground with purified water fed poles, so there are no lifts, no ladders propped against the building, and no equipment trampling your landscaping or taking up parking spaces.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">06</span>What if it rains the day after?</button>
+        <div class="faq-a"><div class="faq-a-inner">A light rain does not ruin clean glass. If you see a problem, tell us within 48 hours of the visit and we will come back and redo it for free.</div></div>
       </div>
     </div>
   </div>
@@ -801,35 +719,25 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
-<!-- ================= TOWNS WE SERVE ================= -->
-<section class="section" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-head center">
-      <div class="eyebrow">Service Area</div>
-      <h2 class="section-title">Towns We Serve</h2>
-    </div>
-    <div class="towns-grid">
-      <a href="commercial-window-cleaning-hartford-ct.html" class="town-link">Hartford, CT</a>
-      <a href="commercial-window-cleaning-west-hartford-ct.html" class="town-link">West Hartford, CT</a>
-      <a href="commercial-window-cleaning-glastonbury-ct.html" class="town-link">Glastonbury, CT</a>
-      <a href="commercial-window-cleaning-farmington-ct.html" class="town-link">Farmington, CT</a>
-      <a href="commercial-window-cleaning-manchester-ct.html" class="town-link">Manchester, CT</a>
-      <a href="commercial-window-cleaning-rocky-hill-ct.html" class="town-link">Rocky Hill, CT</a>
-      <a href="commercial-window-cleaning-vernon-ct.html" class="town-link">Vernon, CT</a>
-      <a href="commercial-window-cleaning-mansfield-ct.html" class="town-link">Mansfield, CT</a>
-      <a href="commercial-window-cleaning-norwich-ct.html" class="town-link">Norwich, CT</a>
-      <a href="commercial-window-cleaning-new-london-ct.html" class="town-link">New London, CT</a>
-      <a href="commercial-window-cleaning-stamford-ct.html" class="town-link">Stamford, CT</a>
-      <a href="commercial-window-cleaning-norwalk-ct.html" class="town-link">Norwalk, CT</a>
-      <a href="commercial-window-cleaning-danbury-ct.html" class="town-link">Danbury, CT</a>
+<!-- ================= OTHER BUILDINGS ================= -->
+<section class="section" style="background:#fff;padding-top:3.5rem;padding-bottom:3.5rem;">
+  <div class="section-inner" style="text-align:center;">
+    <h2 class="section-title" style="font-size:1.7rem;">Own Other Kinds of Buildings?</h2>
+    <div class="dl-links">
+      <a href="warehouse-industrial-window-cleaning-ct.html">Warehouses and industrial</a>
+      <a href="bank-credit-union-window-cleaning-ct.html">Banks and credit unions</a>
+      <a href="medical-office-window-cleaning-ct.html">Medical and dental offices</a>
+      <a href="property-management-hoa-window-cleaning-ct.html">Rentals and condos</a>
+      <a href="post-construction-window-cleaning-ct.html">After construction</a>
+      <a href="commercial.html">All commercial work</a>
     </div>
   </div>
 </section>
 
 <!-- ================= FINAL CTA ================= -->
 <section class="svc-cta">
-  <h2>Ready for Spotless Glass?</h2>
-  <p>Book a free site walk and get a written quote within 48 hours. No pressure, no price guessing.</p>
+  <h2>Show Us the Store</h2>
+  <p>Start with one location or give us the whole list. The walk costs nothing, and the quote is yours to pass along.</p>
   <div class="svc-cta-ctas">
     <a href="#quote-form" class="btn btn-primary btn-lg">Book a Free Site Walk</a>
     <a href="tel:+18609663149" class="btn btn-outline-light btn-lg">Call (860) 966-3149</a>
@@ -894,7 +802,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div>$1M Insured · Hiscox · Connecticut</div>
     </div>
   </div>
-<p class="cv-updated">Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
+<p class="cv-updated">Last updated <time datetime="2026-12-24">December 24, 2026</time></p>
 </footer>
 
 <!-- ================= STICKY MOBILE CTA ================= -->
