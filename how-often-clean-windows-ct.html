@@ -348,8 +348,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .svc-body h2 { font-family:'Playfair Display',Georgia,serif; color:var(--navy); font-size:1.9rem; margin:0 0 1rem; }
     .svc-body p { color:var(--gray-500); line-height:1.8; margin-bottom:1.1rem; font-size:1.02rem; }
     .svc-incl { list-style:none; padding:0; margin:1.5rem 0 2.5rem; display:grid; gap:.8rem; }
-    .svc-incl li { display:flex; gap:.7rem; align-items:flex-start; color:var(--navy); font-weight:500; }
-    .svc-incl li::before { content:'✓'; color:var(--red); font-weight:800; }
+    .svc-incl li { display:block; position:relative; padding-left:1.7rem; color:var(--navy); font-weight:500; }
+    .svc-incl li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--red); font-weight:800; }
 
     /* FAQ accordion */
     .svc-faq { margin-top:1rem; }
