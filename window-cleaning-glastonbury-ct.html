@@ -369,8 +369,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .svc-body h2 { font-family:'Playfair Display',Georgia,serif; color:var(--navy); font-size:1.9rem; margin:0 0 1rem; }
     .svc-body p { color:var(--gray-500); line-height:1.8; margin-bottom:1.1rem; font-size:1.02rem; }
     .svc-incl { list-style:none; padding:0; margin:1.5rem 0 2.5rem; display:grid; gap:.8rem; }
-    .svc-incl li { display:flex; gap:.7rem; align-items:flex-start; color:var(--navy); font-weight:500; }
-    .svc-incl li::before { content:'✓'; color:var(--red); font-weight:800; }
+    .svc-incl li { display:block; position:relative; padding-left:1.7rem; color:var(--navy); font-weight:500; }
+    .svc-incl li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--red); font-weight:800; }
 
     /* FAQ accordion */
     .svc-faq { margin-top:1rem; }
@@ -547,7 +547,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="svc-body">
         <h2>Window cleaning in Glastonbury</h2>
         <p>We clean homes in Glastonbury, about 30 minutes from our base in Columbia, mostly down Route 2. We work in Hebron and Manchester too, so Glastonbury fits easily into the week.</p>
-        <p>Glastonbury has some of the biggest window counts we see. The neighborhoods up on Minnechaug Mountain and around Diamond Lake are full of large homes from the 1970s through the 90s, and newer houses off Hebron Avenue and Manchester Road often have two-story foyers and great rooms built around the windows.</p>
+        <p>The neighborhoods up on Minnechaug Mountain and around Diamond Lake are full of large homes from the 1970s through the 90s.</p>
 
         <h2>Two-story foyers and great rooms</h2>
         <p>This is the glass that makes the biggest difference when it's clean, and the glass most people can't reach. Outside, our water-fed pole reaches second- and third-story windows from the ground. Inside, we use the right ladder for the height and finish each pane by hand. Tell us about high inside windows when you book so we come set up for them.</p>
@@ -566,13 +566,15 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
           <li><a href="solar.html" style="color:inherit;">Solar panel cleaning</a> and <a href="pressure.html" style="color:inherit;">pressure washing</a></li>
         </ul>
 
-        <h2>Our work</h2>
-        <p>From our jobs around Connecticut. More on the <a href="gallery.html" style="font-weight:600;">gallery</a>.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0;">
-          <img src="work-ext-6.webp" alt="Large home exterior windows cleaned by Clear View" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-int-4.webp" alt="Tall interior windows cleaned by the Clear View crew" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-ext-7.webp" alt="Streak-free exterior windows on a Connecticut home" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
+        <!-- clear-view-job:glastonbury-aug-2026-01 -->
+        <h2>A Glastonbury job from August 2026</h2>
+        <p>We cleaned the outside windows on this two-story Glastonbury home in August, one of three in town we did that day. The second-floor window sits back over a lower roof, so we stood by the hydrangeas and reached it with the water-fed pole.</p>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin:18px 0;">
+          <figure style="margin:0;"><img src="glastonbury-job-1.webp" alt="Water-fed pole reaching over a lower roof to a second-floor window on a gray Glastonbury home" width="768" height="768" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;"><figcaption style="padding-top:6px;font-size:0.94rem;font-weight:600;">Glastonbury, August 2026: the second-floor window</figcaption></figure>
+          <figure style="margin:0;"><img src="glastonbury-job-2.webp" alt="Clouds reflected in the upper panes of a first-floor window on the same Glastonbury home" width="460" height="460" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;"><figcaption style="padding-top:6px;font-size:0.94rem;font-weight:600;">Same home: first-floor glass</figcaption></figure>
         </div>
+        <p>We finished 13 jobs at 11 Glastonbury homes between late June and late November 2026. Two were in South Glastonbury on the same August day, both outside windows. At another home in June, we cleaned the inside windows too. Photos from other towns are in the <a href="gallery.html" style="font-weight:600;">gallery</a>.</p>
+        <!-- /clear-view-job -->
 
         <h2>How often</h2>
         <p>Twice a year is right for most homes. Houses with a lot of trees, or near the orchards and farms in South Glastonbury, see heavy spring pollen and often want the screens done then too.</p>
@@ -601,7 +603,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Are you insured?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We carry $1M in general liability insurance, and everyone on the crew is covered on every job.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. We carry $1M in general liability insurance.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Do I need to be home?</button>
