@@ -390,6 +390,19 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .faq-item.open .faq-a { max-height:900px; }
 
     /* Sidebar */
+    .sky-jobs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; list-style:none; padding:0; margin:0 0 14px; }
+    .sky-jobs li { background:var(--blue-pale); border-radius:12px; padding:1.3rem 1.4rem; }
+    .sky-jobs b { display:block; color:var(--navy); font-size:1.15rem; line-height:1.4; }
+    .sky-jobs span { display:block; color:var(--gray-600); line-height:1.65; margin-top:.3rem; }
+    .sky-proof { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:14px; margin:0 0 2.5rem; }
+    .sky-proof figure { margin:0; }
+    .sky-proof img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 45%; border-radius:12px; }
+    .sky-proof figcaption { font-size:.88rem; line-height:1.5; color:var(--gray-600); margin-top:8px; }
+    .sky-review { margin:0; align-self:start; border:1px solid var(--gray-200); border-radius:12px; padding:1.3rem 1.4rem; }
+    .sky-review h3 { color:var(--navy); font-size:1.05rem; margin:0 0 .6rem; }
+    .svc-body .sky-review p { color:var(--navy); margin:0 0 .8rem; }
+    .sky-review footer { all:unset; display:block; color:var(--gray-600); font-size:.92rem; }
+    @media(max-width:600px){ .sky-jobs, .sky-proof { grid-template-columns:minmax(0,1fr); } }
     .svc-side { position:sticky; top:90px; }
     .svc-side h3 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(--gray-500); margin:0 0 1rem; }
     .svc-side-links { display:flex; flex-direction:column; gap:.4rem; margin-bottom:2rem; }
@@ -564,6 +577,16 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <li>Frames and interior trim wiped down</li>
         </ul>
 
+        <h2>Skylight jobs we did in 2026</h2>
+        <ul class="sky-jobs">
+          <li><b>October 2026: 15 skylights</b><span>Done on the same visit as the inside and outside windows.</span></li>
+          <li><b>August 2026, Norwalk: 6 skylights</b><span>Done along with the outside windows.</span></li>
+        </ul>
+        <div class="sky-proof">
+          <figure><img src="work-sky-4.webp" alt="Green pole brush scrubbing a wet skylight on a gray shingle roof" width="768" height="1024" loading="lazy"><figcaption>Scrubbing a roof skylight with a pole brush. A ClearView job in Connecticut.</figcaption></figure>
+          <div class="sky-review"><h3>From our Google reviews</h3><blockquote style="margin:0;"><p>Joshua came out and cleaned my skylights today and did an outstanding job! A couple of the skylights are a little complex and kind of high on the house, but he was so professional and just did a terrific job. Haven’t been that clean since they were put them in!</p></blockquote><footer>5 stars on Google</footer></div>
+        </div>
+
         <h2>Frequently asked questions</h2>
         <p>Common questions about our Skylight Cleaning service.</p>
         <div class="svc-faq">
@@ -592,14 +615,14 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <div class="faq-a"><div class="faq-a-inner">Most homeowners book annually, and we usually clean skylights during a full interior-and-exterior visit. Homes under heavy tree cover often go twice a year to stay ahead of pollen and sap.</div></div>
       </div>
         </div>
-        <h2>See our skylight work</h2>
-        <p>A few skylights and high ceiling-glass jobs from around Connecticut. More on our <a href="gallery.html" style="font-weight:600;">work gallery</a>.</p>
+        <h2>Skylight window cleaning photos</h2>
+        <p>Roof skylights from our jobs around Connecticut. More on our <a href="gallery.html" style="font-weight:600;">work gallery</a>.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0;">
           <img src="cv-reveal-skylight.webp" alt="Roof skylight mid-clean by Clear View, hard-water haze lifting to clear glass, Connecticut" width="1050" height="1400" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
           <img src="work-sky-1.webp" alt="Skylight cleaned by Clear View Window Co. in Connecticut" width="360" height="480" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-sky-2.webp" alt="Interior skylight and high ceiling glass cleaned by Clear View, Connecticut" width="360" height="480" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-sky-3.webp" alt="Bright room with freshly cleaned skylights by Clear View Window Co., Connecticut" width="360" height="480" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="cv-sky-roof3.webp" alt="Bank of three roof skylights cleaned to clear glass by Clear View Window Co. on a Connecticut shoreline home" width="1050" height="1400" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
+          <img src="work-sky-2.webp" alt="Technician standing in a garden, cleaning one of two roof skylights with a long pole" width="360" height="480" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
+          <img src="work-sky-3.webp" alt="Technician on a lawn reaching a skylight on a two-story house with a long pole" width="360" height="480" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
+          <img src="cv-sky-roof3.webp" alt="Three roof skylights side by side on dark shingles, reflecting the sky" width="1050" height="1400" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
         </div>
       </div>
 
