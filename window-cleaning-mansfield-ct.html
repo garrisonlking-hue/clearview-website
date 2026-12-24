@@ -369,8 +369,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .svc-body h2 { font-family:'Playfair Display',Georgia,serif; color:var(--navy); font-size:1.9rem; margin:0 0 1rem; }
     .svc-body p { color:var(--gray-500); line-height:1.8; margin-bottom:1.1rem; font-size:1.02rem; }
     .svc-incl { list-style:none; padding:0; margin:1.5rem 0 2.5rem; display:grid; gap:.8rem; }
-    .svc-incl li { display:flex; gap:.7rem; align-items:flex-start; color:var(--navy); font-weight:500; }
-    .svc-incl li::before { content:'✓'; color:var(--red); font-weight:800; }
+    .svc-incl li { display:block; position:relative; padding-left:1.7rem; color:var(--navy); font-weight:500; }
+    .svc-incl li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--red); font-weight:800; }
 
     /* FAQ accordion */
     .svc-faq { margin-top:1rem; }
@@ -529,13 +529,14 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <header class="svc-hero v2" style="--v2-img:url('hero-1600.webp')"><div class="v2-inner">
   <div class="eyebrow">Serving Mansfield (Storrs)</div>
   <h1>Window Cleaning in Mansfield, CT</h1>
-  <p>Storrs, Mansfield Center and the villages around UConn. Window cleaning about 20 minutes from our base.</p>
+  <p>Old village houses, homes in the woods and rentals near UConn, about 20 minutes from our base in Columbia.</p>
   <div class="v2-ctas"><a href="quote.html" class="v2-btn v2-btn-main">Get Instant Quote &rarr;</a><a href="tel:+18609663149" class="v2-btn v2-btn-ghost">Call (860) 966-3149</a></div>
+  <div style="font-size:.8rem;margin-top:16px;opacity:.85;">Photo from our jobs around Connecticut</div>
 </div></header>
 <section class="v2-trust" aria-label="Why homeowners choose Clear View">
   <div class="v2-trust-grid">
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="m9 12 2 2 4-4"/></svg><h3>48-hour re-clean guarantee</h3><p>See a streak or a spot we missed within 48 hours? We come back to fix it.</p></div>
-    <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><h3>$1M insured through Hiscox</h3><p>General liability coverage on every job.</p></div>
+    <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><h3>$1M insured through Hiscox</h3><p>A general liability policy that covers window cleaning.</p></div>
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16V8h12v8"/><path d="M9 12h6"/></svg><h3>Sills and tracks, free</h3><p>Included with every window cleaning.</p></div>
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg><h3>Your price before we come</h3><p>Instant quote online, then pick your day.</p></div>
   </div>
@@ -546,40 +547,49 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="svc-layout">
       <div class="svc-body">
         <h2>Window cleaning in Mansfield and Storrs</h2>
-        <p>Mansfield is about 20 minutes from our base in Columbia, and we've cleaned homes in Storrs and Mansfield this year.</p>
-        <p>Mansfield is really a group of villages: Storrs and UConn, Mansfield Center, Mansfield Hollow, Gurleyville, Eagleville, Mansfield Depot and more. There are old houses in the historic districts at Mansfield Center and Gurleyville, faculty neighborhoods near campus, and plenty of homes on wooded lots.</p>
+        <p>In 2026 we cleaned the windows at more than 20 homes in Mansfield and Storrs, most of them in July. The majority had just the outside done, and a few had us do the inside as well.</p>
+        <p>The houses here cover about three centuries. By Census estimate, around one in seven homes and apartments in town was built before 1940, and close to half went up in 1980 or later. What your windows need depends a lot on which end of that you're in.</p>
 
-        <h2>Rentals and move-outs</h2>
-        <p>If you own a rental near campus, clean windows help when you're showing it or turning it over. We can clean inside and out between tenants, including tracks and screens, which are usually the worst part.</p>
+        <h2>Old houses in the villages</h2>
+        <p>When Mansfield Hollow went on the National Register in 1979, the listing described several houses from around the 1840s that still had six-over-six windows. That's twelve small panes in one window, and each has to be cleaned into its corners. Mansfield Center is older still, first settled in 1692.</p>
+        <p>We do old glass by hand. If there's a storm window on the outside, we take the panels out so we can get to the glass behind them. The <a href="storms.html" style="font-weight:600;">storm window page</a> shows how that goes.</p>
 
-        <h2>Older homes</h2>
-        <p>Storm windows come out and every layer gets cleaned. Older glass is done by hand.</p>
+        <h2>Houses in the woods</h2>
+        <p>Mansfield's 2015 town plan put the town at 64% forest. Under trees, pollen, sap and leaf bits land on the glass, the screens and any skylights. Connecticut's tree pollen peaks in May, so June is a better month to book than April.</p>
+        <p>For upstairs windows we stand on the ground and use a long pole that feeds purified water to a brush. It reaches the second and third floor and dries without spots.</p>
 
-        <h2>What we do</h2>
+        <h2>White spots from well water</h2>
+        <p>The same plan says most people in town get their water from a well. If yours is hard and a sprinkler hits the house, it can leave chalky spots that normal washing won't take off. That's a separate job called <a href="hardwater.html" style="font-weight:600;">hard water removal</a>. Text us a photo and we'll tell you if it looks like that.</p>
+
+        <h2>Rentals near UConn</h2>
+        <p>An empty apartment is the easiest time to do the inside glass, since there's no furniture in the way. If you have a gap between tenants, give us the dates and we'll try to fit it in.</p>
+
+        <h2>Pick what you need</h2>
         <ul class="svc-incl">
-          <li><a href="exterior.html" style="color:inherit;">Outside of every window</a>, frames included</li>
-          <li><a href="interior.html" style="color:inherit;">Inside of every window</a>, finished by hand</li>
-          <li><a href="screens.html" style="color:inherit;">Screens</a> pulled, washed and reinstalled</li>
-          <li><a href="tracks.html" style="color:inherit;">Track cleaning</a> on every visit</li>
-          <li><a href="storms.html" style="color:inherit;">Storm windows</a></li>
+          <li><a href="exterior.html" style="color:inherit;">Outside glass</a>, plus the frames and outside sills</li>
+          <li><a href="interior.html" style="color:inherit;">Inside glass</a>, done by hand</li>
+          <li><a href="tracks.html" style="color:inherit;">Tracks and sills</a>, free when we clean the windows</li>
+          <li><a href="screens.html" style="color:inherit;">Screens</a>, taken out and washed, priced per screen</li>
+          <li><a href="storms.html" style="color:inherit;">Storm windows</a>, both sides</li>
+          <li><a href="skylights.html" style="color:inherit;">Skylights</a>, good to add if branches hang over the roof</li>
           <li><a href="solar.html" style="color:inherit;">Solar panels</a></li>
         </ul>
 
-        <h2>Some of our work</h2>
-        <p>Examples of our work from other jobs. The <a href="gallery.html" style="font-weight:600;">gallery</a> has more.</p>
+        <h2>A few photos</h2>
+        <p>These are our own jobs, though not necessarily in Mansfield. There are more in the <a href="gallery.html" style="font-weight:600;">gallery</a>.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0;">
-          <img src="work-sky-2.webp" alt="Skylights cleaned by Clear View Window Co. in Connecticut" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-int-6.webp" alt="Interior window cleaning by the Clear View crew" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-ext-10.webp" alt="Streak-free glass after a Clear View cleaning" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
+          <figure style="margin:0;"><img src="cv-ext-b.webp" alt="Worker on a front walk washing small attic windows on a white house with a long pole" width="1050" height="1400" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Attic windows washed from the front walk, from our jobs around Connecticut</figcaption></figure>
+          <figure style="margin:0;"><img src="cv-reveal-window.webp" alt="Two windows on a red house, the left one hazy and the right one clear" width="1050" height="1400" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Left window still hazy, right one clean, from our jobs around Connecticut</figcaption></figure>
+          <figure style="margin:0;"><img src="work-sky-4.webp" alt="Pole brush scrubbing a skylight on a shingle roof with leaf debris around it" width="768" height="1024" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">A skylight under trees, halfway through, from our jobs around Connecticut</figcaption></figure>
         </div>
 
-        <h2>How often</h2>
-        <p>Most Mansfield homeowners do spring and fall. Rental owners near campus tend to book late May and August, around the semester, and homes on wooded lots in Mansfield Hollow or Gurleyville want screens done in spring.</p>
-        <p>If you'd rather not think about it, a <a href="window-cleaning-plans-ct.html" style="font-weight:600;">Clear View plan</a> books you in every season at 10% to 15% off, with priority scheduling.</p>
-        <p>Commercial buildings: see <a href="commercial-window-cleaning-mansfield-ct.html" style="font-weight:600;">commercial window cleaning in Mansfield</a>.</p>
+        <h2>When to book</h2>
+        <p>If you only do it once a year, June is a good pick for a house with trees around it. If you want a second visit, wait until the leaves are down.</p>
+        <p>A <a href="window-cleaning-plans-ct.html" style="font-weight:600;">Clear View plan</a> covers two, three or four cleanings a year at 10% to 15% off, and we remind you by text before each one.</p>
+        <p>Have a storefront, office or apartment building? Go to <a href="commercial-window-cleaning-mansfield-ct.html" style="font-weight:600;">commercial window cleaning in Mansfield</a>.</p>
 
-        <h2>Where we work</h2>
-        <p>Storrs, Mansfield Center, Mansfield Hollow, Gurleyville, Eagleville, Spring Hill and Mansfield Depot. We also cover <a href="window-cleaning-coventry-ct.html" style="color:inherit;">Coventry</a>, <a href="window-cleaning-windham-ct.html" style="color:inherit;">Windham</a> and <a href="window-cleaning-tolland-ct.html" style="color:inherit;">Tolland</a>.</p>
+        <h2>Which parts of town</h2>
+        <p>All of it: Storrs, Mansfield Center, Mansfield Hollow, Mansfield Depot, Spring Hill, Gurleyville, Eagleville, Merrow and the roads in between. Mansfield also shares a line with <a href="window-cleaning-coventry-ct.html" style="color:inherit;">Coventry</a> and <a href="window-cleaning-windham-ct.html" style="color:inherit;">Windham</a>, and we take bookings in both.</p>
         <div style="border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(22,40,74,.12);margin:18px 0 8px;">
           <iframe src="https://www.google.com/maps?q=Mansfield,+Connecticut&output=embed" width="100%" height="360" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Mansfield, Connecticut, Clear View Window Cleaning service area"></iframe>
         </div>
@@ -587,29 +597,29 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <h2>Mansfield questions</h2>
         <div class="svc-faq">
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Do you clean rentals near UConn?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes, inside and out, including tracks and screens.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Can you clean an apartment between tenants?</button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Tell us the move-out and move-in dates and who can let us in.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Do you serve Storrs?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes, Storrs and all the Mansfield villages.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>I'm in Storrs. Is this the right page?</button>
+        <div class="faq-a"><div class="faq-a-inner">It is. Storrs is a village in the town of Mansfield, so everything on this page applies to you.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>How much does it cost?</button>
         <div class="faq-a"><div class="faq-a-inner">We price by the house: how many windows, how big, and whether storms need to come out. The minimum is $150, and most homes are somewhere from $150 to $600. Get a number in a minute with the <a href="quote.html" style="font-weight:600;text-decoration:underline;">quote tool</a>, or call (860) 966-3149.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Do I need to be home?</button>
-        <div class="faq-a"><div class="faq-a-inner">Not for outside work. If we're doing the inside too, we'll need you or someone you trust there to let us in.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Can you come while I'm at work?</button>
+        <div class="faq-a"><div class="faq-a-inner">For the outside, yes. For the inside, someone has to open the door, and it helps if the windowsills are already cleared off.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Are you insured?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We carry $1M in general liability insurance, and everyone on the crew is covered on every job.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Do you have insurance?</button>
+        <div class="faq-a"><div class="faq-a-inner">Yes, a $1M general liability policy through Hiscox. It covers window cleaning.</div></div>
       </div>
         </div>
 
-        <h2>Book your Mansfield window cleaning today</h2>
-        <p>Get a price in about a minute with our <a href="quote.html" style="font-weight:600;">instant quote builder</a>, or call or text (860) 966-3149 and talk to the owner directly.</p>
+        <h2>Get a price for your house</h2>
+        <p>Answer a few questions in the <a href="quote.html" style="font-weight:600;">quote builder</a> and you'll see a number in about a minute. It asks about storm windows and French panes, which is what it calls windows divided into small panes. If you'd rather talk, the owner's number is (860) 966-3149, call or text.</p>
       </div>
       <aside class="svc-side">
         <h3>Our Services</h3>
@@ -665,8 +675,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <!-- ================= SCROLLING REVIEWS BAR ================= -->
 <section class="rev-marquee-section">
   <div class="rev-marquee-head">
-    <div class="eyebrow" style="justify-content:center;">See what your</div>
-    <h2 class="section-title">Neighbors <span class="blue">are saying.</span></h2>
+    <div class="eyebrow" style="justify-content:center;">Google reviews</div>
+    <h2 class="section-title">What customers <span class="blue">are saying.</span></h2>
     <div class="rev-marquee-actions">
       <div class="rev-marquee-rating"><span class="stars">★★★★★</span> 4.9 rating on Google · 90+ reviews</div>
       <div class="rev-divider"></div>
@@ -847,8 +857,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <section class="curved-cta">
   <svg class="curved-top" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,80 C360,0 1080,0 1440,80 Z" fill="var(--navy)"/></svg>
   <div class="curved-inner">
-    <h2>Ready for the cleanest windows in Mansfield?</h2>
-    <p>Spotless results, honest pricing, and a local crew your neighbors already trust. Get your free quote today.</p>
+    <h2>See what your Mansfield windows would cost</h2>
+    <p>Storrs, the villages or out in the woods, the price takes about a minute.</p>
     <div class="curved-btns">
       <a href="quote.html" class="btn-curved primary">Get Instant Quote →</a>
       <a href="tel:+18609663149" class="btn-curved ghost">Call (860) 966-3149</a>
