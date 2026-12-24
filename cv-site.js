@@ -6,6 +6,9 @@
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function icon(p) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>'; }
 
+  /* The quote buttons call openModal(), which only the home page and the lights page define. Everywhere else, go to the quote page. */
+  if (typeof window.openModal !== 'function') window.openModal = function () { window.location.href = 'quote.html'; };
+
   /* Skip to content */
   if (!d.querySelector('.skip-link')) {
     var main = d.querySelector('main, header.svc-hero, header.about-hero, header:not(.nav), .hero-content, section, h1');
