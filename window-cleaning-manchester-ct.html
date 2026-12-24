@@ -369,8 +369,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .svc-body h2 { font-family:'Playfair Display',Georgia,serif; color:var(--navy); font-size:1.9rem; margin:0 0 1rem; }
     .svc-body p { color:var(--gray-500); line-height:1.8; margin-bottom:1.1rem; font-size:1.02rem; }
     .svc-incl { list-style:none; padding:0; margin:1.5rem 0 2.5rem; display:grid; gap:.8rem; }
-    .svc-incl li { display:flex; gap:.7rem; align-items:flex-start; color:var(--navy); font-weight:500; }
-    .svc-incl li::before { content:'✓'; color:var(--red); font-weight:800; }
+    .svc-incl li { display:block; position:relative; padding-left:1.7rem; color:var(--navy); font-weight:500; }
+    .svc-incl li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--red); font-weight:800; }
 
     /* FAQ accordion */
     .svc-faq { margin-top:1rem; }
@@ -526,16 +526,18 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <a href="tel:+18609663149">Call (860) 966-3149</a>
   <a href="quote.html" class="btn btn-primary" style="text-align:center;color:#16284A;background:#F6F2EA;border:1.5px solid #16284A;">Get Free Quote</a>
 </nav>
-<header class="svc-hero v2" style="--v2-img:url('cv-hero-exterior.webp')"><div class="v2-inner">
+<style>@media (max-width:640px){.svc-hero.v2{--v2-img:url('hero-1000.webp')!important}}</style>
+<header class="svc-hero v2" style="--v2-img:url('hero-1600.webp')"><div class="v2-inner">
   <div class="eyebrow">Serving Manchester</div>
   <h1>Window Cleaning in Manchester, CT</h1>
-  <p>Storm windows, mill houses and newer colonials. Inside, outside, and the frames, tracks and sills.</p>
+  <p>Cheney mill houses, postwar Capes and storm windows, inside and out.</p>
   <div class="v2-ctas"><a href="quote.html" class="v2-btn v2-btn-main">Get Instant Quote &rarr;</a><a href="tel:+18609663149" class="v2-btn v2-btn-ghost">Call (860) 966-3149</a></div>
+  <div style="font-size:.8rem;margin-top:16px;opacity:.85;">Photo from our jobs around Connecticut</div>
 </div></header>
 <section class="v2-trust" aria-label="Why homeowners choose Clear View">
   <div class="v2-trust-grid">
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="m9 12 2 2 4-4"/></svg><h3>48-hour re-clean guarantee</h3><p>See a streak or a spot we missed within 48 hours? We come back to fix it.</p></div>
-    <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><h3>$1M insured through Hiscox</h3><p>General liability coverage on every job.</p></div>
+    <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><h3>$1M insured through Hiscox</h3><p>A general liability policy that covers window cleaning.</p></div>
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16V8h12v8"/><path d="M9 12h6"/></svg><h3>Sills and tracks, free</h3><p>Included with every window cleaning.</p></div>
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg><h3>Your price before we come</h3><p>Instant quote online, then pick your day.</p></div>
   </div>
@@ -545,69 +547,71 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <div class="section-inner">
     <div class="svc-layout">
       <div class="svc-body">
-        <h2>Window cleaning in Manchester</h2>
-        <p>Manchester is about 25 minutes from our base in Columbia, straight down Route 6 and 384. We've cleaned homes here, and Bolton and Coventry next door are regular stops for us, so Manchester fits easily into our schedule.</p>
-        <p>A lot of Manchester is older housing: mill houses and the large older homes around the Cheney district, capes and colonials from the 1940s and 50s across town, and two- and three-family houses near Main Street. Older homes usually mean storm windows, and storm windows are where most window cleaners cut corners.</p>
+        <h2>Windows on Manchester's older houses</h2>
+        <p>By Census estimate, about a third of the homes and apartments in Manchester were built before 1950. On houses that age, two things decide how long a cleaning takes: small divided panes and storm windows.</p>
+        <p>The Cheney silk company owned rows of workers' houses near its mills. A 1977 National Register form says most of the ones west of the mills had six-over-six or four-over-one windows. Six over six means twelve small panes in one window, and we clean them by hand.</p>
+        <p>Capes came later. The company built some, with the biggest group on High Street, and many more went up west of the mill neighborhood after World War II. We wash upstairs dormers from the ground with a long pole and purified water.</p>
+        <figure style="margin:18px 0 32px;max-width:440px;"><img src="cv-ext-b.webp" alt="Worker on the ground with a long pole on the attic windows of a white house with black shutters" width="1050" height="1400" loading="lazy" style="width:100%;height:260px;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Attic windows washed from the ground. From our jobs around Connecticut</figcaption></figure>
 
-        <h2>How we clean storm windows</h2>
-        <p>Here's exactly what we do. We take the storm glass out first. Then we clean the inside and outside of the main window, clean the storms separately, put them back, and vacuum out the sills and tracks. It's essentially cleaning every window twice, so it takes longer and costs more than a home with newer windows. We'd rather explain that up front than rush the job.</p>
-        <p>Newer homes up by Buckland Hills and toward Case Mountain are simpler. Outside, we use purified water on a pole so the glass dries without spots. Inside, every pane is finished by hand. Frames, tracks and sills are included either way. More on our <a href="storms.html" style="font-weight:600;">storm window page</a>.</p>
+        <h2>Storm windows come out</h2>
+        <p>Dirt gets trapped between a storm and the window behind it, where a rag can't reach. We pull the storm glass, wash it front and back, wash the main window the same way, clear the track and put it all back together. That takes longer, so tell us how many storms you have when you ask for a price. Our <a href="storms.html" style="font-weight:600;">storm window page</a> has the details.</p>
 
-        <h2>What we can do at your home</h2>
+        <h2>Hard water spots</h2>
+        <p>The town's 2024 water report rates Manchester water from moderately hard to very hard, depending on which supply serves your part of town. When a sprinkler hits the glass, those minerals can dry into white spots. The water we use outside is purified, so it doesn't leave them. If you already have spots that won't wipe off, that's a separate job called <a href="hardwater.html" style="font-weight:600;">hard water stain removal</a>, and we test a small area first.</p>
+
+        <h2>Our fall 2026 work in Manchester</h2>
+        <p>Two homes and one larger building, between September and December. One of the homes had its windows done inside and out, along with screens. The larger building was a two-story brick education center, exterior windows only.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0;">
+          <figure style="margin:0;"><img src="com-manchester-5.webp" alt="Front of a two-story brick education center with dark awnings over the classroom windows" width="1000" height="750" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Education center in Manchester, December 2026. From our jobs around Connecticut</figcaption></figure>
+          <figure style="margin:0;"><img src="com-manchester-1.webp" alt="Corner of a two-story brick education center with awnings on the front and tall windows on the side" width="750" height="1000" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Same building, corner view. From our jobs around Connecticut</figcaption></figure>
+        </div>
+        <p>There are more photos in the <a href="gallery.html" style="font-weight:600;">gallery</a>. For a school, shop or office, see <a href="commercial-window-cleaning-manchester-ct.html" style="font-weight:600;">commercial window cleaning in Manchester</a>.</p>
+
+        <h2>Pick what you need</h2>
         <ul class="svc-incl">
-          <li><a href="exterior.html" style="color:inherit;">Outside windows</a>, purified water, frames and sills wiped down</li>
-          <li><a href="interior.html" style="color:inherit;">Inside windows</a>, every pane finished by hand</li>
-          <li><a href="tracks.html" style="color:inherit;">Tracks and sills</a>, vacuumed and scrubbed, included on every job</li>
-          <li><a href="screens.html" style="color:inherit;">Screens</a>, removed, washed and reinstalled</li>
-          <li><a href="storms.html" style="color:inherit;">Storm windows</a>, removed and both layers cleaned</li>
-          <li><a href="pressure.html" style="color:inherit;">Pressure washing</a> and <a href="solar.html" style="color:inherit;">solar panels</a> on the same visit</li>
+          <li><a href="exterior.html" style="color:inherit;">Outside glass</a>, frames and sills wiped too</li>
+          <li><a href="interior.html" style="color:inherit;">Inside glass</a>, done by hand</li>
+          <li><a href="tracks.html" style="color:inherit;">Tracks and sills</a>, free with a window cleaning</li>
+          <li><a href="storms.html" style="color:inherit;">Storm windows</a>, taken out and put back</li>
+          <li><a href="screens.html" style="color:inherit;">Screens</a>, washed as an add-on</li>
         </ul>
 
-        <h2>Some of our work</h2>
-        <p>These are from our jobs around eastern Connecticut. There's more on the <a href="gallery.html" style="font-weight:600;">gallery</a>.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0;">
-          <img src="work-ext-10.webp" alt="Outside windows after a Clear View cleaning in eastern Connecticut" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-int-6.webp" alt="Inside window cleaning by the Clear View crew" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-ext-28.webp" alt="Streak-free windows on a Connecticut home cleaned by Clear View" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-        </div>
+        <h2>When to book</h2>
+        <p>Tree pollen peaks in May across Connecticut, and birch and oak are a big part of it. If you live by the woods at Case Mountain, or have big trees in the yard, book for June instead of April.</p>
+        <p>Want it done in spring and again in fall? The <a href="window-cleaning-plans-ct.html" style="font-weight:600;">two-visit plan</a> takes 10% off each cleaning and gets you priority scheduling. You also get one free touch-up per visit if you tell us within 7 days.</p>
 
-        <h2>How often Manchester homes need it</h2>
-        <p>Most people do spring and fall. If you have storms, they usually only need to come out and be cleaned once a year, so the second visit costs less. Homes on Main Street, Center Street or Middle Turnpike pick up road film faster, and some add a summer exterior cleaning.</p>
-        <p>Our <a href="window-cleaning-plans-ct.html" style="font-weight:600;">spring and fall plan</a> takes 10% off every cleaning, gets you priority scheduling in the busy season, and if we miss anything we come back and fix it free.</p>
-        <p>Have a business or building in town? See <a href="commercial-window-cleaning-manchester-ct.html" style="font-weight:600;">commercial window cleaning in Manchester</a>.</p>
-
-        <h2>Where we work in Manchester</h2>
-        <p>All of it: Highland Park, the Cheney district, around Wickham Park, up by the mall, and Manchester Green. We also serve Bolton, Vernon, South Windsor and Glastonbury, so homes just over the town line are covered too.</p>
+        <h2>Getting to you</h2>
+        <p>We drive in from Columbia on Route 6 and I&#8209;384, about 25 minutes. We cover the whole town: the Cheney district, Highland Park, Manchester Green, Buckland and the streets around Wickham Park. We also take bookings in <a href="window-cleaning-bolton-ct.html" style="color:inherit;">Bolton</a>, <a href="window-cleaning-vernon-ct.html" style="color:inherit;">Vernon</a>, <a href="window-cleaning-south-windsor-ct.html" style="color:inherit;">South Windsor</a> and <a href="window-cleaning-glastonbury-ct.html" style="color:inherit;">Glastonbury</a>.</p>
         <div style="border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(22,40,74,.12);margin:18px 0 8px;">
           <iframe src="https://www.google.com/maps?q=Manchester,+Connecticut&output=embed" width="100%" height="360" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Manchester, Connecticut, Clear View Window Cleaning service area"></iframe>
         </div>
 
-        <h2>Questions people in Manchester ask</h2>
+        <h2>Manchester questions</h2>
         <div class="svc-faq">
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Can you clean old triple-track storm windows?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We remove the storm glass, clean both sides of it and both sides of the main window, then put everything back. It takes longer than newer windows, and the quote reflects that so there are no surprises on the day.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Can you clean a two-family or a triplex?</button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Call or text with the number of units and we'll price the building. Outside glass can be done without anyone home. For the inside, each tenant has to let us in, so check with them before you pick a day.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Do you clean two- and three-family houses?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. If you own the building, we can do every unit in one visit, which is much easier for you and your tenants.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>I'm not sure if I have storm windows. How do I tell?</button>
+        <div class="faq-a"><div class="faq-a-inner">Look for a second pane of glass outside the main window, usually in a thin aluminum frame that slides up and down. If you're still not sure, text a photo to (860) 966-3149.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>How much does it cost?</button>
         <div class="faq-a"><div class="faq-a-inner">It depends on how many windows you have and whether there are storms. Most homes we clean come in between $150 and $600, and $150 is our minimum. The <a href="quote.html" style="font-weight:600;text-decoration:underline;">quote builder</a> gives you a real number in about a minute, or call or text (860) 966-3149. More detail is in our <a href="window-cleaning-cost-ct.html" style="font-weight:600;text-decoration:underline;">Connecticut cost guide</a>.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Do I need to be home?</button>
-        <div class="faq-a"><div class="faq-a-inner">Not for outside-only cleanings. For inside work someone needs to let us in. It helps if you clear anything off the sills and away from the windows before we arrive.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Do I have to be there?</button>
+        <div class="faq-a"><div class="faq-a-inner">Only if we're cleaning inside. Take plants and picture frames off the sills before we come, and move anything that blocks a window.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Are you insured?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We carry $1M in general liability insurance, and everyone on the crew is covered on every job.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. The policy is $1M in general liability with Hiscox, and window cleaning is covered.</div></div>
       </div>
         </div>
 
-        <h2>Book your Manchester window cleaning today</h2>
-        <p>Get a price in about a minute with our <a href="quote.html" style="font-weight:600;">instant quote builder</a>, or call or text (860) 966-3149 and talk to the owner directly.</p>
+        <h2>Get your price</h2>
+        <p>The <a href="quote.html" style="font-weight:600;">online quote</a> asks about your home's size, storms and small panes, and takes about a minute. If you'd rather talk, the owner's number is <a href="tel:+18609663149" style="font-weight:600;">(860) 966-3149</a>.</p>
       </div>
       <aside class="svc-side">
         <h3>Our Services</h3>
@@ -663,8 +667,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <!-- ================= SCROLLING REVIEWS BAR ================= -->
 <section class="rev-marquee-section">
   <div class="rev-marquee-head">
-    <div class="eyebrow" style="justify-content:center;">See what your</div>
-    <h2 class="section-title">Neighbors <span class="blue">are saying.</span></h2>
+    <div class="eyebrow" style="justify-content:center;">Google reviews</div>
+    <h2 class="section-title">What customers <span class="blue">are saying.</span></h2>
     <div class="rev-marquee-actions">
       <div class="rev-marquee-rating"><span class="stars">★★★★★</span> 4.9 rating on Google · 90+ reviews</div>
       <div class="rev-divider"></div>
@@ -845,8 +849,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <section class="curved-cta">
   <svg class="curved-top" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,80 C360,0 1080,0 1440,80 Z" fill="var(--navy)"/></svg>
   <div class="curved-inner">
-    <h2>Ready for the cleanest windows in Manchester?</h2>
-    <p>Spotless results, honest pricing, and a local crew your neighbors already trust. Get your free quote today.</p>
+    <h2>What would your Manchester windows cost?</h2>
+    <p>The quote builder asks about your house and its storms, then shows you a number.</p>
     <div class="curved-btns">
       <a href="quote.html" class="btn-curved primary">Get Instant Quote →</a>
       <a href="tel:+18609663149" class="btn-curved ghost">Call (860) 966-3149</a>
