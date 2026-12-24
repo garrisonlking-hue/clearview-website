@@ -369,8 +369,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .svc-body h2 { font-family:'Playfair Display',Georgia,serif; color:var(--navy); font-size:1.9rem; margin:0 0 1rem; }
     .svc-body p { color:var(--gray-500); line-height:1.8; margin-bottom:1.1rem; font-size:1.02rem; }
     .svc-incl { list-style:none; padding:0; margin:1.5rem 0 2.5rem; display:grid; gap:.8rem; }
-    .svc-incl li { display:flex; gap:.7rem; align-items:flex-start; color:var(--navy); font-weight:500; }
-    .svc-incl li::before { content:'✓'; color:var(--red); font-weight:800; }
+    .svc-incl li { display:block; position:relative; padding-left:1.7rem; color:var(--navy); font-weight:500; }
+    .svc-incl li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--red); font-weight:800; }
 
     /* FAQ accordion */
     .svc-faq { margin-top:1rem; }
@@ -526,16 +526,18 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <a href="tel:+18609663149">Call (860) 966-3149</a>
   <a href="quote.html" class="btn btn-primary" style="text-align:center;color:#16284A;background:#F6F2EA;border:1.5px solid #16284A;">Get Free Quote</a>
 </nav>
-<header class="svc-hero v2" style="--v2-img:url('cv-hero-exterior.webp')"><div class="v2-inner">
+<style>@media (max-width:640px){.svc-hero.v2{--v2-img:url('hero-1000.webp')!important}}</style>
+<header class="svc-hero v2" style="--v2-img:url('hero-1600.webp')"><div class="v2-inner">
   <div class="eyebrow">Serving Vernon</div>
   <h1>Window Cleaning in Vernon, CT</h1>
-  <p>Rockville Victorians, Talcottville mill houses and condos off Route 83, cleaned inside and out.</p>
+  <p>Inside and outside window washing in Vernon and Rockville. Most homes come in between $150 and $600.</p>
   <div class="v2-ctas"><a href="quote.html" class="v2-btn v2-btn-main">Get Instant Quote &rarr;</a><a href="tel:+18609663149" class="v2-btn v2-btn-ghost">Call (860) 966-3149</a></div>
+  <div style="font-size:.8rem;margin-top:16px;opacity:.85;">Photo from our jobs around Connecticut</div>
 </div></header>
 <section class="v2-trust" aria-label="Why homeowners choose Clear View">
   <div class="v2-trust-grid">
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="m9 12 2 2 4-4"/></svg><h3>48-hour re-clean guarantee</h3><p>See a streak or a spot we missed within 48 hours? We come back to fix it.</p></div>
-    <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><h3>$1M insured through Hiscox</h3><p>General liability coverage on every job.</p></div>
+    <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><h3>$1M insured through Hiscox</h3><p>A general liability policy that covers window cleaning.</p></div>
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16V8h12v8"/><path d="M9 12h6"/></svg><h3>Sills and tracks, free</h3><p>Included with every window cleaning.</p></div>
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg><h3>Your price before we come</h3><p>Instant quote online, then pick your day.</p></div>
   </div>
@@ -546,41 +548,48 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="svc-layout">
       <div class="svc-body">
         <h2>Window cleaning in Vernon and Rockville</h2>
-        <p>We clean homes in Vernon, and Tolland right next door is one of our regular towns, so we're in the area often. Vernon is about half an hour from our base in Columbia.</p>
-        <p>Vernon is really a few different towns in one. Rockville has the big Victorians up the hills above the old mills, a lot of them still with original wavy glass. Talcottville has its rows of mill houses. And along Route 83 and Route 30 there are condos, apartments and newer neighborhoods. Each one gets cleaned a little differently.</p>
+        <p>We wash house windows anywhere in Vernon, outside only or both sides. The smallest job we take is $150, and most homes land between that and $600 depending on how many windows there are and whether you have storms.</p>
+        <p>For an estimate on your house, use the <a href="quote.html" style="font-weight:600;">online quote</a>, or call or text (860) 966-3149. We drive over from Columbia, about half an hour away.</p>
 
-        <h2>Old Rockville glass</h2>
-        <p>Original glass in a 120-year-old house can't be replaced with anything that looks the same, so we treat it that way. Old panes get cleaned by hand with soft applicators. No pressure washing, no scraping, and we check for loose glazing before we start so we can point it out to you rather than make it worse.</p>
-        <p>Taller Victorians aren't a problem. Our water-fed pole reaches third-story windows from the ground, so there are no ladders leaning on old siding or trim.</p>
-
-        <h2>Condos and newer homes</h2>
-        <p>For condos along Route 83 and the newer neighborhoods, it's straightforward: purified water outside so it dries spot-free, every pane finished by hand inside, and frames, tracks and sills included. If you're in a condo, check whether your association already covers outside glass. If it does, we can just do the inside.</p>
-
-        <h2>What we can do at your home</h2>
+        <h2>What you can book</h2>
         <ul class="svc-incl">
-          <li><a href="exterior.html" style="color:inherit;">Outside windows</a>, purified water, frames and sills wiped down</li>
-          <li><a href="interior.html" style="color:inherit;">Inside windows</a>, every pane finished by hand</li>
-          <li><a href="tracks.html" style="color:inherit;">Tracks and sills</a>, vacuumed and scrubbed, included on every job</li>
-          <li><a href="screens.html" style="color:inherit;">Screens</a>, removed, washed and reinstalled</li>
-          <li><a href="storms.html" style="color:inherit;">Storm windows</a>, removed and both layers cleaned</li>
+          <li><a href="exterior.html" style="color:inherit;">Outside glass</a>, washed with purified water, with the frames and sills wiped</li>
+          <li><a href="interior.html" style="color:inherit;">Inside glass</a>, done by hand</li>
+          <li><a href="tracks.html" style="color:inherit;">Tracks and sills</a>, no extra charge with your windows</li>
+          <li><a href="screens.html" style="color:inherit;">Screens</a>, an add-on priced per screen</li>
+          <li><a href="storms.html" style="color:inherit;">Storm windows</a>, opened up and washed on every side</li>
           <li><a href="pressure.html" style="color:inherit;">Pressure washing</a> for siding, walkways and driveways</li>
         </ul>
 
-        <h2>Some of our work</h2>
-        <p>These are from our jobs around eastern Connecticut. More on the <a href="gallery.html" style="font-weight:600;">gallery</a>.</p>
+        <h2>Our work in Vernon</h2>
+        <p>From July to September 2026 we washed the windows at three homes in Vernon. Two had the inside, the outside and the screens done in a single visit, 12 screens at one house and 19 at the other. The third had the outside only.</p>
+
+        <h2>Old windows in Rockville and Talcottville</h2>
+        <p>Rockville's 1984 National Register paperwork says most houses there still had their original windows, even where the siding had been replaced. Yours may have changed since then. If it hasn't, we clean the old panes by hand wherever we can reach them, and we keep pressure washers away from all of them. Any loose or cracked glass gets pointed out to you before we touch it.</p>
+        <p>The same paperwork lists dozens of buildings with eyebrow windows, the small low ones up at the attic. Those are usually too high to do by hand, so we wash the outside from the ground with a brush on a long pole.</p>
+        <p>Rockville is built on the hills along the Hockanum River. If your yard drops off steeply on one side, text us a photo of that side so we can plan for it.</p>
+        <p>Many of the old mill houses in Rockville and Talcottville are two- or three-family. If you live in one, tell us whether you want the whole building done or only your own floor.</p>
+
+        <h2>Houses from the 1960s on, and condos</h2>
+        <p>A lot of Vernon is newer than that. By the Census estimate, about half of the town's homes and apartments went up between 1960 and 1989, and only about one in six is from before 1940. On the newer houses the outside is normally a pole job, and purified water dries without leaving spots.</p>
+        <p>In a condo, ask your association who takes care of the outside glass. If they do, book us for the inside.</p>
+        <p>White spots that stay after a wash usually come from sprinklers or well water. That is a separate job called <a href="hardwater.html" style="font-weight:600;">hard water removal</a>, and we test a small patch first.</p>
+
+        <h2>What the work looks like</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0;">
-          <img src="work-ext-14.webp" alt="Outside windows after a Clear View cleaning in eastern Connecticut" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-int-3.webp" alt="Inside window cleaning by the Clear View crew" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-ext-22.webp" alt="Clean windows on a Connecticut home by Clear View" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
+          <figure style="margin:0;"><img src="cv-ext-b.webp" alt="Worker on a front path reaching small attic windows on a white house with a long pole" width="1050" height="1400" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:50% 8%;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Small attic windows, reached from the front path. From our jobs around Connecticut.</figcaption></figure>
+          <figure style="margin:0;"><img src="work-ext-14.webp" alt="Worker on the lawn reaching a third-floor window on the tall end wall of a tan house" width="768" height="1024" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:50% 45%;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Third-floor window on a tall end wall. From our jobs around Connecticut.</figcaption></figure>
+          <figure style="margin:0;"><img src="work-ext-22.webp" alt="Worker beside a flower bed scrubbing a double window with small panes on a gray house" width="768" height="1024" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:50% 45%;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Scrubbing a double window with small panes. From our jobs around Connecticut.</figcaption></figure>
         </div>
+        <p>These photos are all from our own jobs, but we didn't note which towns. There are more in the <a href="gallery.html" style="font-weight:600;">photo gallery</a>.</p>
 
-        <h2>How often Vernon homes need it</h2>
-        <p>Twice a year, spring and fall, is right for most homes. Houses close to I-84 or the Route 83 strip pick up road film faster. Homes near Valley Falls Park and the Hockanum River trail, with a lot of trees around, usually want the screens done in spring after the pollen.</p>
-        <p>Our <a href="window-cleaning-plans-ct.html" style="font-weight:600;">spring and fall plan</a> takes 10% off every cleaning, gets you priority scheduling in the busy season, and if we miss anything we come back and fix it free.</p>
-        <p>Own a commercial building in town? See <a href="commercial-window-cleaning-vernon-ct.html" style="font-weight:600;">commercial window cleaning in Vernon</a>.</p>
+        <h2>When to book</h2>
+        <p>Connecticut's tree pollen is heaviest in May. If you have trees close to the house, June is a better month than April, and it's a good time to add the screens.</p>
+        <p>One cleaning a year is plenty for some homes. If you want two, the <a href="window-cleaning-plans-ct.html" style="font-weight:600;">spring and fall plan</a> is 10% off each visit, and plan customers go first when the schedule fills up.</p>
+        <p>For a store, office or mill building, see <a href="commercial-window-cleaning-vernon-ct.html" style="font-weight:600;">commercial window cleaning in Vernon</a>.</p>
 
-        <h2>Where we work in Vernon</h2>
-        <p>Rockville, Talcottville, Vernon Center, Dobsonville, and everything in between. We also serve Tolland, Ellington, Manchester and Bolton.</p>
+        <h2>Where we go</h2>
+        <p>Rockville, Talcottville, Dobsonville, Vernon Center and the rest of town. We also take jobs in the towns that border it: <a href="window-cleaning-tolland-ct.html" style="color:inherit;">Tolland</a>, <a href="window-cleaning-ellington-ct.html" style="color:inherit;">Ellington</a>, <a href="window-cleaning-south-windsor-ct.html" style="color:inherit;">South Windsor</a>, <a href="window-cleaning-manchester-ct.html" style="color:inherit;">Manchester</a>, <a href="window-cleaning-bolton-ct.html" style="color:inherit;">Bolton</a> and <a href="window-cleaning-coventry-ct.html" style="color:inherit;">Coventry</a>.</p>
         <div style="border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(22,40,74,.12);margin:18px 0 8px;">
           <iframe src="https://www.google.com/maps?q=Vernon,+Connecticut&output=embed" width="100%" height="360" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Vernon, Connecticut, Clear View Window Cleaning service area"></iframe>
         </div>
@@ -588,29 +597,29 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <h2>Questions people in Vernon ask</h2>
         <div class="svc-faq">
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Is it safe to clean the old glass in my Rockville house?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes, when it's done by hand. We use soft applicators on original glass, never a pressure washer, and we let you know if we see loose glazing or cracked panes before we start.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Can you wash the original windows in my Rockville house?</button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. We do them by hand where we can reach, and use a brush on a pole for high outside glass. If you know a pane is cracked or the putty is falling out, text us a photo at (860) 966-3149 before you book.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Do you clean condos?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. A lot of associations handle outside glass, so many condo owners just book us for the inside. If yours doesn't, we do both.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>I own a two-family. Can you do both apartments?</button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. The outside can be done all at once. For the inside we need someone to open each apartment, so check with your tenants before you pick a day.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>How much does it cost?</button>
         <div class="faq-a"><div class="faq-a-inner">It depends on how many windows you have and whether there are storms. Most homes we clean come in between $150 and $600, and $150 is our minimum. The <a href="quote.html" style="font-weight:600;text-decoration:underline;">quote builder</a> gives you a real number in about a minute, or call or text (860) 966-3149. More detail is in our <a href="window-cleaning-cost-ct.html" style="font-weight:600;text-decoration:underline;">Connecticut cost guide</a>.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Do I need to be home?</button>
-        <div class="faq-a"><div class="faq-a-inner">Not for outside-only cleanings. For inside work someone needs to let us in. It helps if you clear anything off the sills and away from the windows before we arrive.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Should I be there on the day?</button>
+        <div class="faq-a"><div class="faq-a-inner">Only if we're doing the inside, and then just to let us in. Please clear the sills first. If it's outside only, go about your day.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Are you insured?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We carry $1M in general liability insurance, and everyone on the crew is covered on every job.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes, for $1M in general liability with Hiscox. The policy covers window cleaning.</div></div>
       </div>
         </div>
 
-        <h2>Book your Vernon window cleaning today</h2>
-        <p>Get a price in about a minute with our <a href="quote.html" style="font-weight:600;">instant quote builder</a>, or call or text (860) 966-3149 and talk to the owner directly.</p>
+        <h2>Get your price</h2>
+        <p>The <a href="quote.html" style="font-weight:600;">quote page</a> asks your home's size, what you want cleaned and how to reach you, then shows an estimated price before you pick a date. You can also call or text (860) 966-3149.</p>
       </div>
       <aside class="svc-side">
         <h3>Our Services</h3>
@@ -666,8 +675,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <!-- ================= SCROLLING REVIEWS BAR ================= -->
 <section class="rev-marquee-section">
   <div class="rev-marquee-head">
-    <div class="eyebrow" style="justify-content:center;">See what your</div>
-    <h2 class="section-title">Neighbors <span class="blue">are saying.</span></h2>
+    <div class="eyebrow" style="justify-content:center;">Google reviews</div>
+    <h2 class="section-title">What customers <span class="blue">are saying.</span></h2>
     <div class="rev-marquee-actions">
       <div class="rev-marquee-rating"><span class="stars">★★★★★</span> 4.9 rating on Google · 90+ reviews</div>
       <div class="rev-divider"></div>
@@ -848,8 +857,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <section class="curved-cta">
   <svg class="curved-top" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,80 C360,0 1080,0 1440,80 Z" fill="var(--navy)"/></svg>
   <div class="curved-inner">
-    <h2>Ready for the cleanest windows in Vernon?</h2>
-    <p>Spotless results, honest pricing, and a local crew your neighbors already trust. Get your free quote today.</p>
+    <h2>Want a price for your house?</h2>
+    <p>Get an estimate online, or call and ask.</p>
     <div class="curved-btns">
       <a href="quote.html" class="btn-curved primary">Get Instant Quote →</a>
       <a href="tel:+18609663149" class="btn-curved ghost">Call (860) 966-3149</a>
