@@ -369,8 +369,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .svc-body h2 { font-family:'Playfair Display',Georgia,serif; color:var(--navy); font-size:1.9rem; margin:0 0 1rem; }
     .svc-body p { color:var(--gray-500); line-height:1.8; margin-bottom:1.1rem; font-size:1.02rem; }
     .svc-incl { list-style:none; padding:0; margin:1.5rem 0 2.5rem; display:grid; gap:.8rem; }
-    .svc-incl li { display:flex; gap:.7rem; align-items:flex-start; color:var(--navy); font-weight:500; }
-    .svc-incl li::before { content:'✓'; color:var(--red); font-weight:800; }
+    .svc-incl li { display:block; position:relative; padding-left:1.7rem; color:var(--navy); font-weight:500; }
+    .svc-incl li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--red); font-weight:800; }
 
     /* FAQ accordion */
     .svc-faq { margin-top:1rem; }
@@ -529,13 +529,14 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <header class="svc-hero v2" style="--v2-img:url('hero-1600.webp')"><div class="v2-inner">
   <div class="eyebrow">Serving West Hartford</div>
   <h1>Window Cleaning in West Hartford, CT</h1>
-  <p>Prospect Avenue Tudors, West Hartford Center, Elmwood and Bishop's Corner, cleaned inside and out.</p>
+  <p>Small-pane colonials, Tudors and 1950s houses, inside and out.</p>
   <div class="v2-ctas"><a href="quote.html" class="v2-btn v2-btn-main">Get Instant Quote &rarr;</a><a href="tel:+18609663149" class="v2-btn v2-btn-ghost">Call (860) 966-3149</a></div>
+  <div style="font-size:.8rem;margin-top:16px;opacity:.85;">Photo from our jobs around Connecticut</div>
 </div></header>
 <section class="v2-trust" aria-label="Why homeowners choose Clear View">
   <div class="v2-trust-grid">
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="m9 12 2 2 4-4"/></svg><h3>48-hour re-clean guarantee</h3><p>See a streak or a spot we missed within 48 hours? We come back to fix it.</p></div>
-    <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><h3>$1M insured through Hiscox</h3><p>General liability coverage on every job.</p></div>
+    <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><h3>$1M insured through Hiscox</h3><p>A general liability policy that covers window cleaning.</p></div>
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16V8h12v8"/><path d="M9 12h6"/></svg><h3>Sills and tracks, free</h3><p>Included with every window cleaning.</p></div>
     <div class="v2-trust-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg><h3>Your price before we come</h3><p>Instant quote online, then pick your day.</p></div>
   </div>
@@ -545,40 +546,44 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <div class="section-inner">
     <div class="svc-layout">
       <div class="svc-body">
-        <h2>Window cleaning in West Hartford</h2>
-        <p>We're in the area regularly, in Avon and Farmington right next door, so West Hartford is an easy add.</p>
-        <p>West Hartford was one of Hartford's first streetcar suburbs, so a lot of houses are close to a hundred years old: brick colonials and Tudors around Prospect Avenue and the West Hill district, older homes around West Hartford Center and Elmwood, and capes and ranches near Bishop's Corner.</p>
+        <h2>What West Hartford windows are like</h2>
+        <p>By Census estimate, about 40% of the homes and apartments in West Hartford were built before 1950, and another quarter went up in the 1950s alone. If yours still has small divided panes, storm windows or both, those decide how long a window cleaning takes.</p>
+        <p>Hartford's business owners started building mansions along Prospect Avenue in the 1880s, and electric trolley lines began running out from the city in 1889. Building carried on through the late 1970s, mostly on the northern, western and far southwestern edges, with large colonials, ranches and split-levels.</p>
 
-        <h2>Hundred-year-old windows</h2>
-        <p>Older homes usually mean storm windows and divided panes. We take the storms out, clean both sides of the main window and both sides of the storms, and vacuum the tracks before it all goes back. Old glass is cleaned by hand.</p>
+        <h2>Small panes and leaded glass</h2>
+        <p>West Hill, off Farmington Avenue, shows what the 1920s left behind. Its National Register listing describes colonials with six or eight panes in each sash, and Tudors with leaded steel casements. An eight-over-eight window is sixteen little panes, each with its own corners to clean.</p>
+        <p>We clean old glass by hand. Sturdier upstairs windows get washed from the ground with a pole and purified water, so nobody has to stand on your roof. That matters with slate, which 20 of West Hill's 25 houses had when the district was listed in 1996.</p>
 
-        <h2>Trees and screens</h2>
-        <p>Big street trees are great until spring, when pollen fills the screens and tracks. Screens come out and get washed, and the tracks and sills are included on every job.</p>
+        <h2>If you have storm windows</h2>
+        <p>With a storm in front, every window has four sides of glass to clean. We take the storm out, do all four, and vacuum the track before it goes back in. Count that time in when you compare quotes, and ask whether the storms come out or only get wiped from the outside. There's more on our <a href="storms.html" style="font-weight:600;">storm window page</a>.</p>
 
-        <h2>What we do</h2>
+        <h2>Oak and birch pollen</h2>
+        <p>Tree pollen peaks in May in Connecticut, and birch and oak make a lot of it. If you have big trees over the house, book the spring cleaning for late May or June and add the screens, because that's where a lot of it ends up.</p>
+
+        <h2>What you can book</h2>
         <ul class="svc-incl">
-          <li><a href="exterior.html" style="color:inherit;">Outside windows</a>, purified water, frames and sills wiped down</li>
-          <li><a href="interior.html" style="color:inherit;">Inside windows</a>, every pane finished by hand</li>
-          <li><a href="tracks.html" style="color:inherit;">Tracks and sills</a>, vacuumed and scrubbed, included on every job</li>
-          <li><a href="screens.html" style="color:inherit;">Screens</a>, removed, washed and reinstalled</li>
-          <li><a href="storms.html" style="color:inherit;">Storm windows</a></li>
+          <li><a href="exterior.html" style="color:inherit;">Exterior window cleaning</a>, with the frames and sills wiped</li>
+          <li><a href="interior.html" style="color:inherit;">Interior window cleaning</a>, small panes done one at a time</li>
+          <li><a href="storms.html" style="color:inherit;">Storm windows</a>, taken out and washed on both faces</li>
+          <li><a href="screens.html" style="color:inherit;">Screens</a>, an add-on worth having after pollen season</li>
+          <li><a href="tracks.html" style="color:inherit;">Sills and tracks</a>, no extra charge with your windows</li>
         </ul>
 
-        <h2>Some of our work</h2>
-        <p>A few jobs from around Connecticut. The <a href="gallery.html" style="font-weight:600;">gallery</a> has more.</p>
+        <h2>Photos of our work</h2>
+        <p>Look at the small panes in the first two. The <a href="gallery.html" style="font-weight:600;">gallery</a> has more jobs.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0;">
-          <img src="work-ext-17.webp" alt="Exterior windows cleaned by Clear View Window Co." loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-int-4.webp" alt="Interior window cleaning by the Clear View crew" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
-          <img src="work-ext-18.webp" alt="Streak-free glass after a Clear View cleaning" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);">
+          <figure style="margin:0;"><img src="work-ext-18.webp" alt="Worker on the grass washing small-pane windows on a white building with a long pole" width="768" height="1024" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Small-pane windows washed from the lawn, from our jobs around Connecticut</figcaption></figure>
+          <figure style="margin:0;"><img src="work-int-4.webp" alt="Worker indoors washing a tall arched window with divided panes above a front door" width="1050" height="1400" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">Divided panes above a front door, from our jobs around Connecticut</figcaption></figure>
+          <figure style="margin:0;"><img src="work-ext-17.webp" alt="Pole brush at the top of a pointed gable window on a wood-sided house" width="360" height="480" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(22,40,74,.10);"><figcaption style="font-size:.88rem;margin-top:8px;">High gable glass reached with a pole, from our jobs around Connecticut</figcaption></figure>
         </div>
 
-        <h2>How often</h2>
-        <p>Most West Hartford homes do spring and fall. With big street trees, the spring cleaning is the one that matters, ideally after the pollen in late May.</p>
-        <p>Our <a href="window-cleaning-plans-ct.html" style="font-weight:600;">spring and fall plan</a> takes 10% off every cleaning, gets you priority scheduling in the busy season, and if we miss anything we come back and fix it free.</p>
-        <p>Businesses in the Center or Blue Back Square: see <a href="commercial-window-cleaning-west-hartford-ct.html" style="font-weight:600;">commercial window cleaning in West Hartford</a>.</p>
+        <h2>Once a year or twice?</h2>
+        <p>Two visits work well for a house under trees: one after the May pollen, one after the leaves come down. If your storms stay up all winter, have them taken out and cleaned on one visit and just the outside washed on the other.</p>
+        <p>On the <a href="window-cleaning-plans-ct.html" style="font-weight:600;">spring and fall plan</a> both cleanings are 10% off and you get priority scheduling. Tell us within 7 days if we missed something and we'll fix it free.</p>
+        <p>For a shop or office in the Center or Blue Back Square, go to <a href="commercial-window-cleaning-west-hartford-ct.html" style="font-weight:600;">commercial window cleaning in West Hartford</a>.</p>
 
-        <h2>Where we work</h2>
-        <p>West Hartford Center, Elmwood, West Hill, Prospect Avenue, Bishop's Corner and around Elizabeth Park and Westmoor Park. We also cover <a href="window-cleaning-hartford-ct.html" style="color:inherit;">Hartford</a>, <a href="window-cleaning-farmington-ct.html" style="color:inherit;">Farmington</a> and <a href="window-cleaning-avon-ct.html" style="color:inherit;">Avon</a>.</p>
+        <h2>Where we go</h2>
+        <p>All of West Hartford, including the Center, Elmwood, West Hill, Prospect Avenue, Bishop's Corner and the streets by Elizabeth Park. Our nearest work so far is over the town line. Between August and December 2026 that was the windows at nine homes in <a href="window-cleaning-avon-ct.html" style="color:inherit;">Avon</a>, plus jobs at three homes in <a href="window-cleaning-farmington-ct.html" style="color:inherit;">Farmington</a>. On the other side, we also take bookings in <a href="window-cleaning-hartford-ct.html" style="color:inherit;">Hartford</a>.</p>
         <div style="border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(22,40,74,.12);margin:18px 0 8px;">
           <iframe src="https://www.google.com/maps?q=West+Hartford,+Connecticut&output=embed" width="100%" height="360" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of West Hartford, Connecticut, Clear View Window Cleaning service area"></iframe>
         </div>
@@ -586,29 +591,29 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <h2>West Hartford questions</h2>
         <div class="svc-faq">
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Can you clean old storm windows?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. Storms come out and every layer gets cleaned on both sides.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>My house has divided panes and storms. What do I tell you?</button>
+        <div class="faq-a"><div class="faq-a-inner">Roughly how many of your windows have each. The quote builder asks about French panes and storm windows as a share of the house: none, less than 25%, about half or all. French panes means small divided panes, so say yes if your colonial has them.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Do you wash screens?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We take them out, wash them and reinstall them.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Can you clean leaded casement windows?</button>
+        <div class="faq-a"><div class="faq-a-inner">Text a photo to (860) 966-3149 before you book, and point out any loose or cracked panes. We'll tell you whether it's a job for us.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>How much does window cleaning cost?</button>
         <div class="faq-a"><div class="faq-a-inner">It depends on how many windows you have and whether there are storms. Most homes we clean come in between $150 and $600, and $150 is our minimum. The <a href="quote.html" style="font-weight:600;text-decoration:underline;">quote builder</a> gives you a real number in about a minute, or call or text (860) 966-3149. More detail is in our <a href="window-cleaning-cost-ct.html" style="font-weight:600;text-decoration:underline;">Connecticut cost guide</a>.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Do I need to be home?</button>
-        <div class="faq-a"><div class="faq-a-inner">Only if we're cleaning inside. Outside-only jobs can be done while you're out. Before an inside cleaning, please move things off the sills.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Does someone have to be there?</button>
+        <div class="faq-a"><div class="faq-a-inner">For the inside, yes, so we can get in. You can be at work while we do the outside. Please clear the sills in any room we're cleaning.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>Are you insured?</button>
-        <div class="faq-a"><div class="faq-a-inner">We are. Clear View carries $1M in general liability insurance.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes, with $1M general liability through Hiscox, and it covers window cleaning.</div></div>
       </div>
         </div>
 
-        <h2>Book your West Hartford window cleaning today</h2>
-        <p>Get a price in about a minute with our <a href="quote.html" style="font-weight:600;">instant quote builder</a>, or call or text (860) 966-3149 and talk to the owner directly.</p>
+        <h2>Price your own house</h2>
+        <p>The <a href="quote.html" style="font-weight:600;">quote builder</a> takes about a minute. If your house has leaded glass, or you aren't sure whether your storms come out, call or text the owner at (860) 966-3149.</p>
       </div>
       <aside class="svc-side">
         <h3>Our Services</h3>
@@ -664,8 +669,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <!-- ================= SCROLLING REVIEWS BAR ================= -->
 <section class="rev-marquee-section">
   <div class="rev-marquee-head">
-    <div class="eyebrow" style="justify-content:center;">See what your</div>
-    <h2 class="section-title">Neighbors <span class="blue">are saying.</span></h2>
+    <div class="eyebrow" style="justify-content:center;">Google reviews</div>
+    <h2 class="section-title">What customers <span class="blue">are saying.</span></h2>
     <div class="rev-marquee-actions">
       <div class="rev-marquee-rating"><span class="stars">★★★★★</span> 4.9 rating on Google · 90+ reviews</div>
       <div class="rev-divider"></div>
@@ -846,8 +851,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <section class="curved-cta">
   <svg class="curved-top" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,80 C360,0 1080,0 1440,80 Z" fill="var(--navy)"/></svg>
   <div class="curved-inner">
-    <h2>Ready for the cleanest windows in West Hartford?</h2>
-    <p>Spotless results, honest pricing, and a local crew your neighbors already trust. Get your free quote today.</p>
+    <h2>Old panes or new, get your West Hartford price</h2>
+    <p>Tell the quote builder about your panes and storms, or call and describe the house.</p>
     <div class="curved-btns">
       <a href="quote.html" class="btn-curved primary">Get Instant Quote →</a>
       <a href="tel:+18609663149" class="btn-curved ghost">Call (860) 966-3149</a>
