@@ -541,6 +541,18 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .mobile-menu a { font-size:1.2rem; font-weight:600; color:#16284A; }
     .mobile-menu-close { align-self:flex-end; background:#f1f5f9; width:40px; height:40px; flex:0 0 40px; border-radius:50%; font-size:1.4rem; color:#16284A; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; }
   </style>
+<style id="cv-wait-css">@media screen{html.cv-wait .svc-tile-bg:not(.cv-near),html.cv-wait .sched-cta:not(.cv-near){background-image:none!important}html.cv-wait .svc-tile-bg:not(.cv-near){background-color:#16284A}}</style>
+<script id="cv-wait-js">
+/* Tile and banner pictures wait until the first picture is in, then all start. One that is already near the screen starts right away. Without JavaScript nothing waits. */
+(function(){var r=document.documentElement;if(!('IntersectionObserver' in window))return;r.classList.add('cv-wait');
+function all(){r.classList.remove('cv-wait')}
+function watch(m){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('cv-near');o.unobserve(e.target)}})},{rootMargin:m+'px 0px'});
+document.querySelectorAll('.svc-tile-bg:not(.cv-near),.sched-cta:not(.cv-near)').forEach(function(x){o.observe(x)})}
+addEventListener('beforeprint',all);
+document.addEventListener('DOMContentLoaded',function(){try{watch(300);
+var i=document.querySelector('.bh-img'),f=all;
+if(!i||i.complete)f();else{i.addEventListener('load',f);i.addEventListener('error',f)}}catch(e){all()}})})();
+</script>
 </head>
 <style id="cv-navfix">.nav-links{gap:26px !important}.nav-links > a,.nav-dd > a,.nav-call{white-space:nowrap}@media (max-width:1180px){.nav-links{gap:18px !important}.nav-links > a,.nav-dd > a{font-size:14px !important}}</style>
 <style>@media (max-width:360px){.nav-inner .nav-logo{gap:8px}.nav-inner .nav-logo-badge{width:46px;height:46px}.nav-inner .nav-logo-text{font-size:19px}.nav-inner .nav-logo-sub{letter-spacing:.18em;gap:5px}}</style>

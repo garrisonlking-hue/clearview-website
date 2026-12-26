@@ -42,3 +42,8 @@ header.svc-hero.v2 .btn:focus-visible,.v2-btn:focus-visible{outline:3px solid #F
   .v2-trust-tile p{display:none}
   .v2-trust-tile h3{font-size:15px;margin:0}
 }
+/* phones held upright: a smaller file of the same picture. Both files are the part of the picture a phone shows (sides trimmed around the 60% point the header uses), so the crop on screen stays the same. Wider screens keep the full file. */
+@media (max-width:450px){
+  header.svc-hero.v2[style*="hero-1600.webp"]{--v2-img:url('/hero-760.webp')!important}
+  header.svc-hero.v2[style*="cv-hero-exterior.webp"]{--v2-img:url('/cv-hero-exterior-760.webp')!important}
+}
