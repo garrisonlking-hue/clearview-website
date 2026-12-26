@@ -350,6 +350,14 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .mobile-menu-close { align-self:flex-end; background:var(--gray-100); width:40px; height:40px; border-radius:50%; font-size:1.4rem; color:var(--navy); display:flex; align-items:center; justify-content:center; }
   </style>
 <style>.cv-copy p{margin:0 0 1rem}.cv-copy ul{margin-bottom:1rem}</style>
+<style>
+.job-pair{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin:0 0 1.8rem}
+.job-pair figure{margin:0}
+.job-pair img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.job-pair .side img{aspect-ratio:3/4}
+.job-pair figcaption{font-size:.92rem;line-height:1.5;color:var(--gray-600);margin-top:8px}
+@media(max-width:600px){.job-pair{grid-template-columns:minmax(0,1fr)}.job-pair .side img{aspect-ratio:4/3;object-position:50% 33%}}
+</style>
 <link rel="stylesheet" href="/cv-site.css">
 <link rel="stylesheet" href="/cv-v2.css">
 </head>
@@ -469,13 +477,18 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <div class="section-inner cv-copy" style="max-width:860px;">
     <div class="eyebrow">Manchester, Connecticut</div>
     <h2 class="section-title">Commercial Window Cleaning in Manchester</h2>
+        <p>In December 2026 we cleaned the exterior windows of a two-story brick education center here in Manchester.</p>
+        <div class="job-pair">
+          <figure><picture><source srcset="com-manchester-4.webp" type="image/webp"><img src="com-manchester-4.jpg" width="1000" height="667" alt="Front of a two-story brick education center in Manchester, CT, with dark awnings over wide banks of windows"></picture><figcaption>The front, in Manchester, December 2026. The job included the window banks under the awnings.</figcaption></figure>
+          <figure class="side"><picture><source srcset="com-manchester-2.webp" type="image/webp"><img src="com-manchester-2.jpg" width="750" height="1000" loading="lazy" alt="Side wall of the same brick building in Manchester, CT, with tall windows on two floors"></picture><figcaption>A side wall of the same building in Manchester.</figcaption></figure>
+        </div>
     
         <p>Manchester's commercial district splits between two very different areas: the big box retail and office corridor around Buckland, and the smaller scale storefronts along a revitalized Main Street downtown. Both depend on clean glass, just in different ways. Buckland's retail centers and office buildings sit on busy roads where storefront glass is seen from a car at speed, while Main Street's storefronts are seen up close by people walking by.</p>
         <p>We clean exterior and interior glass for retail centers, office buildings, and storefronts across both areas, along with medical offices scattered throughout town. Buckland properties often have larger glass frontages and higher ceilings, which is where our purified water fed pole system does the most work, reaching upper level glass safely from the ground without lifts taking up customer parking.</p>
         <p>Main Street storefronts tend to be smaller jobs but no less visible, since a dirty window on a walkable commercial street is noticed by every person who passes it. We schedule those visits early morning or evening so cleaning never overlaps with store hours or customer traffic.</p>
         <p>The Buckland corridor along I-84 sees a steady mix of national retailers, office buildings, and restaurants, many with large expanses of glass built specifically to be visible from the road. That visibility is an asset when the glass is clean and a liability when it is not, since a dull or streaked storefront is just as noticeable from a car as a bright one. Properties here tend to do well on a quarterly exterior schedule, since road grime and exhaust buildup along a highway corridor accumulate faster than in a quieter setting.</p>
         <p>Downtown Manchester has put real effort into revitalizing Main Street, with new restaurants, offices, and storefronts moving into a corridor that depends on foot traffic and curb appeal. Property owners investing in that kind of storefront presentation generally want their windows to match the effort put into the rest of the space. We use the same early morning or evening scheduling for Main Street storefronts, so cleaning supports the storefront rather than interrupting it during business hours.</p>
-        <p>Whether you manage a retail center in Buckland or a storefront on Main Street, you want a vendor who shows up when they say they will and answers the phone when you call. We are owner operated, so you are always dealing directly with the person responsible for the work, not a regional call center. Every visit comes with a 48 hour re clean guarantee, and because we clean with a purified water fed system, there is no chemical residue left on storefront glass or sidewalks.</p>
+        <p>Whether you manage a retail center in Buckland or a storefront on Main Street, you want a vendor who shows up when they say they will and answers the phone when you call. We are a locally owned company based in Columbia, CT, and you can call or text us at <a href="tel:+18609663149" style="font-weight:600;text-decoration:underline;white-space:nowrap;">(860) 966-3149</a>. Every visit comes with a 48 hour re clean guarantee, and because we clean with a purified water fed system, there is no chemical residue left on storefront glass or sidewalks.</p>
         <p>A retail center in Buckland with heavy road exposure often does best on Signature Glass, given the quarterly exterior visits and hard water treatment. A smaller Main Street storefront might only need Essentials or an occasional one time cleaning. We will talk through which program fits your property during the free site walk.</p>
         <p>If your Manchester property spans both a retail front and office space above it, we can scope the whole building in one visit rather than treating the storefront and the upper floors as separate jobs, which keeps both scheduling and invoicing simpler on your end.</p>
         <p>Areas we cover in Manchester include:</p>
@@ -700,7 +713,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div>$1M Insured · Hiscox · Connecticut</div>
     </div>
   </div>
-<p class="cv-updated">Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
+<p class="cv-updated">Last updated <time datetime="2026-12-26">December 26, 2026</time></p>
 </footer>
 
 <!-- ================= STICKY MOBILE CTA ================= -->
