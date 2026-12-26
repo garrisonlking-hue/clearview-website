@@ -9,6 +9,20 @@
   /* The quote buttons call openModal(), which only the home page and the lights page define. Everywhere else, go to the quote page. */
   if (typeof window.openModal !== 'function') window.openModal = function () { window.location.href = 'quote.html'; };
 
+  /* Footer: a quote button under the phone number. Commercial pages go to their own form (#quote-form). None on the lights pages or without the contact column. */
+  (function () {
+    var tel = d.querySelector('footer .footer-list a[href^="tel:"]');
+    if (!tel || /\/(evergreen-lights|lights-quote|quote|404)(\.html)?\/?$/.test(location.pathname)) return;
+    if (tel.closest('footer').querySelector('.cv-foot-quote, a[href*="quote"]')) return;
+    var css = el('style');
+    css.textContent = 'html body footer .footer-list a.cv-foot-quote { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; box-sizing: border-box; min-height: 44px; margin: 4px 0 6px; padding: 10px 20px; border-radius: 12px; background: #C9473A; color: #fff; font: 700 15px/1.2 Inter, system-ui, sans-serif; text-align: center; text-decoration: none; transition: background-color .16s; }' +
+      'html body footer .footer-list a.cv-foot-quote:hover, html body footer .footer-list a.cv-foot-quote:active { background: #B53D31; color: #fff; }';
+    d.head.appendChild(css);
+    var quote = el('a', 'cv-foot-quote', 'Get a free quote');
+    quote.href = d.getElementById('quote-form') ? '#quote-form' : '/quote.html';
+    tel.insertAdjacentElement('afterend', quote);
+  })();
+
   /* Skip to content */
   if (!d.querySelector('.skip-link')) {
     var main = d.querySelector('main, header.svc-hero, header.about-hero, header:not(.nav), .hero-content, section, h1');
