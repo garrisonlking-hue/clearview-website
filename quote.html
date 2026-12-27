@@ -223,6 +223,61 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   .err{color:var(--red);font-size:.9rem;margin-top:.6rem;text-align:center}
   .price-pill{display:inline-block;background:var(--navy);color:#fff;font-weight:700;padding:.5rem 1.1rem;border-radius:30px;margin-top:1rem}
 </style>
+<style id="cv-w16">
+/* W16: phone-first quote flow (Garrison 12/7). Visual only; quote logic untouched. */
+.qb-trust{max-width:1180px;margin:1rem auto 0;padding:0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.85rem;font-weight:600;color:var(--gray-500)}
+.qb-trust span{display:inline-flex;align-items:center;gap:.35rem}
+.qb-trust svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qb-trust a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.qb-trust .qb-star{color:#F4B400;font-size:1rem;line-height:1}
+.opt:focus-visible,.plan:focus-visible,.slot:focus-visible,.cal-day:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:680px){
+  .qb-progress{margin-top:.75rem}
+  body{padding-bottom:110px}
+  .qb-layout{margin-top:.9rem;padding:0 .75rem}
+  .qb-card{padding:1.25rem 1.1rem;border-radius:20px}
+  .qb-step-eyebrow{font-size:.66rem}
+  .qb-h{font-size:1.65rem;margin:.3rem 0 .25rem}
+  .qb-sub{font-size:.95rem;margin-bottom:1.1rem}
+  /* answers as compact rows: more choices on one screen, big thumb targets */
+  .opt-grid{gap:10px}
+  .opt{display:flex;align-items:center;gap:.85rem;text-align:left;padding:.85rem 1rem;min-height:64px;border-radius:14px}
+  .opt:hover{transform:none}
+  .opt .ic{width:40px;height:40px;margin:0;flex-shrink:0;font-size:1.2rem}
+  .opt .t{font-size:1rem}
+  .opt .d{font-size:.8rem;margin-top:1px}
+  .opt.multi.sel::after{top:50%;transform:translateY(-50%)}
+  /* plans: tighter cards */
+  .plan-grid{gap:18px}
+  .plan{padding:1.1rem 1rem}
+  .plan h3{font-size:1.25rem}
+  .plan .freq{min-height:0;margin-bottom:.5rem}
+  .plan .price{font-size:1.7rem}
+  .plan-perks{margin:.6rem 0 .5rem}
+  .plan-perks li{padding:.2rem 0;font-size:.82rem}
+  .addon{padding:.9rem 1rem}
+  .fld{margin-bottom:.85rem}
+  .fld input,.fld textarea{font-size:16px;padding:.8rem .9rem}
+  .qb-trust{padding:0 1rem;margin:1rem auto 0;font-size:.8rem}
+}
+</style>
+<style id="cv-w24">
+/* W24 (CEO loop lens E, 12/8): tablets get the same fixed Continue bar phones have, so Continue/Submit is always on screen. Visual only; quote logic untouched. */
+@media(min-width:601px) and (max-width:1024px){
+  .qb-nav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:.75rem 1.5rem calc(.75rem + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 20px rgba(22,40,74,.10);z-index:60;max-width:none}
+  .btn-next{min-width:260px;justify-content:center}
+}
+@media(min-width:681px) and (max-width:1024px){ body{padding-bottom:100px} }
+</style>
+<style id="cv-w164">
+/* W164: hold the form's space until step 1 is drawn, so the page doesn't jump. Stops applying the moment the card has content. */
+.qb-card:empty{min-height:346px}
+@media(max-width:1100px){ .qb-card:empty{min-height:406px} }
+@media(max-width:1000px){ .qb-card:empty{min-height:340px} }
+@media(max-width:680px){ .qb-card:empty{min-height:361px} }
+@media(max-width:430px){ .qb-card:empty{min-height:390px} }
+@media(max-width:400px){ .qb-card:empty{min-height:409px} }
+</style>
 </head>
 <body>
 
@@ -779,52 +834,6 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 
   renderStep();
 </script>
-<style id="cv-w16">
-/* W16: phone-first quote flow (Garrison 12/7). Visual only; quote logic untouched. */
-.qb-trust{max-width:1180px;margin:1rem auto 0;padding:0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.85rem;font-weight:600;color:var(--gray-500)}
-.qb-trust span{display:inline-flex;align-items:center;gap:.35rem}
-.qb-trust svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.qb-trust a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
-.qb-trust .qb-star{color:#F4B400;font-size:1rem;line-height:1}
-.opt:focus-visible,.plan:focus-visible,.slot:focus-visible,.cal-day:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media(max-width:680px){
-  .qb-progress{margin-top:.75rem}
-  body{padding-bottom:110px}
-  .qb-layout{margin-top:.9rem;padding:0 .75rem}
-  .qb-card{padding:1.25rem 1.1rem;border-radius:20px}
-  .qb-step-eyebrow{font-size:.66rem}
-  .qb-h{font-size:1.65rem;margin:.3rem 0 .25rem}
-  .qb-sub{font-size:.95rem;margin-bottom:1.1rem}
-  /* answers as compact rows: more choices on one screen, big thumb targets */
-  .opt-grid{gap:10px}
-  .opt{display:flex;align-items:center;gap:.85rem;text-align:left;padding:.85rem 1rem;min-height:64px;border-radius:14px}
-  .opt:hover{transform:none}
-  .opt .ic{width:40px;height:40px;margin:0;flex-shrink:0;font-size:1.2rem}
-  .opt .t{font-size:1rem}
-  .opt .d{font-size:.8rem;margin-top:1px}
-  .opt.multi.sel::after{top:50%;transform:translateY(-50%)}
-  /* plans: tighter cards */
-  .plan-grid{gap:18px}
-  .plan{padding:1.1rem 1rem}
-  .plan h3{font-size:1.25rem}
-  .plan .freq{min-height:0;margin-bottom:.5rem}
-  .plan .price{font-size:1.7rem}
-  .plan-perks{margin:.6rem 0 .5rem}
-  .plan-perks li{padding:.2rem 0;font-size:.82rem}
-  .addon{padding:.9rem 1rem}
-  .fld{margin-bottom:.85rem}
-  .fld input,.fld textarea{font-size:16px;padding:.8rem .9rem}
-  .qb-trust{padding:0 1rem;margin:1rem auto 0;font-size:.8rem}
-}
-</style>
-<style id="cv-w24">
-/* W24 (CEO loop lens E, 12/8): tablets get the same fixed Continue bar phones have, so Continue/Submit is always on screen. Visual only; quote logic untouched. */
-@media(min-width:601px) and (max-width:1024px){
-  .qb-nav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:.75rem 1.5rem calc(.75rem + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 20px rgba(22,40,74,.10);z-index:60;max-width:none}
-  .btn-next{min-width:260px;justify-content:center}
-}
-@media(min-width:681px) and (max-width:1024px){ body{padding-bottom:100px} }
-</style>
 <script id="cv-w18">
 /* W18: re-read contact fields after browser/iOS autofill (which may not fire input events), so the button never stays grey. */
 (function(){
