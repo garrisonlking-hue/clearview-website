@@ -238,6 +238,10 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .svc-hero .eyebrow { color: var(--blue); background: rgba(246,242,234,0.1); position:relative; z-index:1; }
     .svc-hero h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.1rem,5.5vw,3.4rem); margin:.4rem 0 1rem; position:relative; z-index:1; line-height:1.12; }
     .svc-hero p { opacity:.88; max-width:640px; margin:0 auto 2rem; font-size:1.08rem; position:relative; z-index:1; }
+    /* the answer sits in this page's top block, so it starts higher */
+    html body header.svc-hero.v2.v2-plain { padding-top:56px !important; }
+    html body header.svc-hero.v2.v2-plain p + p { margin-top:-14px !important; }
+    @media (max-width:768px) { html body header.svc-hero.v2.v2-plain { padding-top:28px !important; } html body header.svc-hero.v2.v2-plain p + p { margin-top:-18px !important; } }
     .svc-hero-ctas { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
 
     /* TRUST STRIP */
@@ -472,7 +476,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <header class="svc-hero v2 v2-plain"><div class="v2-inner">
   <div class="eyebrow">Commercial Window Cleaning</div>
   <h1>How Much Does Commercial Window Cleaning Cost in Connecticut?</h1>
-  <p>Typical price ranges, what actually drives a quote, and how to keep your cost per visit down.</p>
+  <p>Typical U.S. ranges from industry pricing guides, not our price list: roughly <strong>$6 to $20 per window</strong> for storefront and low rise buildings, and <strong>$15 to $40 per window</strong> when glass needs special access. Height, access and glass condition move the price. A small storefront with about a dozen windows often runs somewhere around $100 to $200 a visit.</p>
+  <p>A free site walk gets you a written quote within 48 hours.</p>
   <div class="svc-hero-ctas">
     <a href="#quote-form" class="btn btn-primary btn-lg">Book a Free Site Walk</a>
     <a href="tel:+18609663149" class="btn btn-outline-light btn-lg">Call (860) 966-3149</a>
@@ -485,21 +490,12 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="eyebrow">Pricing Guide</div>
     <h2 class="section-title">What Commercial Window Cleaning Costs</h2>
     
-        <p>Facilities managers ask us this before almost anything else, so here is a straight answer. Nobody can price a building without seeing it, but there are typical ranges, and knowing what moves the number up or down helps you compare quotes and budget for the year.</p>
-        <p><strong>Typical U.S. ranges.</strong> Industry pricing guides put commercial window cleaning at roughly <strong>$6 to $20 per window</strong> for storefront and low rise buildings, and <strong>$15 to $40 per window</strong> when glass needs special access. Crews that bill hourly usually land around <strong>$45 to $75 per cleaner hour</strong>. A small storefront with about a dozen windows often runs somewhere around $100 to $200 a visit. Connecticut tends to sit toward the middle or upper end of national ranges because of labor and insurance costs.</p>
+        <p><strong>Typical U.S. ranges.</strong> The per window ranges at the top of this page and the hourly rate here come from industry pricing guides. Crews that bill hourly usually land around <strong>$45 to $75 per cleaner hour</strong>. Connecticut tends to sit toward the middle or upper end of national ranges because of labor and insurance costs.</p>
         <p><strong>What raises the price.</strong> Height and access are the biggest factors. Glass above the second floor, glass behind landscaping or over a sloped roof, and anything needing a lift costs more. Interior glass adds time. Heavy hard water spotting from sprinklers, construction residue, paint or stickers, and salt film near the shoreline all add work. So do tight time windows, like cleaning only before 7am.</p>
         <p><strong>What lowers it.</strong> A recurring schedule is the easiest way to bring your per visit cost down. Industry guides commonly show 10 to 20 percent off for recurring service compared with a one time cleaning, because maintained glass is faster to clean and visits can be routed efficiently. Exterior only visits between full inside and outside cleanings also stretch the budget. Water fed pole systems, which we use, reach upper floors from the ground and often remove the need to rent a lift.</p>
         <p><strong>How often to schedule.</strong> Most offices and medical buildings do well twice a year. High traffic storefronts, dealership showrooms, bank branches and highway-side retail usually look best quarterly or more. Buildings near the water need more frequent visits because salt film builds up faster and can etch the glass if it sits.</p>
         <p><strong>How we price.</strong> Every building is different, so we do not publish a commercial price list. We walk the property with you for free, count the glass, look at height and access, and send a written quote within 48 hours. Most buildings end up on one of our three programs: Essentials (exterior twice a year), Executive (inside and out twice a year with a photo report), or Signature Glass (quarterly exterior plus interior and hard water treatment). If you want a ballpark for a home instead, our <a href="quote.html">online quote builder</a> shows an estimated price, and we confirm it at a free walkthrough.</p>
         <p>Sources for the ranges above: <a href="https://www.housecallpro.com/resources/how-to-price-window-cleaning-guide/" target="_blank" rel="noopener">Housecall Pro window cleaning pricing guide</a> and <a href="https://gorilladesk.com/learn/window-cleaning-pricing-guide-to-price-cleaning-jobs/" target="_blank" rel="noopener">GorillaDesk window cleaning pricing guide</a>. Actual quotes depend on your building.</p>
-        <p>What goes into every quote:</p>
-        <ul style="color:var(--gray-500);line-height:1.9;margin:0 0 1.2rem 1.3rem;">
-          <li>Number of windows and panes</li>
-          <li>Height, access and whether a lift is needed</li>
-          <li>Interior, exterior or both</li>
-          <li>Glass condition: hard water, construction residue, salt film</li>
-          <li>How often you schedule</li>
-        </ul>
         <p>The fastest way to a real number is a free site walk. Call (860) 966-3149 or book below and you will have a written quote within 48 hours.</p>
         
   </div>
@@ -898,7 +894,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div>$1M Insured · Hiscox · Connecticut</div>
     </div>
   </div>
-<p class="cv-updated">Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
+<p class="cv-updated">Last updated <time datetime="2026-12-26">December 26, 2026</time></p>
 </footer>
 
 <!-- ================= STICKY MOBILE CTA ================= -->
