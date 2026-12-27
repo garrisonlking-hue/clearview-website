@@ -113,18 +113,10 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     },
     {
       "@type": "Question",
-      "name": "Can you work after hours or on weekends?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We schedule around your business, not the other way around. Early mornings, evenings and weekends are all available so cleaning never interrupts customers, staff or patients."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Do you serve Norwich and the surrounding towns?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We serve downtown Norwich, Route 82, the I-395 business areas and the rest of town, along with New London, Mansfield and the rest of eastern Connecticut. If you are not sure we cover your building's location, just call and ask."
+        "text": "Yes. We can come to downtown Norwich, Route 82, the I-395 business areas and the rest of town, along with New London, Mansfield and the rest of eastern Connecticut. If you are not sure we cover your building's location, just call and ask."
       }
     },
     {
@@ -132,7 +124,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       "name": "Will you damage our landscaping or need a lift?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Everything is done from the ground with purified water fed poles, so there are no lifts, no ladders propped against the building, and no equipment trampling your landscaping or taking up parking spaces."
+        "text": "No. The outside glass is cleaned from the ground with purified water fed poles, up to about four stories. That means no lift parked on a downtown street and no equipment trampling your landscaping."
       }
     }
   ]
@@ -350,6 +342,15 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .mobile-menu-close { align-self:flex-end; background:var(--gray-100); width:40px; height:40px; border-radius:50%; font-size:1.4rem; color:var(--navy); display:flex; align-items:center; justify-content:center; }
   </style>
 <style>.cv-copy p{margin:0 0 1rem}.cv-copy ul{margin-bottom:1rem}</style>
+<style>
+.job-one{display:grid;grid-template-columns:3fr 2fr;gap:22px;align-items:center;margin:1.6rem 0 1.8rem}
+.job-one figure{margin:0}
+.job-one img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.job-one figcaption{font-size:.92rem;line-height:1.5;color:var(--gray-600);margin-top:8px}
+.job-one h3{margin:0 0 .6rem;color:var(--navy)}
+.job-one p:last-child{margin-bottom:0}
+@media(max-width:700px){.job-one{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
 <link rel="stylesheet" href="/cv-site.css">
 <link rel="stylesheet" href="/cv-v2.css">
 </head>
@@ -471,11 +472,19 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <h2 class="section-title">Commercial Window Cleaning in Norwich</h2>
     
         <p>Norwich has two kinds of commercial glass. Downtown, along the rivers and up the hills toward Chelsea Parade, there are 19th century brick and stone buildings housing offices, banks and city services, with tall original windows on several floors. Out along West Main Street, Route 82 and the I-395 exits there are modern retail plazas, medical offices and business park buildings with big panes built to be seen from the road.</p>
-        <p>Downtown buildings are the hard ones for most crews. Upper floor windows on steep streets are tough to reach with ladders and lifts are often impractical. Our purified water fed pole system reaches up to about four stories from the sidewalk, which suits most of downtown without blocking the street.</p>
-        <p>Medical buildings and offices around the hospital and along Route 82 tend to want interior and exterior glass on a set schedule with a paper trail. Our Executive program covers both sides twice a year and sends a photo condition report after every visit, which makes it easy for a facilities manager to show the work was done.</p>
-        <p>Retail plazas near the highway see road film build up faster, so their storefronts usually look best on a quarterly exterior plan. We schedule those visits before opening or after close so cleaning never overlaps with customers.</p>
+        <div class="job-one">
+          <figure><picture><source srcset="com-manchester-1.webp" type="image/webp"><img src="com-manchester-1.jpg" width="750" height="1000" loading="lazy" alt="Corner view of a two-story brick education center in Manchester, CT, with dark awnings over wide banks of windows" style="object-position:50% 35%"></picture><figcaption>Brick education center in Manchester, CT, December 2026.</figcaption></figure>
+          <div>
+            <h3>A finished job, in Manchester, CT</h3>
+            <p>The job, in December 2026: the exterior windows of a two-story brick education center in Manchester, including the window banks under the awnings.</p>
+            <p>This building is in Manchester, not Norwich. <a href="commercial.html" style="font-weight:600;text-decoration:underline;">See more photos of it</a>.</p>
+          </div>
+        </div>
+        <p>The downtown buildings take the most planning, with steep streets and tall windows on several floors. Our purified water fed pole system reaches about four stories from the ground. On the site walk we can check which rows it reaches on your building and where we would stand to do it.</p>
+        <p>For a medical building near the hospital or an office along Route 82, we would suggest having the inside and outside glass done on one schedule. Our Executive program covers both sides twice a year and sends a photo condition report after every visit, which makes it easy for a facilities manager to show the work was done.</p>
+        <p>Road film builds up faster on glass near the highway, so for a retail plaza by the I-395 exits we would suggest a quarterly exterior plan. Give us the opening and closing times when we walk the plaza, and we can plan the visits with them in mind.</p>
         <p>Norwich is about 35 minutes from our base in Columbia, mostly down Route 87, so we can keep a reliable schedule and get back quickly under our 48 hour re-clean guarantee.</p>
-        <p>Areas we cover in Norwich include:</p>
+        <p>In Norwich we can quote:</p>
         <ul style="color:var(--gray-500);line-height:1.9;margin:0 0 1.2rem 1.3rem;">
           <li>Downtown offices, banks and historic buildings</li>
           <li>West Main Street and Route 82 retail</li>
@@ -488,7 +497,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 </section>
 
 <!-- ================= TRUST STRIP ================= -->
-<section class="trust-strip" aria-label="Why property managers choose Clear View">
+<section class="trust-strip" aria-label="Clear View at a glance">
   <div class="trust-grid">
     <div class="trust-item">
       <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 6v6c0 5.25 3.75 9.75 9 11 5.25-1.25 9-5.75 9-11V6l-9-4z"/></svg></span>
@@ -521,9 +530,9 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <section class="section" style="background:#fff;">
   <div class="section-inner">
     <div class="section-head center">
-      <div class="eyebrow">Who We Work With</div>
-      <h2 class="section-title">Buildings We Clean</h2>
-      <p class="section-lede">From a single storefront to a multi-building office park, we scope every property the same way: a free walk-through, a written quote, and a crew that shows up when we say we will.</p>
+      <div class="eyebrow">Building Types</div>
+      <h2 class="section-title">Buildings We Can Clean</h2>
+      <p class="section-lede">Whether it is one storefront on Route 82 or a brick office building downtown, we start with a free walk-through and a written quote.</p>
     </div>
     <div class="bld-grid">
       <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2h11v20H4zm13 4h7v16h-7zM6 5h2v2H6zm4 0h2v2h-2zM6 9h2v2H6zm4 0h2v2h-2zM6 13h2v2H6zm4 0h2v2h-2zM19 11h2v2h-2zm0 4h2v2h-2z"/></svg></span><h3>Office Buildings &amp; Office Parks</h3></div>
@@ -556,7 +565,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="section-head center">
       <div class="eyebrow">Questions</div>
       <h2 class="section-title">Frequently Asked Questions</h2>
-      <p class="section-lede" style="margin-inline:auto;text-align:center;">Common questions from businesses and property managers.</p>
+      <p class="section-lede" style="margin-inline:auto;text-align:center;">Common questions for businesses and property managers.</p>
     </div>
     <div class="svc-faq">
       <div class="faq-item">
@@ -569,11 +578,11 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>Do you serve Norwich and the surrounding towns?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We serve downtown Norwich, Route 82, the I-395 business areas and the rest of town, along with New London, Mansfield and the rest of eastern Connecticut. If you are not sure we cover your building's location, just call and ask.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. We can come to downtown Norwich, Route 82, the I-395 business areas and the rest of town, along with New London, Mansfield and the rest of eastern Connecticut. If you are not sure we cover your building's location, just call and ask.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Will you damage our landscaping or need a lift?</button>
-        <div class="faq-a"><div class="faq-a-inner">No. Everything is done from the ground with purified water fed poles, so there are no lifts, no ladders propped against the building, and no equipment trampling your landscaping or taking up parking spaces.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">No. The outside glass is cleaned from the ground with purified water fed poles, up to about four stories. That means no lift parked on a downtown street and no equipment trampling your landscaping.</div></div>
       </div>
     </div>
   </div>
@@ -697,7 +706,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div>$1M Insured · Hiscox · Connecticut</div>
     </div>
   </div>
-<p class="cv-updated">Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
+<p class="cv-updated">Last updated <time datetime="2026-12-27">December 27, 2026</time></p>
 </footer>
 
 <!-- ================= STICKY MOBILE CTA ================= -->

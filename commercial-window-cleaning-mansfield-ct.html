@@ -113,18 +113,10 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     },
     {
       "@type": "Question",
-      "name": "Can you work after hours or on weekends?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We schedule around your business, not the other way around. Early mornings, evenings and weekends are all available so cleaning never interrupts customers, staff or patients."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Do you serve Mansfield and the surrounding towns?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We serve Storrs, Storrs Center, the Route 195 corridor and the rest of Mansfield, along with Vernon, Manchester, Norwich and the Hartford area. If you are not sure we cover your building's location, just call and ask."
+        "text": "Yes. We can come to Storrs, Storrs Center, the Route 195 corridor and the rest of Mansfield, along with Vernon, Manchester, Norwich and the Hartford area. If you are not sure we cover your building's location, just call and ask."
       }
     },
     {
@@ -132,7 +124,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       "name": "Will you damage our landscaping or need a lift?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Everything is done from the ground with purified water fed poles, so there are no lifts, no ladders propped against the building, and no equipment trampling your landscaping or taking up parking spaces."
+        "text": "No. Purified water fed poles clean the outside glass from the ground, up to about four stories, so no lift comes on site and no equipment tramples your landscaping or takes up parking spaces."
       }
     }
   ]
@@ -350,6 +342,15 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .mobile-menu-close { align-self:flex-end; background:var(--gray-100); width:40px; height:40px; border-radius:50%; font-size:1.4rem; color:var(--navy); display:flex; align-items:center; justify-content:center; }
   </style>
 <style>.cv-copy p{margin:0 0 1rem}.cv-copy ul{margin-bottom:1rem}</style>
+<style>
+.job-one{display:grid;grid-template-columns:3fr 2fr;gap:22px;align-items:center;margin:1.6rem 0 1.8rem}
+.job-one figure{margin:0}
+.job-one img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.job-one figcaption{font-size:.92rem;line-height:1.5;color:var(--gray-600);margin-top:8px}
+.job-one h3{margin:0 0 .6rem;color:var(--navy)}
+.job-one p:last-child{margin-bottom:0}
+@media(max-width:700px){.job-one{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
 <link rel="stylesheet" href="/cv-site.css">
 <link rel="stylesheet" href="/cv-v2.css">
 </head>
@@ -471,11 +472,19 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <h2 class="section-title">Commercial Window Cleaning in Mansfield</h2>
     
         <p>Commercial property in Mansfield revolves around UConn. Storrs Center put a walkable downtown of shops, restaurants and apartments with street level glass right across from campus, and the Route 195 corridor carries offices, medical practices, banks and student housing between Storrs and the Willimantic line.</p>
-        <p>Storefronts in Storrs Center are seen up close by thousands of students, faculty and visitors every week, so smudged or spotted glass gets noticed. We clean those storefronts early in the morning before doors open, inside and out, and work around the academic calendar so heavy cleanings land before move in, parents weekend and commencement, when the town is at its busiest.</p>
-        <p>Apartment and mixed use buildings are where our purified water fed pole system earns its keep. It reaches upper floor glass and lobby windows from the ground, without lifts in the parking lot or ladders against the building while residents come and go. Pure water dries spot free, so there is no soap residue on the glass or on the sidewalk below.</p>
-        <p>Offices and medical practices along Route 195 usually do well on our Essentials or Executive program, two visits a year with a photo report after each one. Property managers with several buildings can put them all on one account with one point of contact.</p>
+        <div class="job-one">
+          <figure><picture><source srcset="com-manchester-5.webp" type="image/webp"><img src="com-manchester-5.jpg" width="1000" height="750" loading="lazy" alt="Front of a two-story brick education center in Manchester, CT, with a central entrance, a ramp and awnings over the windows"></picture><figcaption>Brick education center in Manchester, CT, cleaned in December 2026. Outside windows only.</figcaption></figure>
+          <div>
+            <h3>An education building we cleaned in Manchester, CT</h3>
+            <p>This two-story brick education center is in Manchester, not Mansfield. In December 2026 we cleaned its exterior windows, including the window banks under the awnings.</p>
+            <p><a href="commercial.html" style="font-weight:600;text-decoration:underline;">See the other photos of this building</a>.</p>
+          </div>
+        </div>
+        <p>Students, faculty and visitors walk right past the storefronts in Storrs Center, so smudged or spotted glass gets noticed. We can clean your storefront inside and out. Tell us when you open and which campus dates matter to you, such as move in, parents weekend or commencement, and we can plan a cleaning ahead of them.</p>
+        <p>For an apartment or mixed use building, our purified water fed poles can reach upper floor glass from the ground, up to about four stories, so there is no lift in the parking lot while residents come and go. Pure water dries spot free, so there is no soap residue on the glass or on the sidewalk below.</p>
+        <p>For an office or medical practice along Route 195 we would suggest one of our two visit a year programs. Essentials is the outside glass, and Executive adds the inside glass and a photo condition report. Property managers with several buildings can put them all on one account with one point of contact.</p>
         <p>Mansfield is about 20 minutes from our base in Columbia, which makes it one of the easiest towns for us to schedule and to come back to if anything needs a touch up under our 48 hour re-clean guarantee.</p>
-        <p>Areas we cover in Mansfield include:</p>
+        <p>In Mansfield we can quote:</p>
         <ul style="color:var(--gray-500);line-height:1.9;margin:0 0 1.2rem 1.3rem;">
           <li>Storrs Center storefronts and mixed use buildings</li>
           <li>Route 195 offices, banks and medical practices</li>
@@ -488,7 +497,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 </section>
 
 <!-- ================= TRUST STRIP ================= -->
-<section class="trust-strip" aria-label="Why property managers choose Clear View">
+<section class="trust-strip" aria-label="Clear View at a glance">
   <div class="trust-grid">
     <div class="trust-item">
       <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 6v6c0 5.25 3.75 9.75 9 11 5.25-1.25 9-5.75 9-11V6l-9-4z"/></svg></span>
@@ -521,9 +530,9 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <section class="section" style="background:#fff;">
   <div class="section-inner">
     <div class="section-head center">
-      <div class="eyebrow">Who We Work With</div>
-      <h2 class="section-title">Buildings We Clean</h2>
-      <p class="section-lede">From a single storefront to a multi-building office park, we scope every property the same way: a free walk-through, a written quote, and a crew that shows up when we say we will.</p>
+      <div class="eyebrow">Building Types</div>
+      <h2 class="section-title">Buildings We Can Clean</h2>
+      <p class="section-lede">For a Storrs Center storefront, a Route 195 office or an apartment building, the first step is a free walk-through and then a written quote.</p>
     </div>
     <div class="bld-grid">
       <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2h11v20H4zm13 4h7v16h-7zM6 5h2v2H6zm4 0h2v2h-2zM6 9h2v2H6zm4 0h2v2h-2zM6 13h2v2H6zm4 0h2v2h-2zM19 11h2v2h-2zm0 4h2v2h-2z"/></svg></span><h3>Office Buildings &amp; Office Parks</h3></div>
@@ -556,7 +565,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="section-head center">
       <div class="eyebrow">Questions</div>
       <h2 class="section-title">Frequently Asked Questions</h2>
-      <p class="section-lede" style="margin-inline:auto;text-align:center;">Common questions from businesses and property managers.</p>
+      <p class="section-lede" style="margin-inline:auto;text-align:center;">Common questions for businesses and property managers.</p>
     </div>
     <div class="svc-faq">
       <div class="faq-item">
@@ -569,11 +578,11 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>Do you serve Mansfield and the surrounding towns?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We serve Storrs, Storrs Center, the Route 195 corridor and the rest of Mansfield, along with Vernon, Manchester, Norwich and the Hartford area. If you are not sure we cover your building's location, just call and ask.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. We can come to Storrs, Storrs Center, the Route 195 corridor and the rest of Mansfield, along with Vernon, Manchester, Norwich and the Hartford area. If you are not sure we cover your building's location, just call and ask.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Will you damage our landscaping or need a lift?</button>
-        <div class="faq-a"><div class="faq-a-inner">No. Everything is done from the ground with purified water fed poles, so there are no lifts, no ladders propped against the building, and no equipment trampling your landscaping or taking up parking spaces.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">No. Purified water fed poles clean the outside glass from the ground, up to about four stories, so no lift comes on site and no equipment tramples your landscaping or takes up parking spaces.</div></div>
       </div>
     </div>
   </div>
@@ -697,7 +706,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div>$1M Insured · Hiscox · Connecticut</div>
     </div>
   </div>
-<p class="cv-updated">Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
+<p class="cv-updated">Last updated <time datetime="2026-12-27">December 27, 2026</time></p>
 </footer>
 
 <!-- ================= STICKY MOBILE CTA ================= -->
