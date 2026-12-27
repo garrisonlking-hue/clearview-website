@@ -178,3 +178,7 @@ html.cv-dark body .mobile-btn span { box-shadow: inset 0 0 0 2px #eaf0fb; }
 @media (max-width: 600px) { html body .form-frame-box iframe { height: 1345px; margin-top: -44px; } }
 @media (max-width: 419px) { html body .form-frame-box iframe { height: 1390px; } }
 @media (max-width: 379px) { html body .form-frame-box iframe { height: 1440px; } }
+
+/* Site walk form above 600px wide (b156, 12/27/2026). The second page's send button ran past the 1000px frame: 9px on laptops, all of it at 601-639 and 861-999 where the frame is narrow and the form stacks. Room for two error lines. */
+@media (min-width: 601px) { html body .form-frame-box iframe { height: 1080px; margin-top: -40px; } }
+@media (min-width: 601px) and (max-width: 639px), (min-width: 861px) and (max-width: 999px) { html body .form-frame-box iframe { height: 1330px; margin-top: -44px; } }
