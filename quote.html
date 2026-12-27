@@ -20,13 +20,13 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <meta property="og:title" content="Get a Quote | Clear View Window Cleaning" />
   <meta property="og:description" content="Build your custom window cleaning quote online. Instant estimate, pick your plan, request your date." />
   <meta property="og:url" content="https://clearviewwindowsct.com/quote.html" />
-  <meta property="og:image" content="https://clearviewwindowsct.com/cv-ext-sign.jpg" />
-  <meta property="og:image:width" content="1050" />
-  <meta property="og:image:height" content="1400" />
+  <meta property="og:image" content="https://clearviewwindowsct.com/og-quote.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Get a Quote | Clear View Window Cleaning" />
   <meta name="twitter:description" content="Build your custom window cleaning quote online. Instant estimate, pick your plan, request your date." />
-  <meta name="twitter:image" content="https://clearviewwindowsct.com/cv-ext-sign.jpg" />
+  <meta name="twitter:image" content="https://clearviewwindowsct.com/og-quote.jpg" />
 <meta name="description" content="Build your custom window cleaning quote online. Instant estimate, pick your plan, request your date.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -848,5 +848,28 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   setInterval(function(){ if(document.getElementById('f_name')) sync(); },800);
 })();
 </script>
+<script id="cv-w168">
+/* W168: every choice in the quote form works with a keyboard and a screen reader. The form's own steps, prices and tracking are untouched. */
+(function(){
+  var SEL='.opt[onclick],.plan[onclick],.addon[onclick],.slot[onclick],.cal-day[onclick]';
+  var root=document.getElementById('card'), last=null;
+  if(!root) return;
+  function key(e){ return e.getAttribute('onclick'); }
+  function mark(){
+    root.querySelectorAll(SEL).forEach(function(e){
+      if(!e.hasAttribute('role')){ e.setAttribute('role','button'); e.setAttribute('tabindex','0'); }
+      e.setAttribute('aria-pressed', e.classList.contains('sel') ? 'true' : 'false');
+    });
+    if(last){ var k=last; last=null; root.querySelectorAll(SEL).forEach(function(e){ if(key(e)===k) e.focus(); }); }
+  }
+  root.addEventListener('keydown',function(ev){
+    if(ev.key!=='Enter' && ev.key!==' ') return;
+    if(!ev.target.matches || !ev.target.matches(SEL)) return;
+    ev.preventDefault(); last=key(ev.target); ev.target.click();
+  });
+  new MutationObserver(mark).observe(root,{childList:true,subtree:true}); mark();
+})();
+</script>
+<style id="cv-w168-css">.plan:focus-visible,.addon:focus-visible{outline:3px solid var(--red);outline-offset:2px}</style>
 </body>
 </html>
