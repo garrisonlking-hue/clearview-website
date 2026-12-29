@@ -496,11 +496,15 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     section[id] { scroll-margin-top: 96px; }
     .section-head .eyebrow { display:none; }
     #real-install .section-head .eyebrow { display:block; }
-    /* gallery v2: masonry */
-    .gal-grid { display:block !important; columns:3 280px; column-gap:14px; grid-template-areas:none !important; grid-template-rows:none !important; }
+    /* gallery v2: masonry. Built from grid columns, not CSS columns: Safari's engine blanks or misplaces photos past the first CSS column when one zooms on hover.
+       Two columns: g1+g2 | g3+g4. Three columns: g1 | g2+g3 | g4. */
+    .gal-grid { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:0 14px; align-items:start; grid-template-areas:none !important; grid-template-rows:none !important; }
+    @media (min-width:342px){ .gal-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; margin-bottom:calc(clamp(2.2rem,5vw,3.4rem) - 10px); } }
+    @media (min-width:761px){ .gal-grid { margin-bottom:calc(clamp(2.2rem,5vw,3.4rem) - 14px); } }
+    @media (min-width:900px){ .gal-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; grid-template-rows:max-content 1fr !important; } .gal-half { display:contents; } .gal-g1 { grid-area:1/1/3/2; } .gal-g2 { grid-area:1/2/2/3; } .gal-g3 { grid-area:2/2/3/3; } .gal-g4 { grid-area:1/3/3/4; } }
     .gal-tile { display:block; break-inside:avoid; margin:0 0 14px; aspect-ratio:auto !important; border-radius:16px; overflow:hidden; }
     .gal-tile img { position:static !important; width:100%; height:auto !important; display:block; }
-    @media (max-width:760px){ .gal-grid { columns:2 150px; column-gap:10px; } .gal-tile { margin-bottom:10px; border-radius:12px; } }
+    @media (max-width:760px){ .gal-grid { column-gap:10px; } .gal-tile { margin-bottom:10px; border-radius:12px; } }
     /* ---------- six moods ---------- */
     .mz { background:#07120d; color:#fff; padding:clamp(56px,9vw,110px) 0 clamp(48px,7vw,84px); text-align:center; }
     .mz-eyebrow { font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#E9B949; margin:0 0 10px; }
@@ -948,6 +952,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
 
       <div class="gal-grid">
+        <div class="gal-half"><div class="gal-g1">
         <a class="gal-tile" href="lights-red-colonial.jpg" data-lb><picture><source srcset="lights-red-colonial.webp" type="image/webp"><img src="lights-red-colonial.jpg" alt="Red colonial with warm-white roofline lights, a wrapped lamp post and lit shrubs" loading="lazy" width="1000" height="750"></picture></a>
         <a class="gal-tile" href="lights-spruce-wrap.jpg" data-lb><picture><source srcset="lights-spruce-wrap.webp" type="image/webp"><img src="lights-spruce-wrap.jpg" alt="Tall spruce wrapped top to bottom in warm white lights at night" loading="lazy" width="593" height="1000"></picture></a>
         <a class="gal-tile" href="lights-brick-gables.jpg" data-lb><picture><source srcset="lights-brick-gables.webp" type="image/webp"><img src="lights-brick-gables.jpg" alt="Brick home with warm-white lights on every gable and a lit shrub out front" loading="lazy" width="1000" height="750"></picture></a>
@@ -955,17 +960,22 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <a class="gal-tile" href="lights-red-garage.jpg" data-lb><picture><source srcset="lights-red-garage.webp" type="image/webp"><img src="lights-red-garage.jpg" alt="Garage dormers and porch roofline outlined in warm-white lights with red bows" loading="lazy" width="1000" height="750"></picture></a>
         <a class="gal-tile" href="lights-tree-wrap.jpg" data-lb><picture><source srcset="lights-tree-wrap.webp" type="image/webp"><img src="lights-tree-wrap.jpg" alt="Tall evergreen wrapped in warm white lights at dusk beside the driveway" loading="lazy" width="750" height="1000"></picture></a>
         <a class="gal-tile" href="lights-stone-colonial.jpg" data-lb><picture><source srcset="lights-stone-colonial.webp" type="image/webp"><img src="lights-stone-colonial.jpg" alt="Stone-front colonial with warm white lights on the roofline, gables and evergreens" loading="lazy" width="480" height="360"></picture></a>
+        </div><div class="gal-g2">
         <a class="gal-tile" href="lights-brick-front.jpg" data-lb><picture><source srcset="lights-brick-front.webp" type="image/webp"><img src="lights-brick-front.jpg" alt="Front of a brick home with roofline lights and a lit shrub" loading="lazy" width="750" height="1000"></picture></a>
         <a class="gal-tile" href="gal-tan-crew.jpg" data-lb><img src="gal-tan-crew.jpg" alt="Our installer on a ladder outlining the windows of a two-story home, with lit trees and walkway" loading="lazy" width="900" height="1200"></a>
         <a class="gal-tile" href="gal-7142.jpg" data-lb><img src="gal-7142.jpg" alt="Brick home with three lit gables under a full moon" loading="lazy" width="1200" height="900"></a>
+        </div></div>
+        <div class="gal-half"><div class="gal-g3">
         <a class="gal-tile" href="gal-colonial-front.jpg" data-lb><img src="gal-colonial-front.jpg" alt="Stone-front colonial with lit roofline, dormers, balcony rail and wrapped columns" loading="lazy" width="768" height="1024"></a>
         <a class="gal-tile" href="gal-tan-side-b.jpg" data-lb><img src="gal-tan-side-b.jpg" alt="Side wing of a home with every window outlined in warm white C9 bulbs and two wrapped evergreens" loading="lazy" width="900" height="1200"></a>
         <a class="gal-tile" href="gal-1993-b.jpg" data-lb><img src="gal-1993-b.jpg" alt="Brick colonial with every gable edge lit" loading="lazy" width="900" height="1200"></a>
+        </div><div class="gal-g4">
         <a class="gal-tile" href="gal-detail-window.jpg" data-lb><img src="gal-detail-window.jpg" alt="Close-up of C9 bulbs outlining a window and running down a stone corner, with a wrapped evergreen" loading="lazy" width="900" height="1200"></a>
         <a class="gal-tile" href="gal-1802.jpg" data-lb><img src="gal-1802.jpg" alt="A wooded hillside home lit up behind the trees" loading="lazy" width="900" height="1200"></a>
         <a class="gal-tile" href="gal-tree-wrap.jpg" data-lb><img src="gal-tree-wrap.jpg" alt="A bare tree wrapped in warm white lights next to a lit roofline" loading="lazy" width="768" height="1024"></a>
         <a class="gal-tile" href="gal-9638.jpg" data-lb><img src="gal-9638.jpg" alt="Lit entry gable, garage and long roofline on a stone ranch" loading="lazy" width="1200" height="900"></a>
         <a class="gal-tile" href="gal-1996.jpg" data-lb><img src="gal-1996.jpg" alt="Tree wrapped in blue lights beside a warm white roofline" loading="lazy" width="900" height="1200"></a>
+        </div></div>
       </div>
       <div class="crew-strip">
         <div class="crew-text">
