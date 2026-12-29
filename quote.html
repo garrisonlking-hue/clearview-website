@@ -278,6 +278,14 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 @media(max-width:430px){ .qb-card:empty{min-height:390px} }
 @media(max-width:400px){ .qb-card:empty{min-height:409px} }
 </style>
+<style id="cv-w224">
+/* W224: two short answers above the contact fields. Text only; quote logic untouched. */
+.qb-ask{margin:-1rem 0 1.25rem}
+.qb-ask p{font-size:.9rem;line-height:1.45;color:var(--gray-500)}
+.qb-ask p+p{margin-top:.35rem}
+.qb-ask b{font-weight:700;color:var(--navy)}
+@media(max-width:680px){.qb-ask{margin:-.45rem 0 .9rem}.qb-ask p{font-size:.875rem;line-height:1.4}}
+</style>
 </head>
 <body>
 
@@ -631,6 +639,10 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   }
   function stepContact(){
     return `<div class="qb-step-eyebrow">Step ${stepNum('contact')} of ${TOTAL_STEPS} · About Your Home</div><h1 class="qb-h">Where should we send your quote?</h1><p class="qb-sub">Your price shows on the next screen. We use this to confirm your appointment.</p>
+    <div class="qb-ask">
+      <p><b>Do I need to be home?</b> Only to let us in and out for interior glass.</p>
+      <p><b>What if it rains?</b> If the weather would hurt the finish, we move your visit to the next good day.</p>
+    </div>
     <div class="fld-grid">
       <div class="fld"><label for="f_name">Name <span class="req">*</span></label><input id="f_name" value="${esc(S.name)}" oninput="S.name=this.value;refreshNext()" onchange="S.name=this.value;refreshNext()" enterkeyhint="next" placeholder="Full name" autocomplete="name" autocapitalize="words"></div>
       <div class="fld"><label for="f_phone">Phone <span class="req">*</span></label><input id="f_phone" value="${esc(S.phone)}" oninput="S.phone=this.value;refreshNext()" onchange="S.phone=this.value;refreshNext()" enterkeyhint="next" placeholder="(860) 000-0000" type="tel" inputmode="tel" autocomplete="tel"></div>
