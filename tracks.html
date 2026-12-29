@@ -457,6 +457,14 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <style>@media (max-width:360px){.nav-inner .nav-logo{gap:8px}.nav-inner .nav-logo-badge{width:46px;height:46px}.nav-inner .nav-logo-text{font-size:19px}.nav-inner .nav-logo-sub{letter-spacing:.18em;gap:5px}}</style>
 <link rel="stylesheet" href="/cv-site.css">
 <link rel="stylesheet" href="/cv-v2.css">
+<link rel="preload" as="image" href="tracks-hero-phone.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="tracks-hero-wide.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
+<style>
+.tracks-credit{display:block;margin-top:18px;max-width:46ch;font-size:13px;line-height:1.45;color:rgba(246,242,234,.9);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+header.svc-hero.v2.tracks-hero{background-image:linear-gradient(90deg,#0d1830 0%,rgba(13,24,48,.78) 36%,rgba(13,24,48,.05) 68%),url('tracks-hero-wide.webp')!important;background-size:840px 100%,840px auto!important;background-position:right center!important;background-repeat:no-repeat!important}
+@media (min-width:761px) and (max-width:1239px){header.svc-hero.v2.tracks-hero{background-image:linear-gradient(90deg,#0d1830 0%,rgba(13,24,48,.82) 50%,rgba(13,24,48,.2) 85%),url('tracks-hero-wide.webp')!important}}
+@media (max-width:760px){header.svc-hero.v2.tracks-hero{background-image:linear-gradient(180deg,rgba(13,24,48,.02) 0,rgba(13,24,48,.12) 30vw,rgba(13,24,48,.74) 52vw,#0d1830 80vw),url('tracks-hero-phone.webp')!important;background-size:100% 100%,100% auto!important;background-position:center top!important}}
+</style>
 <body>
 <div class="xmas-banner">
   <div class="xmas-banner-inner">
@@ -533,11 +541,12 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <a href="quote.html" class="btn btn-primary" style="text-align:center;color:#16284A;background:#F6F2EA;border:1.5px solid #16284A;">Get Free Quote</a>
 </nav>
 
-<header class="svc-hero v2" style="--v2-img:url('cv-hero-sill.webp')"><div class="v2-inner">
+<header class="svc-hero v2 tracks-hero"><div class="v2-inner">
   <div class="eyebrow">Detailing</div>
   <h1>Sill & Track Detailing</h1>
-  <p>The detail most cleaners skip, and the biggest visible difference.</p>
-  <div class="v2-ctas"><a href="quote.html" class="v2-btn v2-btn-main">Get Instant Quote &rarr;</a><a href="tel:+18609663149" class="v2-btn v2-btn-ghost">Call (860) 966-3149</a></div>
+  <p>Free with every window cleaning. Tracks vacuumed and scrubbed, sills wiped down.</p>
+  <div class="v2-ctas"><a href="quote.html" class="v2-btn v2-btn-main">Get a Free Quote &rarr;</a><a href="tel:+18609663149" class="v2-btn v2-btn-ghost">Call (860) 966-3149</a></div>
+  <small class="tracks-credit">A window track before we cleaned it. Photo from our jobs around Connecticut.</small>
 </div></header>
 <section class="v2-trust" aria-label="Why homeowners choose Clear View">
   <div class="v2-trust-grid">
@@ -553,6 +562,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <div class="section-inner">
     <div class="svc-layout">
       <div class="svc-body">
+        <h2>What window track cleaning costs</h2>
+        <p>Sills and tracks are free, included with every window cleaning. Our minimum visit is $150. Outside glass is $7 to $10 per pane, depending on how long it has been since the last cleaning, and inside glass is three quarters of the outside rate. See <a href="window-cleaning-cost-ct.html" style="font-weight:600;">what window cleaning costs</a>.</p>
         <h2>About this service</h2>
         <p>Window tracks and sills collect built-up dirt, dead bugs, and grime that a quick wipe won't touch. Our detailing service cleans them out completely, and it's often the single biggest 'wow' difference homeowners notice.</p>
       <p>We vacuum out the debris, scrub the tracks, and wipe everything down so your windows open smoothly and look finished, not just the glass.</p>
@@ -567,8 +578,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <p>Drag the slider, the same sill, before and after our detailing. This is the difference most homeowners never even see.</p>
         <div style="margin:18px 0 8px;">
           <div class="ba-slider">
-          <img class="ba-img ba-after" src="ba-sill-after.webp" alt="Casement window sill and track after Clear View detailing, clean white channel">
-          <div class="ba-before-wrap"><img class="ba-img ba-before" src="ba-sill-before.webp" alt="Window sill and track before cleaning, channel packed with dirt and debris"></div>
+          <img class="ba-img ba-after" src="ba-sill-after.webp" width="800" height="1067" alt="Casement window sill and track after Clear View detailing, clean white channel">
+          <div class="ba-before-wrap"><img class="ba-img ba-before" src="ba-sill-before.webp" width="800" height="1067" alt="Window sill and track before cleaning, channel packed with dirt and debris"></div>
           <span class="ba-label ba-label-before">Before</span>
           <span class="ba-label ba-label-after">After</span>
           <div class="ba-handle"><div class="ba-handle-line"></div><div class="ba-handle-grip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16284A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div><div class="ba-handle-line"></div></div>
@@ -583,32 +594,32 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <p>Common questions about our Sill & Track Detailing service.</p>
         <div class="svc-faq">
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Why do tracks get so dirty?</button>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>How much does window track cleaning cost?</button>
+        <div class="faq-a"><div class="faq-a-inner">It is included free with our window cleaning. Our minimum visit is $150.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Why do tracks get so dirty?</button>
         <div class="faq-a"><div class="faq-a-inner">Tracks are a catch-all for dust, pollen, insects, and water that runs off the glass. Most cleaning skips them, so years of buildup can collect, which is why detailing them makes such a visible difference.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Is track detailing included with window cleaning?</button>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>Is track detailing included with window cleaning?</button>
         <div class="faq-a"><div class="faq-a-inner">Yes. Sill and track detailing is included free with every window cleaning, and it's usually the difference between 'clean glass' and a window that looks brand new.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>Are you insured?</button>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Are you insured?</button>
         <div class="faq-a"><div class="faq-a-inner">Yes. Clear View carries a $1M general liability policy, and every team member is covered. Your home is protected on every job.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>How do I get a price?</button>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>How do I get a price?</button>
         <div class="faq-a"><div class="faq-a-inner">Tracks and sills are included free in the online quote, so the estimate you see there is for the windows. Prefer to talk? Call us at (860) 966-3149. We confirm the final price at a free in-person walkthrough before any work begins.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>How often should I have this done?</button>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">06</span>How often should I have this done?</button>
         <div class="faq-a"><div class="faq-a-inner">Most homeowners book annually, though twice a year keeps glass looking its best in areas with heavy pollen, salt air, or tree cover. We'll give you an honest recommendation for your home.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">06</span>How do I schedule?</button>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">07</span>How do I schedule?</button>
         <div class="faq-a"><div class="faq-a-inner">Scheduling is easy, call (860) 966-3149 or request a free quote through our website and we'll find a date and time that works for you.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">07</span>How much does window track cleaning cost?</button>
-        <div class="faq-a"><div class="faq-a-inner">It is included free with our window cleaning. Our minimum visit is $150.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">08</span>Can you clean the frames too?</button>
@@ -829,7 +840,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <h2>Transform your view with Clear View's sill & track detailing.</h2>
     <p>Spotless results and honest pricing. Get your free quote today.</p>
     <div class="curved-btns">
-      <a href="quote.html" class="btn-curved primary">Get Instant Quote →</a>
+      <a href="quote.html" class="btn-curved primary">Get a Free Quote →</a>
       <a href="tel:+18609663149" class="btn-curved ghost">Call (860) 966-3149</a>
     </div>
   </div>
