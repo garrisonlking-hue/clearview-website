@@ -51,18 +51,180 @@
   var input = search.querySelector('input'), out = search.querySelector('.cv-results'), last;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function msg(text, cls) { out.innerHTML = '<div class="cv-msg ' + (cls || '') + '">' + text + '</div>'; }
+  /* Which pages answer the words typed: a named town first when a price or commercial word comes with it, then the pages with every word as typed,
+     then the same with less and less punctuation, then a misspelled town and the closest pages. */
+  var SMALL = /^(a|an|the|in|on|of|for|to|and|or|is|it|do|does|you|your|my|me|i|we|near|ct|conn|connecticut|how|much|what|whats|get|want|need|please)$/;
+  var PRICE = /\b(price|prices|pricing|priced|cost|costs|rate|rates|charge|charges|how much)\b/, BIZ = /\b(commercial|business|businesses|office|offices|store|storefront)\b/;
+  /* Every Connecticut town, so one without a page here is not taken for a misspelling of one that has a page. */
+  var CT = 'andover,ansonia,ashford,avon,barkhamsted,beacon falls,berlin,bethany,bethel,bethlehem,bloomfield,bolton,bozrah,branford,bridgeport,bridgewater,bristol,brookfield,brooklyn,burlington,canaan,canterbury,canton,chaplin,cheshire,chester,clinton,colchester,colebrook,columbia,cornwall,coventry,cromwell,danbury,darien,deep river,derby,durham,eastford,east granby,east haddam,east hampton,east hartford,east haven,east lyme,easton,east windsor,ellington,enfield,essex,fairfield,farmington,franklin,glastonbury,goshen,granby,greenwich,griswold,groton,guilford,haddam,hamden,hampton,hartford,hartland,harwinton,hebron,kent,killingly,killingworth,lebanon,ledyard,lisbon,litchfield,lyme,madison,manchester,mansfield,marlborough,meriden,middlebury,middlefield,middletown,milford,monroe,montville,morris,naugatuck,new britain,new canaan,new fairfield,new hartford,new haven,newington,new london,new milford,newtown,norfolk,north branford,north canaan,north haven,north stonington,norwalk,norwich,old lyme,old saybrook,orange,oxford,plainfield,plainville,plymouth,pomfret,portland,preston,prospect,putnam,redding,ridgefield,rocky hill,roxbury,salem,salisbury,scotland,seymour,sharon,shelton,sherman,simsbury,somers,southbury,southington,south windsor,sprague,stafford,stamford,sterling,stonington,stratford,suffield,thomaston,thompson,tolland,torrington,trumbull,union,vernon,voluntown,wallingford,warren,washington,waterbury,waterford,watertown,westbrook,west hartford,west haven,weston,westport,wethersfield,willington,wilton,winchester,windham,windsor,windsor locks,wolcott,woodbridge,woodbury,woodstock'.split(',');
+  /* Lower case, no accents, straight quotes and hyphens. Phones type curly ones. */
+  function plain(x) {
+    x = String(x).toLowerCase();
+    if (x.normalize) x = x.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return x.replace(/[\u2018\u2019\u02bc\u2032]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2010-\u2015]/g, '-').trim();
+  }
+  /* Letters, numbers and single spaces only. */
+  function bare(x) { return x.replace(/'/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  /* How many letters apart two words are, for a misspelled town. */
+  function off(a, b) {
+    var row = [], i, j, up, was;
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    /* two letters swapped is one slip: "esat" */
+    for (i = 0; a.length === b.length && i < a.length - 1; i++) if (a !== b && a.slice(0, i) + a[i + 1] + a[i] + a.slice(i + 2) === b) return 1;
+    for (j = 0; j <= b.length; j++) row[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      up = row[0]; row[0] = i;
+      for (j = 1; j <= b.length; j++) { was = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, up + (a[i - 1] === b[j - 1] ? 0 : 1)); up = was; }
+    }
+    return row[b.length];
+  }
+  /* Once per page: its text ready to search, and the towns it is for. One page can cover several ("Mystic, Stonington & Groton"). */
+  var towns = null;
+  function prepare() {
+    towns = [];
+    index.forEach(function (p) {
+      p.typed = (p.t + ' ' + p.d + ' ' + p.k).toLowerCase(); p.title = plain(p.t); p.all = p.title + ' ' + plain(p.d) + ' ' + plain(p.k); p.bare = ' ' + bare(p.all) + ' ';
+      var m = /^(commercial-)?window-cleaning-(.+)-ct\.html$/.exec(p.u), n;
+      if (!m || /^(cost|plans|subcontractor)$/.test(m[2])) return;
+      n = /window cleaning (?:in )?(.+?), ct\b/.exec(p.title);
+      n = n ? n[1].split(/,|&| and /).map(bare).filter(Boolean) : [];
+      if (!n.length) n = [m[2].replace(/-/g, ' ')];
+      towns.push({ u: p.u, biz: !!m[1], names: n, about: ' ' + bare(plain(p.d)) + ' ' });
+    });
+  }
+  /* The home or commercial page that covers the most of the towns named; between equals, the page for the fewest towns. */
+  function townPage(named, biz) {
+    var best = '', most = 0, few = 0;
+    towns.forEach(function (t) {
+      if (t.biz !== biz) return;
+      var s = 0; t.names.forEach(function (n) { if (named.indexOf(n) > -1) s += n.length; });
+      if (s > most || (s && s === most && t.names.length < few)) { best = t.u; most = s; few = t.names.length; }
+    });
+    return best;
+  }
+  /* "old saybrok" is Old Saybrook, not a page with "old" on it. Two words that could be more than one town are taken out: no guess. */
+  function twoWords(clean, all, away) {
+    var w = clean.split(' '), i;
+    function known(x) { return SMALL.test(x) || index.some(function (p) { return p.bare.indexOf(' ' + x + ' ') > -1; }); }
+    function slip(x, y) { var o = x === y ? 0 : off(x, y); return o && (o > (y.length > 4 ? 2 : 1) || known(x)) ? 9 : o; }
+    for (i = 0; i < Math.min(w.length - 1, 40); i++) {
+      var near = 3, close = [];
+      all.forEach(function (n) {
+        var t = n.split(' '); if (t.length !== 2) return;
+        var o = slip(w[i], t[0]) + slip(w[i + 1], t[1]);
+        if (o < near) { near = o; close = []; }
+        if (o === near && o < 3) close.push(n);
+      });
+      if (!close.length) continue;
+      if (close.length > 1) close.forEach(function (n) { away.push(n); });
+      w.splice(i, 2, close.length > 1 ? '' : close[0]);
+    }
+    return w.filter(Boolean).join(' ');
+  }
+  function find(q) {
+    if (!towns) prepare();
+    var typed = q.split(/\s+/), by = {}, got = [], all = [], named, hits;
+    q = plain(q);
+    var clean = bare(q), words = clean.split(' ');
+    /* symbols alone, or one letter, name nothing; "$7" does */
+    if (!clean || /^[a-z]$/.test(clean) || (clean.length < 2 && typed.length > 1)) return [];
+    index.forEach(function (p) { by[p.u] = p; });
+    towns.forEach(function (t) { t.names.forEach(function (n) { if (all.indexOf(n) < 0) all.push(n); }); });
+    var other = CT.filter(function (n) { return all.indexOf(n) < 0; }), away = [], guess = false;
+    /* every = all the words must be there; otherwise the pages with the most of them, whole words, or the beginning of one from five letters up */
+    function rank(list, text, every) {
+      return index.map(function (p) {
+        var score = 0, n = 0;
+        for (var i = 0; i < list.length; i++) {
+          var w = list[i], x = p[text];
+          if (every ? x.indexOf(w) < 0 : x.indexOf(' ' + w + (w.length > 4 ? '' : ' ')) < 0 && x.indexOf(' ' + w + 's ') < 0) { if (every) return null; continue; }
+          n++; score += p.title.indexOf(list[i]) > -1 ? 10 : 1;
+        }
+        return n ? { p: p, s: score + (every ? 0 : n * 100) } : null;
+      }).filter(Boolean).sort(function (a, b) { return b.s - a.s; });
+    }
+    hits = rank(typed, 'typed', true);
+    if (!hits.length) {
+      var asked = clean; clean = twoWords(clean, all.concat(other), away); guess = asked !== clean;
+      words = clean.split(' ');
+    }
+    /* "west hartford" is not also "hartford", nor is "east hartford" */
+    var left = ' ' + clean + ' ';
+    named = all.concat(other).sort(function (a, b) { return b.length - a.length; }).filter(function (n) {
+      if (left.indexOf(' ' + n + ' ') < 0) return false;
+      left = left.split(' ' + n + ' ').join(' | '); return true;
+    }).filter(function (n) { if (other.indexOf(n) < 0) return true; away.push(n); });
+    var price = PRICE.test(clean), biz = BIZ.test(clean);
+    function add(u) { if (u !== '' && by[u] && got.indexOf(by[u]) < 0) got.push(by[u]); }
+    function addTown() {
+      var home = townPage(named, false), work = townPage(named, true);
+      if (biz) add(work);
+      if (!home) towns.forEach(function (t) { if (!home && !t.biz && named.some(function (n) { return t.about.indexOf(' ' + n + ' ') > -1; })) home = t.u; });
+      add(home || work);
+      if (biz) { add('commercial.html'); if (price) add('commercial-window-cleaning-cost-ct.html'); }
+      else if (price) add('window-cleaning-cost-ct.html');
+      else add(work);
+    }
+    /* "farmington avenue offices" is a street on another town's page: words beyond the town keep what they find as typed */
+    var extra = left.split(' ').some(function (w) { return w && w !== '|' && !PRICE.test(w) && !BIZ.test(w) && !SMALL.test(w) && !/^(windows?|cleaning|cleaners?|washing)$/.test(w); });
+    if (named.length && (price || biz) && !(extra && hits.length)) addTown();
+    if (clean.length > 1) {
+      if (!hits.length) hits = rank(q.split(/\s+/), 'all', true);
+      if (!hits.length) hits = rank(q.split(/\s+/).map(function (w) { return w.replace(/^[^a-z0-9$]+|[^a-z0-9%]+$/g, ''); }).filter(Boolean), 'all', true);
+      if (!hits.length && !(guess && away.length)) hits = rank(words, 'bare', true);
+    }
+    if (!hits.length && !got.length) {
+      /* what is left once the towns are taken out */
+      words = left.split(' ').filter(Boolean).slice(0, 40);
+      if (!named.length && !away.length) {
+        var near = 3, close = [];
+        words.forEach(function (w, i) {
+          [w, w + (words[i + 1] || '')].forEach(function (x) {
+            if (x.length > 4 && !PRICE.test(x) && !BIZ.test(x)) all.concat(other).forEach(function (n) {
+              var o = off(x, n.replace(/ /g, ''));
+              if (o > (n.length > 7 ? 2 : 1) || o > near) return;
+              if (o < near) { near = o; close = []; }
+              close.push(n);
+            });
+          });
+        });
+        /* one town, or no guess */
+        close = close.filter(function (n, i) { return close.indexOf(n) === i; });
+        if (close.length === 1 && all.indexOf(close[0]) > -1) named = close; else { away = close; guess = true; }
+      }
+      if (named.length) addTown();
+      words = words.filter(function (w) { return w.length > 2 && !SMALL.test(w) && !/^(new|old|east|west|north|south)$/.test(w); });
+      /* "skylight price": the skylight page, then the price guide */
+      var rest = words.filter(function (w) { return !PRICE.test(w) && !BIZ.test(w); });
+      if (!got.length && rest.length && (price || biz) && !away.length) {
+        rank(rest, 'bare', false).slice(0, 5).forEach(function (h) { add(h.p.u); });
+        if (biz) add('commercial.html');
+        if (price) add(biz ? 'commercial-window-cleaning-cost-ct.html' : 'window-cleaning-cost-ct.html');
+      }
+      /* a town without its own page: a page that mentions it if the name was typed right, the guide asked for, the list of towns */
+      if (away.length && !named.length) {
+        if (!guess) [true, false].forEach(function (work) {
+          towns.forEach(function (t) {
+            /* South Windsor's page is not a page about Windsor */
+            if (t.biz === work && (biz || !work) && away.some(function (n) { return by[t.u].bare.indexOf(' ' + n + ' ') > -1 && t.names.join().indexOf(n) < 0; })) add(t.u);
+          });
+        });
+        if (biz) add('commercial.html');
+        if (price) add(biz ? 'commercial-window-cleaning-cost-ct.html' : 'window-cleaning-cost-ct.html');
+        add('areas.html');
+      }
+      hits = rank(words, 'bare', false);
+    }
+    hits.forEach(function (h) { if (got.indexOf(h.p) < 0) got.push(h.p); });
+    return got.slice(0, 8);
+  }
   function run() {
     var q = input.value.toLowerCase().trim();
     if (!index) return;
     if (q.length < 2) return msg('Type a service or town.');
-    var words = q.split(/\s+/);
-    var hits = index.map(function (p) {
-      var t = p.t.toLowerCase(), all = t + ' ' + p.d.toLowerCase() + ' ' + p.k.toLowerCase(), score = 0;
-      for (var i = 0; i < words.length; i++) { if (all.indexOf(words[i]) < 0) return null; score += t.indexOf(words[i]) > -1 ? 10 : 1; }
-      return { p: p, s: score };
-    }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 8);
+    var hits = find(q);
     if (!hits.length) return msg('Nothing found. Call or text ' + PHONE + ' and we will help.');
-    out.innerHTML = hits.map(function (h) { return '<a href="/' + esc(h.p.u) + '"><b>' + esc(h.p.t) + '</b><span>' + esc(h.p.d) + '</span></a>'; }).join('');
+    out.innerHTML = hits.map(function (p) { return '<a href="/' + esc(p.u) + '"><b>' + esc(p.t) + '</b><span>' + esc(p.d) + '</span></a>'; }).join('');
   }
   function load() {
     msg('<span class="cv-spin"></span> Loading...');
@@ -70,12 +232,39 @@
       .then(function (j) { index = j; run(); })
       .catch(function () { msg('Search did not load. <button type="button" class="cv-retry">Try again</button>', 'cv-error'); out.querySelector('.cv-retry').onclick = load; });
   }
-  function openSearch() { last = d.activeElement; closePanel(); search.classList.add('cv-open'); input.focus(); if (!index) load(); else run(); }
-  function closeSearch() { search.classList.remove('cv-open'); if (last) last.focus(); }
+  /* The page menu: shut it before the search opens, and hand the keyboard back to its button. */
+  var menu = d.getElementById('mobileMenu');
+  function closeMenu() {
+    if (!menu || !menu.classList.contains('open')) return;
+    var x = menu.querySelector('.mobile-menu-close'), b = d.querySelector('.mobile-btn, .mobile-toggle');
+    if (typeof window.closeMobileMenu === 'function') window.closeMobileMenu(); else if (x) x.click();
+    menu.classList.remove('open');
+    if (b) b.focus({ preventScroll: true });
+  }
+  function openSearch() { if (search.classList.contains('cv-open')) return input.focus(); closeMenu(); last = d.activeElement; closePanel(); search.classList.add('cv-open'); input.focus(); if (!index) load(); else run(); }
+  function closeSearch() { search.classList.remove('cv-open'); if (last) last.focus({ preventScroll: true }); }
   input.addEventListener('input', run);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = out.querySelector('a'); if (a) location.href = a.href; } });
   search.querySelector('.cv-x').onclick = closeSearch;
   search.addEventListener('click', function (e) { if (e.target === search) closeSearch(); });
+  /* Results and the menu's last lines stop above the phone quote and call bar, which sits on top of both (on the lights page the cookie box does too). */
+  search.style.paddingBottom = 'calc(var(--cv-bottom, 0px) + 12px)';
+  search.querySelector('.cv-box').style.maxHeight = 'min(80vh, 100%)';
+  if (menu) {
+    var link = el('a', '', 'Search the site'), shut = menu.querySelector('.mobile-menu-close');
+    link.href = '#search'; link.setAttribute('role', 'button');
+    link.onclick = function (e) { e.preventDefault(); openSearch(); };
+    link.onkeydown = function (e) { if (e.key === ' ') { e.preventDefault(); openSearch(); } };
+    /* first line, so it shows on the shortest screen without scrolling */
+    menu.insertBefore(link, shut ? shut.nextSibling : menu.firstChild);
+    if (shut) shut.style.flexShrink = '0';
+    menu.style.paddingBottom = 'calc(var(--cv-bottom, 0px) + var(--cv-banner, 0px) + 2rem)';
+  }
+  /* The quote and call bar shows above the search and the menu: shut both, so the form it scrolls to can be seen. */
+  d.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.cv-sticky, .mobile-sticky-cta, .cv-skip, .skip-link')) return;
+    search.classList.remove('cv-open'); closeMenu();
+  });
   if (window.innerWidth > 760) fab('Search the site', '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', openSearch);
 
   /* Contact button + copy buttons */
@@ -86,7 +275,7 @@
   d.body.appendChild(panel);
   var contact = el('button', 'cv-fab cv-contact', icon('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>') + 'Contact');
   contact.type = 'button'; stack.appendChild(contact);
-  function closePanel() { panel.classList.remove('cv-open'); contact.hidden = false; }
+  function closePanel() { panel.classList.remove('cv-open'); contact.hidden = false; layout(); }
   contact.onclick = function () { panel.classList.add('cv-open'); contact.hidden = true; panel.querySelector('.cv-x').focus(); };
   panel.querySelector('.cv-x').onclick = function () { closePanel(); contact.focus(); };
   function fallbackCopy(t) { var a = el('textarea'); a.value = t; d.body.appendChild(a); a.select(); var ok = false; try { ok = d.execCommand('copy'); } catch (e) {} a.remove(); return ok; }
