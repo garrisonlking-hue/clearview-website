@@ -117,8 +117,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       },
       {
         "@type": "Question",
-        "name": "How tall of a building can you service?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Our purified water fed pole system safely reaches upper floors from the ground on most low and mid rise commercial buildings. During your free site walk we will confirm exactly what we can reach safely at your property." }
+        "name": "How tall a building can you clean?",
+        "acceptedAnswer": { "@type": "Answer", "text": "We clean low rise and mid rise buildings up to 40 feet, about 4 stories, from the ground with our purified water fed pole system. No lifts, no scaffolding, no crews trampling your landscaping. During your free site walk we will confirm exactly what we can reach safely at your property." }
       },
       {
         "@type": "Question",
@@ -134,16 +134,6 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         "@type": "Question",
         "name": "What happens if it rains after you clean our windows?",
         "acceptedAnswer": { "@type": "Answer", "text": "Light rain will not undo a professional cleaning. If something about the glass is not right within 48 hours of your visit for any reason, tell us and we will come back and re clean it at no charge." }
-      },
-      {
-        "@type": "Question",
-        "name": "How tall a building can you clean?",
-        "acceptedAnswer": { "@type": "Answer", "text": "We clean low rise and mid rise buildings up to 40 feet (about 4 stories) from the ground with our purified water fed pole system. No lifts, no scaffolding, no crews trampling your landscaping. During your free site walk we will confirm exactly what we can reach safely at your property." }
-      },
-      {
-        "@type": "Question",
-        "name": "How often should commercial windows be cleaned?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Showrooms, storefronts and high traffic entrances usually look best cleaned every month or every quarter. Most offices do well on a two to four times a year schedule. We will recommend a frequency for your building during the free site walk." }
       },
       {
         "@type": "Question",
@@ -290,7 +280,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     .guarantee-box { background:var(--navy); color:#fff; border-radius:20px; padding:2.5rem; text-align:center; }
     .guarantee-box .ic { width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem; color:var(--blue-light); }
     .guarantee-box h2 { font-family:'Playfair Display',Georgia,serif; font-size:1.8rem; margin-bottom:.8rem; }
-    .guarantee-box p { opacity:.85; max-width:480px; margin:0 auto; }
+    .split-block .guarantee-box p { color:#fff; max-width:480px; margin:0 auto; }
 
     /* PROPERTY MANAGERS */
     .pm-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem 2rem; }
@@ -329,6 +319,11 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     @media(max-width:700px){ .towns-grid{ grid-template-columns:1fr 1fr; } }
     @media(max-width:460px){ .towns-grid{ grid-template-columns:1fr; } }
     .town-link { background:var(--gray-50); border:1.5px solid var(--gray-200); border-radius:12px; padding:1rem 1.2rem; color:var(--navy); font-weight:600; font-size:.95rem; display:flex; justify-content:space-between; align-items:center; }
+    .towns-top { padding-top:3.5rem; padding-bottom:3.5rem; }
+    .towns-lede { text-align:center; margin:0 auto 1.8rem; max-width:680px; color:var(--gray-600); line-height:1.7; }
+    .towns-lede a { font-weight:600; text-decoration:underline; white-space:nowrap; }
+    @media(min-width:900px){ .towns-top .towns-grid{ grid-template-columns:repeat(5,1fr); } }
+    @media(max-width:700px){ .towns-top .towns-grid{ grid-template-columns:1fr 1fr; gap:.6rem; } .towns-top .town-link{ min-height:48px; padding:.6rem .8rem; font-size:.88rem; } }
     .town-link:hover { background:#fff; border-color:rgba(22,40,74,.2); }
     .town-link::after { content:'\2192'; opacity:.5; }
 
@@ -395,6 +390,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   </style>
   <script>function toggleMobileMenu(){var m=document.getElementById('mobileMenu');if(m)m.classList.toggle('open');}</script>
 <body>
+<a class="skip-link cv-skip" href="#cv-content">Skip to content</a>
 <style id="cv-sticky-nav">
 .nav{position:sticky;top:12px;z-index:100;margin:12px 14px 0;border-radius:20px;background:rgba(246,242,234,0.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(22,40,74,0.12);border:1px solid rgba(22,40,74,0.06)}
 .mobile-sticky-cta{background:rgba(255,255,255,0.72)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -457,13 +453,40 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <!-- ================= HERO ================= -->
 <header class="svc-hero v2 v2-plain"><div class="v2-inner">
   <div class="eyebrow">Commercial Window Cleaning</div>
-  <h1>Commercial Window Cleaning in Connecticut</h1>
+  <h1 id="cv-content" tabindex="-1" style="outline:none;scroll-margin-top:130px">Commercial Window Cleaning in Connecticut</h1>
   <p>Spotless glass for offices, medical buildings, schools and storefronts, on a schedule you never have to think about.</p>
   <div class="svc-hero-ctas">
     <a href="#quote-form" class="btn btn-primary btn-lg">Book a Free Site Walk</a>
     <a href="tel:+18609663149" class="btn btn-outline-light btn-lg">Call (860) 966-3149</a>
   </div>
 </div></header>
+
+<!-- ================= TOWNS WE SERVE ================= -->
+<section class="section towns-top" id="towns" style="background:#fff;">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="eyebrow">Service Area</div>
+      <h2 class="section-title">Towns We Serve</h2>
+    </div>
+    <p class="towns-lede">We serve commercial properties across Connecticut, from Hartford, Manchester and Glastonbury to New London, Norwich, Stamford, Norwalk and Danbury. Pick your town below. Not on the list? Call <a href="tel:+18609663149">(860) 966-3149</a> and ask.</p>
+    <div class="towns-grid">
+      <a href="commercial-window-cleaning-hartford-ct.html" class="town-link">Hartford, CT</a>
+      <a href="commercial-window-cleaning-west-hartford-ct.html" class="town-link">West Hartford, CT</a>
+      <a href="commercial-window-cleaning-glastonbury-ct.html" class="town-link">Glastonbury, CT</a>
+      <a href="commercial-window-cleaning-farmington-ct.html" class="town-link">Farmington, CT</a>
+      <a href="commercial-window-cleaning-manchester-ct.html" class="town-link">Manchester, CT</a>
+      <a href="commercial-window-cleaning-rocky-hill-ct.html" class="town-link">Rocky Hill, CT</a>
+      <a href="commercial-window-cleaning-vernon-ct.html" class="town-link">Vernon, CT</a>
+      <a href="commercial-window-cleaning-mansfield-ct.html" class="town-link">Mansfield, CT</a>
+      <a href="commercial-window-cleaning-norwich-ct.html" class="town-link">Norwich, CT</a>
+      <a href="commercial-window-cleaning-new-london-ct.html" class="town-link">New London, CT</a>
+      <a href="commercial-window-cleaning-stamford-ct.html" class="town-link">Stamford, CT</a>
+      <a href="commercial-window-cleaning-norwalk-ct.html" class="town-link">Norwalk, CT</a>
+      <a href="commercial-window-cleaning-danbury-ct.html" class="town-link">Danbury, CT</a>
+    </div>
+    <p style="text-align:center;margin:1.5rem auto 0;max-width:640px;color:var(--gray-500);line-height:1.7;">Downtown, Asylum Hill or near the Capitol? See <a href="commercial-window-cleaning-hartford-ct.html" style="font-weight:600;text-decoration:underline;">commercial window cleaning in Hartford</a>.</p>
+  </div>
+</section>
 
 <!-- ================= TRUST STRIP ================= -->
 <section class="trust-strip" aria-label="Why property managers choose Clear View">
@@ -731,8 +754,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <div class="faq-a"><div class="faq-a-inner">Yes. Interior glass is included in our Executive and Signature Glass programs, and it can be added to a one time cleaning as well. Just let us know during your site walk.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>How tall of a building can you service?</button>
-        <div class="faq-a"><div class="faq-a-inner">Our purified water fed pole system safely reaches upper floors from the ground on most low and mid rise commercial buildings. During your free site walk we will confirm exactly what we can reach safely at your property.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>How tall a building can you clean?</button>
+        <div class="faq-a"><div class="faq-a-inner">We clean low rise and mid rise buildings up to <strong>40 feet, about 4 stories,</strong> from the ground with our purified water fed pole system. No lifts, no scaffolding, no crews trampling your landscaping. During your free site walk we will confirm exactly what we can reach safely at your property.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">06</span>Can you work after hours or on weekends?</button>
@@ -747,15 +770,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <div class="faq-a"><div class="faq-a-inner">Light rain will not undo a professional cleaning. If something about the glass is not right within 48 hours of your visit for any reason, tell us and we will come back and re clean it at no charge.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">09</span>How tall a building can you clean?</button>
-        <div class="faq-a"><div class="faq-a-inner">We clean low rise and mid rise buildings up to <strong>40 feet, about 4 stories</strong> from the ground with our purified water fed pole system. No lifts, no scaffolding, no crews trampling your landscaping. During your free site walk we will confirm exactly what we can reach safely at your property.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">10</span>How often should commercial windows be cleaned?</button>
-        <div class="faq-a"><div class="faq-a-inner">Showrooms, storefronts and high traffic entrances usually look best cleaned every month or every quarter. Most offices do well on a two to four times a year schedule. We will recommend a frequency for your building during the free site walk.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">11</span>Will you damage our landscaping or need a lift?</button>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">09</span>Will you damage our landscaping or need a lift?</button>
         <div class="faq-a"><div class="faq-a-inner">No. Everything is done from the ground with purified water fed poles, so there are no lifts, no ladders propped against the building, and no equipment trampling your landscaping or taking up parking spaces.</div></div>
       </div>
     </div>
@@ -783,32 +798,6 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
         <a href="tel:+18609663149" class="phone-big">(860) 966-3149</a>
         <a href="tel:+18609663149" class="btn btn-primary" style="width:100%;">Call Now</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TOWNS WE SERVE ================= -->
-<section class="section" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-head center">
-      <div class="eyebrow">Service Area</div>
-      <h2 class="section-title">Towns We Serve</h2>
-    </div>
-    <p style="text-align:center;margin:0 auto 1.5rem;max-width:640px;color:var(--gray-500);line-height:1.7;">Downtown, Asylum Hill or near the Capitol? See <a href="commercial-window-cleaning-hartford-ct.html" style="font-weight:600;text-decoration:underline;">commercial window cleaning in Hartford</a>.</p>
-    <div class="towns-grid">
-      <a href="commercial-window-cleaning-hartford-ct.html" class="town-link">Hartford, CT</a>
-      <a href="commercial-window-cleaning-west-hartford-ct.html" class="town-link">West Hartford, CT</a>
-      <a href="commercial-window-cleaning-glastonbury-ct.html" class="town-link">Glastonbury, CT</a>
-      <a href="commercial-window-cleaning-farmington-ct.html" class="town-link">Farmington, CT</a>
-      <a href="commercial-window-cleaning-manchester-ct.html" class="town-link">Manchester, CT</a>
-      <a href="commercial-window-cleaning-rocky-hill-ct.html" class="town-link">Rocky Hill, CT</a>
-      <a href="commercial-window-cleaning-vernon-ct.html" class="town-link">Vernon, CT</a>
-      <a href="commercial-window-cleaning-mansfield-ct.html" class="town-link">Mansfield, CT</a>
-      <a href="commercial-window-cleaning-norwich-ct.html" class="town-link">Norwich, CT</a>
-      <a href="commercial-window-cleaning-new-london-ct.html" class="town-link">New London, CT</a>
-      <a href="commercial-window-cleaning-stamford-ct.html" class="town-link">Stamford, CT</a>
-      <a href="commercial-window-cleaning-norwalk-ct.html" class="town-link">Norwalk, CT</a>
-      <a href="commercial-window-cleaning-danbury-ct.html" class="town-link">Danbury, CT</a>
     </div>
   </div>
 </section>
@@ -881,7 +870,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div>$1M Insured · Hiscox · Connecticut</div>
     </div>
   </div>
-<p class="cv-updated">Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
+<p class="cv-updated">Last updated <time datetime="2026-12-28">December 28, 2026</time></p>
 </footer>
 
 <!-- ================= STICKY MOBILE CTA ================= -->
