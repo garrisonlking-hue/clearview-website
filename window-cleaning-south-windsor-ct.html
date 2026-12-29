@@ -451,6 +451,26 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <style>@media (max-width:360px){.nav-inner .nav-logo{gap:8px}.nav-inner .nav-logo-badge{width:46px;height:46px}.nav-inner .nav-logo-text{font-size:19px}.nav-inner .nav-logo-sub{letter-spacing:.18em;gap:5px}}</style>
 <link rel="stylesheet" href="/cv-site.css">
 <link rel="stylesheet" href="/cv-v2.css">
+<style id="sw-first-screen">
+/* This page only, a test of a calmer first screen (12/29/2026). Bottom padding stays with cv-site.css, which leaves room for the phone bar and the cookie notice. */
+html body header.svc-hero.v2{background-image:linear-gradient(90deg,rgba(13,24,48,.93) 0%,rgba(13,24,48,.9) 34%,rgba(13,24,48,.5) 56%,rgba(13,24,48,.05) 74%),var(--v2-img)!important}
+.sw-rate{display:flex;align-items:center;gap:8px;margin:0 0 28px;font:600 16px/1.4 'Inter',sans-serif;color:#fff}
+.sw-rate span{color:#E9B949;font-size:18px;line-height:1}
+html body header.svc-hero.v2 p{max-width:34ch!important;margin-bottom:12px!important;text-wrap:wrap}
+@media (min-width:761px) and (max-width:1024px){html body header.svc-hero.v2{background-image:linear-gradient(90deg,rgba(13,24,48,.93) 0%,rgba(13,24,48,.88) 50%,rgba(13,24,48,.45) 64%,rgba(13,24,48,.05) 80%),var(--v2-img)!important}}
+@media (max-width:760px){
+  /* the open part of the photo grows with the screen, so the quote button lands above the phone bar and the cookie notice (checked from 360x640 up) */
+  html body header.svc-hero.v2{--sw-top:clamp(56px,100vh - 604px,240px);min-height:0;padding-top:var(--sw-top)!important;background-image:linear-gradient(180deg,rgba(13,24,48,0) 0,rgba(13,24,48,.1) calc(var(--sw-top) - 56px),rgba(13,24,48,.84) calc(var(--sw-top) - 4px),rgba(13,24,48,.94) calc(var(--sw-top) + 80px),#0d1830 376px),var(--v2-img)!important;background-size:100% 100%,auto 380px!important;background-position:0 0,60% 0!important;background-repeat:no-repeat!important}
+  @supports (height:100svh){html body header.svc-hero.v2{--sw-top:clamp(56px,100svh - 604px,240px)}}
+  /* two lines in the web font and in Georgia while it loads, so nothing below jumps */
+  html body header.svc-hero.v2 h1{font-size:min((100vw - 40px)/10.1,40px)!important;line-height:1.04!important;max-width:none;margin-bottom:12px!important}
+  html body header.svc-hero.v2 p{line-height:1.45;margin-bottom:10px!important}
+  .sw-rate{margin-bottom:20px;font-size:min(15px,4.3vw)}
+  .xmas-banner .xmas-banner-btn{display:inline-flex;align-items:center;min-height:44px}
+}
+/* the small photo file: keeps the man with the pole in the open part */
+@media (max-width:450px){html body header.svc-hero.v2{background-position:0 0,35% 0!important}}
+</style>
 <body>
 <div class="xmas-banner">
   <div class="xmas-banner-inner">
@@ -529,7 +549,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <header class="svc-hero v2" style="--v2-img:url('cv-hero-exterior.webp')"><div class="v2-inner">
   <div class="eyebrow">Serving South Windsor</div>
   <h1>Window Cleaning in South Windsor, CT</h1>
-  <p>Some South Windsor houses are two centuries old, and thousands more went up after 1950.</p>
+  <p>We clean your windows inside and out. <span style="display:inline-block">Sills and tracks are included.</span></p>
+  <div class="sw-rate"><span aria-hidden="true">★</span>4.9 rating on Google · 100+ reviews</div>
   <div class="v2-ctas"><a href="quote.html" class="v2-btn v2-btn-main">Get a Free Quote &rarr;</a><a href="tel:+18609663149" class="v2-btn v2-btn-ghost">Call (860) 966-3149</a></div>
   <small style="display:block;margin-top:14px;font-size:.8rem;color:#fff;opacity:.9;">Photo from our jobs around Connecticut</small>
 </div></header>
@@ -547,7 +568,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="svc-layout">
       <div class="svc-body">
         <h2>Old houses along Main Street</h2>
-        <p>Two parts of Main Street went on the National Register in 1986. The <a href="https://npgallery.nps.gov/NRHP/GetAsset/NRHP/86001208_text" target="_blank" rel="noopener" style="font-weight:600;">East Windsor Hill district</a> runs up to the Scantic River, and most of its historic buildings were already standing by 1857. The <a href="https://npgallery.nps.gov/NRHP/GetAsset/NRHP/86000723_text" target="_blank" rel="noopener" style="font-weight:600;">Windsor Farms district</a> covers the old center of town, with houses dating from 1694 to 1930.</p>
+        <p>Some South Windsor houses are two centuries old, and thousands more went up after 1950. Two parts of Main Street went on the National Register in 1986. The <a href="https://npgallery.nps.gov/NRHP/GetAsset/NRHP/86001208_text" target="_blank" rel="noopener" style="font-weight:600;">East Windsor Hill district</a> runs up to the Scantic River, and most of its historic buildings were already standing by 1857. The <a href="https://npgallery.nps.gov/NRHP/GetAsset/NRHP/86000723_text" target="_blank" rel="noopener" style="font-weight:600;">Windsor Farms district</a> covers the old center of town, with houses dating from 1694 to 1930.</p>
         <p>The listings mention diamond panes on a Carpenter Gothic house and a three-part window at the center of one East Windsor Hill front. Shapes like those take more edge work than one plain pane, and we clean them by hand. If you have storm sashes, they come off so each layer of glass gets cleaned.</p>
         <h2>The 1950s and 60s streets</h2>
         <p>About 3,000 houses standing in South Windsor today were built in those twenty years, going by <a href="https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/arcgis/rest/services/Connecticut_CAMA_and_Parcel_Layer_2025/FeatureServer/0" target="_blank" rel="noopener" style="font-weight:600;">2025 state property records</a>.</p>
