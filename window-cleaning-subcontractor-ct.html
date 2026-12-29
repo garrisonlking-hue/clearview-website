@@ -57,101 +57,77 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   }
   </script>
 
-  <!-- JSON-LD: Services (no pricing, each program is a Service entry) -->
+  <!-- JSON-LD: Service -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "serviceType": "Commercial Window Cleaning, Essentials Program",
-    "provider": { "@type": "LocalBusiness", "name": "Clear View Window Company" },
-    "areaServed": "Connecticut",
-    "description": "Exterior glass cleaning twice a year for commercial buildings."
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "serviceType": "Commercial Window Cleaning, Executive Program",
-    "provider": { "@type": "LocalBusiness", "name": "Clear View Window Company" },
-    "areaServed": "Connecticut",
-    "description": "Interior and exterior glass cleaning twice a year, with a photo condition report after every visit."
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "serviceType": "Commercial Window Cleaning, Signature Glass Program",
-    "provider": { "@type": "LocalBusiness", "name": "Clear View Window Company" },
-    "areaServed": "Connecticut",
-    "description": "Quarterly exterior cleaning, interior cleaning twice a year, 24 hour spot response, yearly hard water treatment, photo condition reports, and one point of contact."
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Subcontract Window Cleaning",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "Clear View Window Company"
+  },
+  "areaServed": "Connecticut",
+  "description": "Window cleaning for janitorial companies, facility firms and general contractors, priced and invoiced to the hiring company."
+}
   </script>
 
   <!-- JSON-LD: FAQPage (matches visible FAQ below) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How does pricing work for commercial window cleaning?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Every building is different, so every quote starts with a free site walk. We look at window count, height, access and glass condition, then send a written quote within 48 hours. There is no set price list because a one story storefront and a three story office building are not the same job." }
-      },
-      {
-        "@type": "Question",
-        "name": "Are you insured for commercial work?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Clear View carries a 1 million dollar general liability policy, and we provide a certificate of insurance to your property manager or landlord on request." }
-      },
-      {
-        "@type": "Question",
-        "name": "How often should a commercial building get its windows cleaned?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most offices, medical buildings and storefronts do well on a two to four times a year schedule. High traffic glass, like a dealership showroom or a street level storefront, usually looks best on a quarterly plan. We will recommend a frequency during your site walk based on how the glass actually looks." }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you clean interior glass too?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Interior glass is included in our Executive and Signature Glass programs, and it can be added to a one time cleaning as well. Just let us know during your site walk." }
-      },
-      {
-        "@type": "Question",
-        "name": "How tall of a building can you service?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Our purified water fed pole system safely reaches upper floors from the ground on most low and mid rise commercial buildings. During your free site walk we will confirm exactly what we can reach safely at your property." }
-      },
-      {
-        "@type": "Question",
-        "name": "Can you work after hours or on weekends?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. We schedule around your business, not the other way around. Early mornings, evenings and weekends are all available so cleaning never interrupts customers, staff or patients." }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you work as a subcontractor for janitorial companies?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. We clean windows under your account, follow your site rules, send photo reports to you, and invoice you directly so you keep the client relationship. We carry $1M general liability and can add you and your client as additional insured when required." }
-      },
-      {
-        "@type": "Question",
-        "name": "What happens if it rains after you clean our windows?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Light rain will not undo a professional cleaning. If something about the glass is not right within 48 hours of your visit for any reason, tell us and we will come back and re clean it at no charge." }
-      },
-      {
-        "@type": "Question",
-        "name": "How tall a building can you clean?",
-        "acceptedAnswer": { "@type": "Answer", "text": "We clean low rise and mid rise buildings up to 40 feet (about 4 stories) from the ground with our purified water fed pole system. No lifts, no scaffolding, no crews trampling your landscaping. During your free site walk we will confirm exactly what we can reach safely at your property." }
-      },
-      {
-        "@type": "Question",
-        "name": "How often should commercial windows be cleaned?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Storefronts and high traffic entrances usually look best cleaned every month or every quarter. Most offices do well on a two to four times a year schedule. We will recommend a frequency for your building during the free site walk." }
-      },
-      {
-        "@type": "Question",
-        "name": "Will you damage our landscaping or need a lift?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Everything is done from the ground with purified water fed poles, so there are no lifts, no ladders propped against the building, and no equipment trampling your landscaping or taking up parking spaces." }
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you work as a subcontractor for janitorial companies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You send us the building, we clean the glass under your account and we bill you. Your client keeps dealing with you."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "Do general contractors hire you the same way?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Send us the address, the window scope and the date you need it done. We walk the site and price it to you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How high can you go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 40 feet from the ground, or about four stories. If part of a job is higher than that, we will tell you what we can take and what needs someone else."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you work when our crew is there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tell us the days and hours your crew has the building. We will let you know if we can match them before you promise your client anything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What insurance do you carry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$1M in general liability, through Hiscox. Send us the insurance page of your contract before the walk so we can check it against our policy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if our client isn't happy with the windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call us within 48 hours of the visit. We will go back and clean them again at no charge to you."
+      }
+    }
+  ]
+}
   </script>
 
   <!-- JSON-LD: BreadcrumbList -->
@@ -462,7 +438,36 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   </div>
 </div></header>
 
-<!-- ================= THE SHORT ANSWER ================= -->
+<style id="cv-own">
+.own-text{max-width:860px;margin:0 auto}
+.own-text p,.own-two p,.own-two li,.own-text li,.own-card p{color:var(--gray-600);font-size:1.02rem;line-height:1.75}
+.own-text p,.own-two p{margin:0 0 1rem}
+.own-text ul,.own-two ul,.own-text ol{margin:0 0 1rem;padding:0 0 0 1.2rem}
+.own-text li,.own-two li{margin:0 0 .5rem}
+.own-two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;max-width:1080px;margin:0 auto}
+.own-two.mid{align-items:center}
+.own-two .section-title{font-size:clamp(26px,3vw,34px)}
+.own-two>*{min-width:0}
+.own-two figure{margin:0}.own-two img{width:100%;height:auto;border-radius:16px}
+.own-two figcaption{font-size:.92rem;color:#3b475c;margin-top:.6rem;line-height:1.5}
+.own-text a,.own-two a,.svc-faq a,.own-after a,.own-card a,.own-tbl a{text-decoration:underline;text-underline-offset:3px}
+.own-two .cv-shot{max-width:420px}
+.own-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;max-width:1080px;margin:0 auto}
+.own-cards.three{grid-template-columns:repeat(3,1fr)}
+.own-card{background:#fff;border:1.5px solid var(--gray-200);border-radius:16px;padding:1.5rem 1.4rem}
+.own-card h3{font-size:1.08rem;color:var(--navy);margin:0 0 .5rem}
+.own-tbl{width:100%;max-width:1080px;margin:0 auto;border-collapse:collapse;background:#fff;text-align:left}
+.own-tbl th,.own-tbl td{padding:1rem 1.1rem;border-bottom:1px solid var(--gray-200);vertical-align:top;line-height:1.6;color:var(--gray-600);font-size:1rem}
+.own-tbl thead th{color:var(--navy);font-weight:700;border-bottom:2px solid var(--navy)}
+.own-tbl tbody th{color:var(--navy);font-weight:700;width:22%}
+.own-after{max-width:860px;margin:1.6rem auto 0;color:var(--gray-600);line-height:1.75;text-align:center}
+.own-links{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.own-links a{display:inline-flex;align-items:center;min-height:46px;padding:.6rem 1.1rem;border:1.5px solid var(--gray-200);border-radius:12px;color:var(--navy);font-weight:600;font-size:.95rem;background:#fff}
+.form-section .section-lede,.form-section .form-fallback{color:var(--gray-600)}.form-section .form-fallback a{color:#a83a2f}
+.guarantee-box p,.own-two .guarantee-box p{color:#fff;opacity:1;margin:0 auto}
+@media(max-width:860px){.own-two,.own-cards,.own-cards.three{grid-template-columns:1fr}.own-two{gap:2rem}}
+@media(max-width:700px){.own-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.own-tbl,.own-tbl tbody,.own-tbl tr,.own-tbl th,.own-tbl td{display:block;width:auto}.own-tbl tbody th{width:auto;border:0;padding:1.1rem 1rem .2rem;font-size:1.06rem}.own-tbl td{border:0;padding:.2rem 1rem}.own-tbl td[data-l]::before{content:attr(data-l);display:block;font-size:.82rem;font-weight:700;color:var(--navy)}.own-tbl tr{border-bottom:1px solid var(--gray-200);padding-bottom:.9rem}}
+</style>
 <style id="cv-answer">
 .cv-ans{background:var(--gray-50);padding-top:3rem;padding-bottom:3rem}
 .cv-ans .section-inner{max-width:1080px}
@@ -510,300 +515,108 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
-
-<section class="section" style="background:#fff;padding-bottom:2rem;">
-  <div class="section-inner cv-copy" style="max-width:860px;">
-    <div class="eyebrow">For Cleaning &amp; Facility Companies</div>
-    <h2 class="section-title">Subcontract Your Window Work to Us</h2>
-    
-        <p>Most janitorial and facility service companies get asked for window cleaning and don't have the crew, the water-fed equipment or the insurance setup to do it well. Turning the request down risks the account. Doing it with the wrong equipment risks a complaint. We fill that gap as your window cleaning subcontractor.</p>
-        <p>You keep the client relationship. We clean the glass on your schedule, follow your site rules, and send the photo report to you, not your client, so you can pass it along under your name. You invoice your client however you normally do, and we invoice you.</p>
-        <p>Our purified water-fed pole system cleans glass up to about four stories from the ground, which covers most office buildings, medical buildings, schools, banks and retail centers your crews already service. No lift rentals for you to coordinate and no ladders against your client's building.</p>
-        <p>We carry $1M in general liability coverage and can name you and your client as additional insured on a certificate when a contract requires it. We can work nights, weekends and early mornings to match when your crews are on site.</p>
-        <p>Send us the address, the scope and your deadline. We walk the building, give you a written price within 48 hours, and you decide what to mark it up to.</p>
-        <p>What we cover:</p>
-        <ul style="color:var(--gray-500);line-height:1.9;margin:0 0 1.2rem 1.3rem;">
-          <li>Exterior and interior glass on client buildings</li>
-          <li>Storefronts and entry doors on recurring routes</li>
-          <li>High windows and clerestories reached from the ground</li>
-          <li>One-time cleanings for move-ins, inspections and events</li>
-        </ul>
-        <p>Want to see if it works for your accounts? Call (860) 966-3149 or book a site walk below and tell us it is a subcontract job.</p>
-        
-  </div>
-</section>
-
-<!-- ================= TRUST STRIP ================= -->
-<section class="trust-strip" aria-label="Why property managers choose Clear View">
-  <div class="trust-grid">
-    <div class="trust-item">
-      <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 6v6c0 5.25 3.75 9.75 9 11 5.25-1.25 9-5.75 9-11V6l-9-4z"/></svg></span>
-      <p>$1M general liability insured</p>
-    </div>
-    <div class="trust-item">
-      <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 7V3.5L19.5 9H14z"/></svg></span>
-      <p>Certificate of insurance on request</p>
-    </div>
-    <div class="trust-item">
-      <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a1 1 0 0 1 1 1v1.06a7.001 7.001 0 0 1 5.94 5.94H20a1 1 0 0 1 0 2h-1.06A7.001 7.001 0 0 1 13 17.94V19a1 1 0 0 1-2 0v-1.06A7.001 7.001 0 0 1 5.06 12H4a1 1 0 0 1 0-2h1.06A7.001 7.001 0 0 1 11 4.06V3a1 1 0 0 1 1-1zm0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></span>
-      <p>48 hour re-clean guarantee</p>
-    </div>
-    <div class="trust-item">
-      <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-4 5-6 8.5-6 11.5A6 6 0 0 0 12 20a6 6 0 0 0 6-6.5C18 10.5 16 7 12 2z"/></svg></span>
-      <p>Purified water system</p>
-    </div>
-    <div class="trust-item">
-      <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v2H4zm0 7h16v2H4zm0 7h10v2H4z"/></svg></span>
-      <p>Invoiced after every visit</p>
-    </div>
-    <div class="trust-item">
-      <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/></svg></span>
-      <p>Owner-operated, not a franchise call center</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= BUILDINGS WE CLEAN ================= -->
 <section class="section" style="background:#fff;">
   <div class="section-inner">
     <div class="section-head center">
-      <div class="eyebrow">Who We Work With</div>
-      <h2 class="section-title">Buildings We Clean</h2>
-      <p class="section-lede">From a single storefront to a multi-building office park, we scope every property the same way: a free walk-through, a written quote, and a crew that shows up when we say we will.</p>
+      <h2 class="section-title">Which One Are You?</h2>
     </div>
-    <div class="bld-grid">
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2h11v20H4zm13 4h7v16h-7zM6 5h2v2H6zm4 0h2v2h-2zM6 9h2v2H6zm4 0h2v2h-2zM6 13h2v2H6zm4 0h2v2h-2zM19 11h2v2h-2zm0 4h2v2h-2z"/></svg></span><h3>Office Buildings &amp; Office Parks</h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-6 3h2v4h4v2h-4v4h-2v-4H9v-2h4V6z"/></svg></span><h3><a href="medical-office-window-cleaning-ct.html" style="color:inherit">Medical &amp; Dental Offices</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 8l10 6 8-4.8V17h2V8L12 2zM4 12.2V17l8 4.8 8-4.8v-4.8l-8 4.8-8-4.8z"/></svg></span><h3>Schools &amp; Libraries</h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10h16v2H4zm1 3h2v6H5zm4 0h2v6H9zm4 0h2v6h-2zm4 0h2v6h-2zM3 19h18v2H3zM12 3 3 8h18L12 3z"/></svg></span><h3><a href="bank-credit-union-window-cleaning-ct.html" style="color:inherit">Banks &amp; Credit Unions</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11h18v2H3zm2 3h14v6H5zm2-9h10l2 5H5l2-5z"/></svg></span><h3><a href="car-dealership-window-cleaning-ct.html" style="color:inherit">Car Dealerships</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10v20H7zm2 3h2v2H9zm4 0h2v2h-2zM9 9h2v2H9zm4 0h2v2h-2zM9 13h2v2H9zm4 0h2v2h-2zm-5 9v-4h6v4z"/></svg></span><h3>Hotels</h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V9l9-6 9 6v12h-6v-7H9v7z"/></svg></span><h3>Glass-Front Retail</h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 10 12 4l10 6v11h-3v-8H5v8H2zm5 5h10v2H7zm0 3h10v2H7z"/></svg></span><h3><a href="warehouse-industrial-window-cleaning-ct.html" style="color:inherit">Warehouses &amp; Industrial</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M5 2h6v9H5zm8 4h6v15h-6zM7 4h2v2H7zm0 4h2v2H7zm0 4h2v2H7zm8-2h2v2h-2zm0 4h2v2h-2zm0 4h2v2h-2z"/></svg></span><h3><a href="property-management-hoa-window-cleaning-ct.html" style="color:inherit">Property Managers, Condos &amp; HOAs</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h20v2H2zM4 8h4v10H4zm6-6h4v16h-4zm6 4h4v12h-4z"/></svg></span><h3><a href="post-construction-window-cleaning-ct.html" style="color:inherit">Post-Construction</a></h3></div>
-      <div class="bld-card"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm-8 18c0-3.3 3.6-6 8-6s8 2.7 8 6v2H4z"/></svg></span><h3><a href="window-cleaning-subcontractor-ct.html" style="color:inherit">Cleaning Companies (Subcontract)</a></h3></div>
+    <div class="own-cards three">
+      <div class="own-card"><h3>Cleaning and janitorial companies</h3><p>A client asks your night crew about the windows, and you don't have the poles or the people for it. You can say yes, send us the building, and go on running the rest of the contract.</p></div>
+      <div class="own-card"><h3>General contractors</h3><p>Windows are one line on your punch list and you want them off it. New glass has its own problems, from stickers to overspray, so read our <a href="post-construction-window-cleaning-ct.html">post-construction page</a> before the walk.</p></div>
+      <div class="own-card"><h3>Facility management firms</h3><p>You have a list of sites and a vendor packet for each. Send us the list and the rules together. We price building by building, so you can approve one and hold another.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= PROGRAMS ================= -->
 <section class="section" style="background:var(--gray-50);">
   <div class="section-inner">
     <div class="section-head center">
-      <div class="eyebrow">Commercial Programs</div>
-      <h2 class="section-title">Pick a Program, or Let Us Recommend One</h2>
-      <p class="section-lede">Three recurring programs, built around how often your glass actually needs attention.</p>
+      <h2 class="section-title">What Goes to Your Office</h2>
     </div>
-    <div class="prog-grid">
-      <div class="prog-card">
-        <h3>Essentials</h3>
-        <p style="color:var(--gray-500);font-size:.92rem;">For buildings that need their glass looking sharp a couple times a year.</p>
-        <ul>
-          <li>Exterior glass cleaning, 2 times a year</li>
-          <li>Frames and sills included</li>
-          <li>Scheduled around your business hours</li>
-          <li>Invoiced after every visit</li>
-        </ul>
-      </div>
-      <div class="prog-card featured">
-        <span class="prog-badge">Most Popular</span>
-        <h3>Executive</h3>
-        <p style="color:var(--gray-500);font-size:.92rem;">Inside and out, with a paper trail your property manager will actually use.</p>
-        <ul>
-          <li>Interior and exterior glass, 2 times a year</li>
-          <li>Photo condition report after each visit</li>
-          <li>Frames and sills included</li>
-          <li>Scheduled around your business hours</li>
-          <li>Invoiced after every visit</li>
-        </ul>
-      </div>
-      <div class="prog-card">
-        <h3>Signature Glass</h3>
-        <p style="color:var(--gray-500);font-size:.92rem;">For high-visibility glass that needs to look perfect year round.</p>
-        <ul>
-          <li>Exterior cleaning, quarterly</li>
-          <li>Interior cleaning, 2 times a year</li>
-          <li>24 hour spot response</li>
-          <li>Yearly hard water treatment</li>
-          <li>Photo condition reports</li>
-          <li>One point of contact for your account</li>
-        </ul>
-      </div>
-    </div>
-    <div class="prog-note">
-      <p><strong>Every building is different.</strong> We price each one after a free site walk and send your quote within 48 hours. <a href="commercial-window-cleaning-cost-ct.html" style="color:inherit;text-decoration:underline">See typical Connecticut price ranges.</a></p>
-      <p>One-time cleanings are available too, no program required. We also offer optional <strong>Weather &amp; Construction Protection</strong>, a free exterior touch up after storms, pollen, or nearby construction dust.</p>
-    </div>
+    <table class="own-tbl">
+      <thead><tr><th scope="col">Paper</th><th scope="col">What to know</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Quote</th><td>In writing, after we walk the building. It is priced to you, and you choose the markup.</td></tr>
+        <tr><th scope="row">Insurance</th><td>We carry $1M in general liability coverage and can name you and your client as additional insured on a certificate when a contract requires it.</td></tr>
+        <tr><th scope="row">Photos</th><td>Photo reports are part of our Executive and Signature Glass programs. They go to you and not to your client, so you can pass them on under your name. For a one-time job, tell us if you need photos before we quote.</td></tr>
+        <tr><th scope="row">Invoice</th><td>Billed to you after each visit. Give us the PO or job number you want on it.</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<!-- ================= HOW IT WORKS ================= -->
 <section class="section" style="background:#fff;">
   <div class="section-inner">
-    <div class="section-head center">
-      <div class="eyebrow">How It Works</div>
-      <h2 class="section-title">Three Steps to Cleaner Glass</h2>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>Free Site Walk</h3>
-        <p>We walk the property with you, look at window count, height and access, and talk through what you need.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>Custom Quote in 48 Hours</h3>
-        <p>You get a written quote built around your actual building, not a price list. No pressure, no obligation.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>We Show Up On Schedule</h3>
-        <p>Our crew arrives on the day we agreed on and sends a photo report when the work is done.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= METHOD ================= -->
-<section class="section" style="background:var(--gray-50);">
-  <div class="section-inner">
-    <div class="split-block">
+    <div class="own-two">
       <div>
-        <div class="eyebrow">Our Method</div>
-        <h2 class="section-title">Purified Water, No Chemicals, No Streaks</h2>
-        <p>We clean with a purified water fed pole system, using reverse osmosis and deionized water. Pure water carries no minerals, so it dries completely spot free with no soap or chemical residue left behind on the glass.</p>
-        <p>We clean low rise and mid rise buildings up to <strong>40 feet, about 4 stories</strong> from the ground with our purified water fed pole system. No lifts, no scaffolding, no crews trampling your landscaping.</p>
-        <p>The same system lets us reach upper floor windows safely from the ground, without ladders propped against your building or lifts blocking your parking lot.</p>
-        <figure class="cv-shot"><img src="glastonbury-job-1.webp" alt="Water fed pole reaching over a lower roof to a second-floor window on a gray house in Glastonbury, CT" width="768" height="768" loading="lazy" decoding="async"><figcaption>Our water fed pole at a second-floor window. A house in Glastonbury, August 2026.</figcaption></figure>
+        <h2 class="section-title">Before We Set Foot on the Site</h2>
+        <p>You know this client and we don't. Fill us in on the things that could embarrass you:</p>
+        <ul>
+          <li>How to sign in, and what to say if someone asks who we are with</li>
+          <li>Rooms that are locked or off limits</li>
+          <li>Where we can park and where we can't</li>
+          <li>Who on your team to call if something comes up</li>
+          <li>The client's inspection or event date, if there is one</li>
+        </ul>
       </div>
+      <div>
+        <h2 class="section-title">Work That Fits</h2>
+        <ul>
+          <li>Inside and outside glass on offices, schools, banks and stores</li>
+          <li>Entry doors and storefronts</li>
+          <li>High windows we can reach from the ground</li>
+          <li>One-time cleanings before a move-in, an inspection or an event</li>
+        </ul>
+        <p>Need it on a schedule? Our <a href="commercial.html">commercial programs</a> run two or four times a year, and we can quote one of those to you as well.</p>
+        <p>Not sure a job fits? Call <a href="tel:+18609663149" style="white-space:nowrap">(860) 966-3149</a> and tell us it is a subcontract job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--gray-50);">
+  <div class="section-inner">
+    <div class="own-two mid">
+      <figure><picture><source srcset="com-manchester-5.webp" type="image/webp"><img src="com-manchester-5.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Two-story brick education center in Manchester, CT, with rows of classroom windows"></picture><figcaption>A two-story education center in Manchester. We washed the outside windows in December 2026.</figcaption></figure>
       <div class="guarantee-box">
         <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 6v6c0 5.25 3.75 9.75 9 11 5.25-1.25 9-5.75 9-11V6l-9-4zm-1 14.5-4-4 1.41-1.41L11 13.67l5.59-5.58L18 9.5z"/></svg></span>
         <h2>48 Hour Guarantee</h2>
-        <p>If anything is not right after a visit, tell us within 48 hours and we will come back and re-clean it at no charge.</p>
+        <p>If your client finds a problem, pass it on to us within 48 hours of the visit. We go back and fix it, and nobody gets a bill for that trip.</p>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ================= FOR PROPERTY MANAGERS ================= -->
-<section class="section" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-head center">
-      <div class="eyebrow">For Property Managers</div>
-      <h2 class="section-title">Built Around How You Actually Manage Buildings</h2>
-    </div>
-    <div class="pm-grid">
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5z"/></svg></span>
-        <p>One point of contact for your whole account, no phone tag between crews</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14z"/></svg></span>
-        <p>Scheduled around tenants, so cleaning never disrupts a business day</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 7V3.5L19.5 9H14z"/></svg></span>
-        <p>Certificate of insurance sent to you or your landlord on request</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
-        <p>The same consistent crew learns your building instead of starting over each visit</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v2H4zm0 7h16v2H4zm0 7h10v2H4z"/></svg></span>
-        <p>Invoices that are simple to process, sent after every completed visit</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/></svg></span>
-        <p>You deal directly with the owner, not a franchise call center</p>
-      </div>
-      <div class="pm-item">
-        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 6v6c0 5.25 3.75 9.75 9 11 5.25-1.25 9-5.75 9-11V6l-9-4zm-1 14.5-4-4 1.41-1.41L11 13.67l5.59-5.58L18 9.5z"/></svg></span>
-        <p>A 48 hour re-clean guarantee on every visit, no exceptions</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!--
-  TODO: Turn this section on once we have real commercial job photos.
-  Do not publish stock or placeholder photos as "our work."
-<section class="section" style="background:var(--gray-50);">
-  <div class="section-inner">
-    <div class="section-head center">
-      <div class="eyebrow">Recent Work</div>
-      <h2 class="section-title">Commercial Properties We've Cleaned</h2>
-    </div>
-  </div>
-</section>
--->
-
-<!--
-  TODO: Turn this section on once we have real commercial client reviews.
-  Do not publish reviews, ratings, or client counts we do not actually have.
-<section class="section" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-head center">
-      <div class="eyebrow">Reviews</div>
-      <h2 class="section-title">What Property Managers Say</h2>
-    </div>
-  </div>
-</section>
--->
 
 <!-- ================= FAQ ================= -->
-<section class="section" style="background:var(--gray-50);">
+<section class="section" style="background:#fff;">
   <div class="section-inner">
     <div class="section-head center">
-      <div class="eyebrow">Questions</div>
-      <h2 class="section-title">Frequently Asked Questions</h2>
-      <p class="section-lede" style="margin-inline:auto;text-align:center;">Common questions from businesses and property managers.</p>
+      <h2 class="section-title">Questions About Subcontracting</h2>
     </div>
     <div class="svc-faq">
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>How does pricing work for commercial window cleaning?</button>
-        <div class="faq-a"><div class="faq-a-inner">Every building is different, so every quote starts with a free site walk. We look at window count, height, access and glass condition, then send a written quote within 48 hours. There is no set price list because a one story storefront and a three story office building are not the same job.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">01</span>Do you work as a subcontractor for janitorial companies?</button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. You send us the building, we clean the glass under your account and we bill you. Your client keeps dealing with you.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Are you insured for commercial work?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. Clear View carries a $1M general liability policy, and we provide a certificate of insurance to your property manager or landlord on request.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">02</span>Do general contractors hire you the same way?</button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Send us the address, the window scope and the date you need it done. We walk the site and price it to you.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>How often should a commercial building get its windows cleaned?</button>
-        <div class="faq-a"><div class="faq-a-inner">Most offices, medical buildings and storefronts do well on a two to four times a year schedule. High traffic glass, like a dealership showroom or a street level storefront, usually looks best on a quarterly plan. We will recommend a frequency during your site walk based on how the glass actually looks.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">03</span>How high can you go?</button>
+        <div class="faq-a"><div class="faq-a-inner">About 40 feet from the ground, or about four stories. If part of a job is higher than that, we will tell you what we can take and what needs someone else.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Do you clean interior glass too?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. Interior glass is included in our Executive and Signature Glass programs, and it can be added to a one time cleaning as well. Just let us know during your site walk.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">04</span>Can you work when our crew is there?</button>
+        <div class="faq-a"><div class="faq-a-inner">Tell us the days and hours your crew has the building. We will let you know if we can match them before you promise your client anything.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>How tall of a building can you service?</button>
-        <div class="faq-a"><div class="faq-a-inner">Our purified water fed pole system safely reaches upper floors from the ground on most low and mid rise commercial buildings. During your free site walk we will confirm exactly what we can reach safely at your property.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">05</span>What insurance do you carry?</button>
+        <div class="faq-a"><div class="faq-a-inner">$1M in general liability, through Hiscox. Send us the insurance page of your contract before the walk so we can check it against our policy.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">06</span>Can you work after hours or on weekends?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We schedule around your business, not the other way around. Early mornings, evenings and weekends are all available so cleaning never interrupts customers, staff or patients.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">07</span>Do you work as a subcontractor for janitorial companies?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. We clean windows under your account, follow your site rules, send photo reports to you, and invoice you directly so you keep the client relationship. We carry $1M general liability and can add you and your client as additional insured when required.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">08</span>What happens if it rains after you clean our windows?</button>
-        <div class="faq-a"><div class="faq-a-inner">Light rain will not undo a professional cleaning. If something about the glass is not right within 48 hours of your visit for any reason, tell us and we will come back and re clean it at no charge.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">09</span>How tall a building can you clean?</button>
-        <div class="faq-a"><div class="faq-a-inner">We clean low rise and mid rise buildings up to <strong>40 feet, about 4 stories</strong> from the ground with our purified water fed pole system. No lifts, no scaffolding, no crews trampling your landscaping. During your free site walk we will confirm exactly what we can reach safely at your property.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">10</span>How often should commercial windows be cleaned?</button>
-        <div class="faq-a"><div class="faq-a-inner">Storefronts and high traffic entrances usually look best cleaned every month or every quarter. Most offices do well on a two to four times a year schedule. We will recommend a frequency for your building during the free site walk.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">11</span>Will you damage our landscaping or need a lift?</button>
-        <div class="faq-a"><div class="faq-a-inner">No. Everything is done from the ground with purified water fed poles, so there are no lifts, no ladders propped against the building, and no equipment trampling your landscaping or taking up parking spaces.</div></div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="faq-num">06</span>What if our client isn't happy with the windows?</button>
+        <div class="faq-a"><div class="faq-a-inner">Call us within 48 hours of the visit. We will go back and clean them again at no charge to you.</div></div>
       </div>
     </div>
   </div>
@@ -815,7 +628,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="section-head center">
       <div class="eyebrow">Get Started</div>
       <h2 class="section-title">Book Your Free Site Walk</h2>
-      <p class="section-lede" style="margin-inline:auto;text-align:center;">Tell us about your property and we will schedule a walk-through and send a written quote within 48 hours.</p>
+      <p class="section-lede" style="margin-inline:auto;text-align:center;">Give us the building address and say it is a subcontract job. We will set up the walk with you, not your client.</p>
     </div>
     <div class="form-wrap">
       <div>
@@ -859,10 +672,27 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
+<!-- ================= OTHER PAGES ================= -->
+<section class="section" style="background:var(--gray-50);">
+  <div class="section-inner">
+    <div style="text-align:center;">
+    <h2 class="section-title" style="font-size:1.7rem;">Pages You Can Use for Your Quote</h2>
+    <div class="own-links">
+      <a href="commercial-window-cleaning-cost-ct.html">Typical commercial costs</a>
+      <a href="post-construction-window-cleaning-ct.html">Post-construction glass</a>
+      <a href="warehouse-industrial-window-cleaning-ct.html">Warehouses and plants</a>
+      <a href="medical-office-window-cleaning-ct.html">Medical offices</a>
+      <a href="bank-credit-union-window-cleaning-ct.html">Bank branches</a>
+      <a href="commercial.html">All commercial work</a>
+    </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= FINAL CTA ================= -->
 <section class="svc-cta">
-  <h2>Ready for Spotless Glass?</h2>
-  <p>Book a free site walk and get a written quote within 48 hours. No pressure, no price guessing.</p>
+  <h2>Have a Client Asking About Windows?</h2>
+  <p>Send us the address and the scope. We will price it to you, and you take it from there.</p>
   <div class="svc-cta-ctas">
     <a href="#quote-form" class="btn btn-primary btn-lg">Book a Free Site Walk</a>
     <a href="tel:+18609663149" class="btn btn-outline-light btn-lg">Call (860) 966-3149</a>
@@ -927,7 +757,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div>$1M Insured · Hiscox · Connecticut</div>
     </div>
   </div>
-<p class="cv-updated">Last updated <time datetime="2026-12-26">December 26, 2026</time></p>
+<p class="cv-updated">Last updated <time datetime="2026-12-29">December 29, 2026</time></p>
 </footer>
 
 <!-- ================= STICKY MOBILE CTA ================= -->
