@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>From tap to glass | Clear View</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142947;font:16px Arial,sans-serif;background:#f3f5f7}main{display:grid;grid-template-columns:clamp(360px,37vw,560px) 1fr;min-height:100dvh}
+section{padding:clamp(25px,5vh,70px) clamp(26px,3.4vw,65px);background:white;display:flex;flex-direction:column;justify-content:center}
+small{font-weight:700;letter-spacing:2px;font-size:.77rem;display:flex;align-items:center;gap:11px}
+small:before{content:'';width:30px;height:4px;background:#c53a32}h1{font-size:clamp(2.2rem,3.8vw,4rem);margin:24px 0 12px;letter-spacing:-.057em;line-height:1}
+p{line-height:1.45;margin:0;color:#43546a}button{font:inherit;color:inherit;background:transparent;border:none;cursor:pointer}button:hover{color:#b8322c}button:focus-visible{outline:3px solid #4983d5}
+#steps{margin:clamp(16px,3.5vh,45px) 0 24px;border-top:1px solid #d5dce5}
+#steps button{display:flex;align-items:center;width:100%;text-align:left;gap:15px;font-size:1.12rem;font-weight:600;border-bottom:1px solid #d5dce5;padding:clamp(9px,1.55vh,20px) 0}
+#steps b{flex:none;display:grid;place-items:center;font-size:.9rem;width:32px;height:32px;background:#edf1f5;border-radius:50%}
+#steps button[aria-pressed=true]{color:#b8322c}#steps button[aria-pressed=true] b{background:#bf3933;color:white}
+article{border-left:3px solid #c53a32;padding-left:17px;min-height:132px}h2{font-size:1.18rem;margin:0 0 8px}
+figure{margin:0;position:sticky;top:0;height:100dvh;background:radial-gradient(ellipse,#fff,#edf1f5)}
+#stage{position:absolute;inset:0 0 80px}canvas{display:block;cursor:grab}canvas:active{cursor:grabbing}
+nav,aside{display:flex;position:absolute;align-items:center;padding:5px;border-radius:15px;gap:3px;box-shadow:0 6px 19px #172f4d10;border:1px solid #dfe5ec;background:white}
+nav{left:50%;transform:translateX(-50%);bottom:25px;white-space:nowrap}nav button,aside button{height:40px;padding:0 13px;border-radius:10px;font-size:.9rem;font-weight:600}
+nav button[aria-pressed=true]{background:#142947;color:#fff}aside{flex-direction:column;right:20px;top:44%}aside button{width:36px;padding:0;font-size:1.35rem;font-weight:400}
+#fallback,.simple #stage,.simple aside,.simple nav button:not(#play){display:none}.simple #fallback{display:block;position:absolute;inset:0 0 80px;background:#f3f5f7}.simple #fallback img{width:100%;height:100%;object-fit:contain}
+#badge{position:absolute;top:18px;left:18px;font-weight:600;font-size:.9rem;color:#425975;pointer-events:none}
+#pin{position:absolute;width:24px;height:24px;border:4px solid white;box-shadow:0 0 0 9px #c53a3230,0 0 0 1px #c53a32;border-radius:50%;background:#c53a32;transform:translate(-50%,-50%);pointer-events:none}
+@media(max-width:820px){main{display:flex;flex-direction:column}figure{order:-1;position:relative;height:52dvh;min-height:320px}section{padding:24px 5vw}h1{font-size:2rem;margin:12px 0 8px}#steps{display:flex;flex-wrap:wrap;gap:6px;border:none;margin:16px 0}#steps button{width:auto;padding:6px 9px;gap:6px;border-radius:9px;font-size:.9rem;border:1px solid #d5dce5}#steps b{width:22px;height:22px;font-size:.8rem}article{min-height:105px}nav{bottom:9px}nav button{height:34px;font-size:.88rem;padding:0 9px}aside{right:10px;top:25%}aside button{height:32px;width:30px}#stage,.simple #fallback{bottom:58px}#badge{top:12px;left:10px;font-size:.75rem}}
+@media(max-width:385px){nav button{padding:0 6px}}
+@media(max-width:820px){figure{height:46dvh;min-height:250px}section{padding:18px}#steps{margin:10px 0}h1{font-size:1.65rem;margin:9px 0}#hint{font-size:1rem}article{min-height:0}} </style>
+<main>
+<section><small>CLEAR VIEW</small><h1>From tap to glass</h1>
+<p id="hint">Choose a part to see how it works. Drag to rotate and pinch or scroll to zoom.</p>
+<div id="steps">
+<button><b>1</b> Carbon prefilter</button>
+<button><b>2</b> Reverse osmosis</button>
+<button><b>3</b> Deionization</button>
+<button><b>4</b> Water-fed pole</button>
+<button><b>5</b> Brush head</button>
+</div>
+<article aria-live="polite"><h2 id="title">Why filter the water?</h2><p id="detail">Tap water can leave mineral spots as it dries. We remove those minerals before the water reaches the brush, so the glass can air-dry clear.</p></article>
+</section>
+<figure><div id="stage"></div><div id="fallback"><img id="still" src="cart.webp" alt="XERO water filtration system"><span id="pin" hidden></span></div><span id="badge">XERO</span>
+<aside><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></aside>
+<nav><button id="reset">Reset</button><button data-view="flat">Lay flat</button><button id="pole" aria-pressed="false">Pole &amp; brush</button><button id="play" aria-pressed="false"><span id="spinTitle">Spin</span></button></nav></figure>
+</main>
+<script>
+const lessons=[
+['Protect the membrane','Tap water enters the clear housing first. The carbon filter reduces chlorine, which can damage the reverse osmosis membrane.'],
+['Remove most minerals','Water pressure pushes water through the membrane in the tall steel housing. Most dissolved minerals leave through a separate waste line.'],
+['Remove the remaining ions','Inside the black housing, deionization resin captures the mineral ions that get through the membrane. The purified water then flows to the pole.'],
+['Deliver the water','Tubing carries the purified water up the telescoping pole. This lets us reach many upper windows from the ground.'],
+['Scrub, then rinse','The bristles loosen dirt from the glass. A final rinse with purified water carries away the dirt and helps the glass dry without mineral spots.'],
+[document.getElementById('title').textContent,document.getElementById('detail').textContent]]
+const btns=[...document.querySelectorAll('#steps button')];
+window.teach=i=>{btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));document.getElementById('title').textContent=lessons[i][0];document.getElementById('detail').textContent=lessons[i][1]}
+function simple(){
+document.body.classList.add('simple');document.querySelector('nav').hidden=true;document.querySelector('nav').style.display='none'
+document.getElementById('hint').textContent='Choose a step to follow the water through the system.'
+let video=false,current=5,img=document.getElementById('still'),dot=document.getElementById('pin'),play=document.getElementById('play')
+function layout(){dot.hidden=video||current>=3;if(dot.hidden)return;let k=Math.min(img.width/540,img.height/960);dot.style.left=img.width/2+k*([218,308,207][current]-270)+'px';dot.style.top=img.height/2+k*([286,444,550][current]-480)+'px'}
+function show(i,move){video=move;current=i;window.teach(i);img.src='cart.webp';play.textContent=video?'Pause':'Spin';layout()}
+btns.forEach((b,i)=>b.onclick=()=>show(i,false));play.onclick=()=>show(current,!video);window.addEventListener('resize',layout)
+}
+window.viewerCanvas=document.createElement('canvas')
+if(window.viewerCanvas.getContext('webgl2',{alpha:true,antialias:true})){
+let s=document.createElement('script');s.src='guide.js';s.onerror=simple;window.addEventListener('error',simple,{once:true});document.body.append(s)
+}else simple()
+</script></html>

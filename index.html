@@ -613,6 +613,30 @@ document.addEventListener('DOMContentLoaded',function(){try{watch(300);
 var i=document.querySelector('.bh-img'),f=all;
 if(!i||i.complete)f();else{i.addEventListener('load',f);i.addEventListener('error',f)}}catch(e){all()}})})();
 </script>
+<style>
+#pure-water{background:#f6f2ea;color:#16284a;padding:clamp(34px,5vw,72px) 24px}
+#pure-water .cv-water-wrap{margin:auto;max-width:1180px;display:grid;grid-template-columns:1.18fr 1fr;gap:6%;align-items:center}
+#pure-water .cv-water-label{font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:13px;color:#ac352a;margin:0 0 14px}
+#pure-water .section-title{margin:0;max-width:19ch;line-height:1.1;color:#16284a;text-align:left}
+#pure-water .cv-water-body{color:#344764;max-width:54ch;margin:20px 0 26px;font-size:1.075rem;line-height:1.65}
+#pure-water .cv-water-launch{display:inline-block;border-radius:99px;padding:15px 24px;color:white;background:#b53d31;font-size:16px;font-weight:700;text-decoration:none}
+#pure-water .cv-water-launch:hover{background:#962e25}
+#pure-water .cv-water-art{position:relative;display:grid;place-items:center;min-width:0;border-radius:20px;background:#f3f5f7;overflow:hidden}
+#pure-water .cv-water-art img{height:clamp(330px,31vw,420px);width:100%;object-fit:contain;display:block}
+#pure-water .cv-water-art span{position:absolute;right:20px;bottom:18px;color:#16284a;border:1px solid #bbc6d4;border-radius:30px;background:white;padding:6px 14px;font-size:14px;font-weight:700}
+#cv-water-dialog{margin:auto;position:fixed;inset:0;border:0;padding:0;border-radius:18px;width:min(1160px,95vw);max-width:95vw;height:min(830px,92vh);height:min(830px,92dvh);max-height:95dvh;background:white}
+#cv-water-dialog:not([open]){display:none}
+#cv-water-dialog::backdrop{background:rgba(10,24,47,.72)}
+#cv-water-dialog form{display:flex;justify-content:flex-end;height:48px;margin:0;background:white}
+#cv-water-dialog button{color:#16284a;font:700 16px Inter,sans-serif;padding:0 18px;border:0;cursor:pointer;background:transparent}
+#cv-water-dialog iframe{border:0;width:100%;height:calc(100% - 48px);display:block}
+@media(max-width:700px){
+  #pure-water .cv-water-wrap{grid-template-columns:1fr;gap:24px}
+  #pure-water .cv-water-body{font-size:1rem;margin:14px 0 20px}
+  #pure-water .cv-water-art img{height:280px}
+  #pure-water .cv-water-launch{width:100%;text-align:center}
+}
+</style>
 </head>
 <style id="cv-navfix">.nav-links{gap:26px !important}.nav-links > a,.nav-dd > a,.nav-call{white-space:nowrap}@media (max-width:1180px){.nav-links{gap:18px !important}.nav-links > a,.nav-dd > a{font-size:14px !important}}</style>
 <style>@media (max-width:360px){.nav-inner .nav-logo{gap:8px}.nav-inner .nav-logo-badge{width:46px;height:46px}.nav-inner .nav-logo-text{font-size:19px}.nav-inner .nav-logo-sub{letter-spacing:.18em;gap:5px}}</style>
@@ -810,6 +834,43 @@ if(!i||i.complete)f();else{i.addEventListener('load',f);i.addEventListener('erro
     <div class="cv-steps-cta"><a href="quote.html" class="btn btn-primary btn-lg">Get a Free Quote &rarr;</a><a href="tel:+18609663149" class="cv-steps-call">or call (860) 966-3149</a></div>
   </div>
 </section>
+<!-- Pure water equipment. Load the interactive viewer only on request. -->
+<section id="pure-water" aria-labelledby="cv-water-heading">
+  <div class="cv-water-wrap">
+    <div class="cv-water-copy">
+      <p class="cv-water-label">Exterior window cleaning</p>
+      <h2 id="cv-water-heading" class="section-title">Why we rinse with purified water</h2>
+      <p class="cv-water-body">When tap water dries, the minerals in it can leave spots on your windows. We filter those minerals out, then use a soft brush to loosen dirt and rinse the glass with purified water.</p>
+      <a class="cv-water-launch" href="/pure-water/" aria-label="Explore our water filtration system in 3D">Explore the system in 3D</a>
+    </div>
+    <a class="cv-water-art" href="/pure-water/" aria-label="Open the 3D water filtration model" tabindex="-1">
+      <img loading="lazy" decoding="async" width="540" height="960" src="/pure-water/cart.webp" alt="Clear View’s portable water filtration cart with three filter housings">
+      <span aria-hidden="true">360°</span>
+    </a>
+  </div>
+  <dialog aria-label="Interactive water filtration system" id="cv-water-dialog">
+    <form method="dialog"><button aria-label="Close 3D model" autofocus>Close &times;</button></form>
+  </dialog>
+</section>
+<script>
+(function(){
+  const root=document.getElementById('pure-water'),box=document.getElementById('cv-water-dialog');
+  if(!box.showModal)return;
+  root.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
+      e.preventDefault();
+      const frame=document.createElement('iframe');
+      frame.title='Explore the water filtration system';
+      frame.src=link.href;
+      box.appendChild(frame);
+      box.showModal();
+    });
+  });
+  box.addEventListener('close',function(){box.querySelector('iframe')?.remove()});
+  box.addEventListener('click',function(e){if(e.target===box)box.close()});
+})();
+</script>
 <!-- ================= SERVICES (image tiles) ================= -->
 <section class="section svc2" id="services" style="background: var(--gray-50);">
   <div class="section-inner">
