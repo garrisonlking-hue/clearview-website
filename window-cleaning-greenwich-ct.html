@@ -458,6 +458,14 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 .gw-credit{display:block;margin-top:16px;font-size:13px;color:rgba(246,242,234,.92);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .svc-body div + h2{margin-top:2rem}
 .svc-body h3.gw-k{margin:22px 0 6px;font-size:1.12rem;line-height:1.35;color:var(--navy,#16284A)}
+.gw-hero p.gw-price{margin:16px 0 0!important;font-size:1rem}
+.gw-homes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 34px}
+.gw-homes figure{margin:0}
+.gw-homes .gw-wide{grid-column:1/-1}
+.gw-homes img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.gw-homes .gw-wide img{aspect-ratio:3/2}
+.gw-homes figcaption{padding-top:7px;font-size:.94rem;line-height:1.45}
+@media (max-width:560px){.gw-homes{grid-template-columns:1fr}.gw-homes img{aspect-ratio:4/3}}
 .gw-photo{margin:18px 0;max-width:440px}
 .gw-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
 .gw-photo figcaption{padding-top:6px;font-size:.94rem;line-height:1.45}
@@ -543,6 +551,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <h1>Window Cleaning in Greenwich, CT</h1>
   <p>How a very large house gets priced, what to do about salt or sprinkler spots, and what we need to know before we come.</p>
   <div class="v2-ctas"><a href="quote.html" class="v2-btn v2-btn-main">Get a Free Quote &rarr;</a><a href="tel:+18609663149" class="v2-btn v2-btn-ghost">Call (860) 966-3149</a></div>
+  <p class="gw-price">Outside glass starts at $7 a pane. Our smallest visit is $150.</p>
   <small class="gw-credit">Photo from our jobs around Connecticut.</small>
 </div></header>
 <section class="v2-trust" aria-label="Why homeowners choose Clear View">
@@ -558,6 +567,13 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <div class="section-inner">
     <div class="svc-layout">
       <div class="svc-body">
+        <h2>Homes we've cleaned in Greenwich</h2>
+        <div class="gw-homes">
+          <figure class="gw-wide"><img src="greenwich-home-shingle-patio.webp" alt="Large cedar-shingle house in Greenwich, CT with green window frames on three floors, above a stone patio" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Three floors of small-paned windows above a stone patio. Greenwich, CT.</figcaption></figure>
+          <figure><img src="greenwich-home-turret-pole.webp" alt="Clear View worker washing the curved row of turret windows on a shingled house in Greenwich, CT with a long pole" width="1000" height="1120" loading="lazy" decoding="async"><figcaption>Washing the turret windows from the driveway. Greenwich, CT.</figcaption></figure>
+          <figure><img src="greenwich-home-white-colonial.webp" alt="White colonial house in Greenwich, CT with roof dormers, a side wing and stone garden walls" width="1200" height="947" loading="lazy" decoding="async"><figcaption>A white colonial with dormers and a side wing. Greenwich, CT.</figcaption></figure>
+        </div>
+
         <h2>Large houses are priced two ways</h2>
         <p>There are about 14,000 one-family houses in Greenwich. More than a third have at least 4,000 square feet, and about 300 have 10,000 or more, going by the 2025 property records. That second group gets its price differently.</p>
         <h3 class="gw-k">Under 10,000 square feet</h3>
